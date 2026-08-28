@@ -1,0 +1,88 @@
+# (psp, rail, code) -> (canonical_class, hard_decline, confidence)
+#
+# ⚠️  COMPLIANCE NOTICE (plan.md §2.2, §21.6)
+# These mappings are BEST-EFFORT and are used here only to drive a simulator.
+# NPCI/UPI response codes and ISO-8583 card response codes change, and issuer
+# semantics vary by bank. Before any production use — or before quoting a
+# specific code's meaning on stage — re-verify every row against the current
+# PSP documentation and network rulebooks, and record the doc version below.
+#
+# verified_against: NOT YET VERIFIED  <- fill in with source + date before pitching
+#
+# psp: "*" matches any PSP for that (rail, code).
+# Timeboxed to the codes that cover generated volume (plan.md §25); anything
+# else falls through to the LLM fallback and then to UNKNOWN + conservative
+# policy. Dictionary coverage % is itself a reported metric.
+
+version: "0.1.0"
+verified_against: null
+
+entries:
+  # ---------------- UPI / NPCI (India-first: the dominant rail) -------------
+  - {psp: "*", rail: upi, code: "U30",  canonical_class: TECHNICAL_ERROR,     hard_decline: false, confidence: 0.90, note: "Debit failed at remitter bank"}
+  - {psp: "*", rail: upi, code: "U31",  canonical_class: TECHNICAL_ERROR,     hard_decline: false, confidence: 0.85, note: "Credit failed at beneficiary"}
+  - {psp: "*", rail: upi, code: "U16",  canonical_class: RISK_BLOCK,          hard_decline: true,  confidence: 0.90, note: "Risk threshold / suspected fraud"}
+  - {psp: "*", rail: upi, code: "U28",  canonical_class: TRANSIENT_TIMEOUT,   hard_decline: false, confidence: 0.92, note: "Beneficiary bank offline"}
+  - {psp: "*", rail: upi, code: "U54",  canonical_class: AUTH_NOT_COMPLETED,  hard_decline: false, confidence: 0.95, note: "Transaction/collect request expired"}
+  - {psp: "*", rail: upi, code: "U67",  canonical_class: TRANSIENT_TIMEOUT,   hard_decline: false, confidence: 0.92, note: "Debit timeout at remitter"}
+  - {psp: "*", rail: upi, code: "U69",  canonical_class: TRANSIENT_TIMEOUT,   hard_decline: false, confidence: 0.90, note: "Deemed/timed-out at switch"}
+  - {psp: "*", rail: upi, code: "Z9",   canonical_class: INSUFFICIENT_FUNDS,  hard_decline: false, confidence: 1.00, note: "Insufficient balance"}
+  - {psp: "*", rail: upi, code: "Z6",   canonical_class: ISSUER_DECLINE_SOFT, hard_decline: false, confidence: 0.85, note: "MPIN attempts exceeded"}
+  - {psp: "*", rail: upi, code: "ZM",   canonical_class: AUTH_NOT_COMPLETED,  hard_decline: false, confidence: 0.88, note: "Invalid MPIN"}
+  - {psp: "*", rail: upi, code: "ZA",   canonical_class: USER_ABANDONED,      hard_decline: false, confidence: 0.90, note: "Declined by user"}
+  - {psp: "*", rail: upi, code: "ZH",   canonical_class: ISSUER_DECLINE_HARD, hard_decline: true,  confidence: 0.85, note: "Invalid VPA"}
+  - {psp: "*", rail: upi, code: "XD",   canonical_class: TECHNICAL_ERROR,     hard_decline: false, confidence: 0.80, note: "Invalid/malformed request"}
+  - {psp: "*", rail: upi, code: "YG",   canonical_class: TRANSIENT_TIMEOUT,   hard_decline: false, confidence: 0.85, note: "Acquirer/PSP unavailable"}
+  - {psp: "*", rail: upi, code: "B3",   canonical_class: TECHNICAL_ERROR,     hard_decline: false, confidence: 0.75, note: "Transaction not permitted to VPA"}
+  - {psp: "*", rail: upi, code: "U09",  canonical_class: TRANSIENT_TIMEOUT,   hard_decline: false, confidence: 0.85, note: "Debit response not received"}
+
+  # ---------------- UPI Autopay / e-NACH mandates ---------------------------
+  - {psp: "*", rail: mandate, code: "M01", canonical_class: MANDATE_ISSUE,      hard_decline: false, confidence: 0.95, note: "Mandate paused by customer"}
+  - {psp: "*", rail: mandate, code: "M02", canonical_class: MANDATE_ISSUE,      hard_decline: true,  confidence: 0.95, note: "Mandate revoked/cancelled"}
+  - {psp: "*", rail: mandate, code: "M03", canonical_class: MANDATE_ISSUE,      hard_decline: false, confidence: 0.92, note: "Debit exceeds mandate limit"}
+  - {psp: "*", rail: mandate, code: "M04", canonical_class: MANDATE_ISSUE,      hard_decline: false, confidence: 0.90, note: "Pre-debit notification not served"}
+  - {psp: "*", rail: mandate, code: "M05", canonical_class: INSTRUMENT_EXPIRED, hard_decline: true,  confidence: 0.95, note: "Mandate expired"}
+  - {psp: "*", rail: mandate, code: "Z9",  canonical_class: INSUFFICIENT_FUNDS, hard_decline: false, confidence: 1.00, note: "Insufficient balance on recurring debit"}
+  - {psp: "*", rail: mandate, code: "U30", canonical_class: TECHNICAL_ERROR,    hard_decline: false, confidence: 0.85, note: "Debit failed at remitter bank"}
+
+  # ---------------- Cards: ISO-8583 response codes --------------------------
+  - {psp: "*", rail: card, code: "04", canonical_class: ISSUER_DECLINE_HARD, hard_decline: true,  confidence: 0.95, note: "Pick up card"}
+  - {psp: "*", rail: card, code: "05", canonical_class: ISSUER_DECLINE_SOFT, hard_decline: false, confidence: 0.90, note: "Do not honour — generic issuer decline"}
+  - {psp: "*", rail: card, code: "12", canonical_class: TECHNICAL_ERROR,     hard_decline: false, confidence: 0.80, note: "Invalid transaction"}
+  - {psp: "*", rail: card, code: "14", canonical_class: ISSUER_DECLINE_HARD, hard_decline: true,  confidence: 0.95, note: "Invalid card number"}
+  - {psp: "*", rail: card, code: "41", canonical_class: ISSUER_DECLINE_HARD, hard_decline: true,  confidence: 1.00, note: "Lost card"}
+  - {psp: "*", rail: card, code: "43", canonical_class: ISSUER_DECLINE_HARD, hard_decline: true,  confidence: 1.00, note: "Stolen card"}
+  - {psp: "*", rail: card, code: "51", canonical_class: INSUFFICIENT_FUNDS,  hard_decline: false, confidence: 1.00, note: "Insufficient funds"}
+  - {psp: "*", rail: card, code: "54", canonical_class: INSTRUMENT_EXPIRED,  hard_decline: true,  confidence: 1.00, note: "Expired card"}
+  - {psp: "*", rail: card, code: "57", canonical_class: ISSUER_DECLINE_HARD, hard_decline: true,  confidence: 0.90, note: "Transaction not permitted to cardholder"}
+  - {psp: "*", rail: card, code: "59", canonical_class: RISK_BLOCK,          hard_decline: true,  confidence: 0.92, note: "Suspected fraud"}
+  - {psp: "*", rail: card, code: "61", canonical_class: ISSUER_DECLINE_SOFT, hard_decline: false, confidence: 0.88, note: "Exceeds withdrawal limit"}
+  - {psp: "*", rail: card, code: "62", canonical_class: ISSUER_DECLINE_HARD, hard_decline: true,  confidence: 0.88, note: "Restricted card"}
+  - {psp: "*", rail: card, code: "65", canonical_class: ISSUER_DECLINE_SOFT, hard_decline: false, confidence: 0.85, note: "Activity count exceeded"}
+  - {psp: "*", rail: card, code: "82", canonical_class: AUTH_NOT_COMPLETED,  hard_decline: false, confidence: 0.85, note: "CVV/AFA verification failed"}
+  - {psp: "*", rail: card, code: "91", canonical_class: TRANSIENT_TIMEOUT,   hard_decline: false, confidence: 0.95, note: "Issuer or switch inoperative"}
+  - {psp: "*", rail: card, code: "96", canonical_class: TECHNICAL_ERROR,     hard_decline: false, confidence: 0.90, note: "System malfunction"}
+  - {psp: "*", rail: card, code: "1A", canonical_class: AUTH_NOT_COMPLETED,  hard_decline: false, confidence: 0.90, note: "Strong customer auth / 3DS required, not completed"}
+
+  # ---------------- Stripe decline_code dialect -----------------------------
+  - {psp: stripe, rail: card, code: "insufficient_funds",        canonical_class: INSUFFICIENT_FUNDS,  hard_decline: false, confidence: 1.00}
+  - {psp: stripe, rail: card, code: "do_not_honor",              canonical_class: ISSUER_DECLINE_SOFT, hard_decline: false, confidence: 0.90}
+  - {psp: stripe, rail: card, code: "lost_card",                 canonical_class: ISSUER_DECLINE_HARD, hard_decline: true,  confidence: 1.00}
+  - {psp: stripe, rail: card, code: "stolen_card",               canonical_class: ISSUER_DECLINE_HARD, hard_decline: true,  confidence: 1.00}
+  - {psp: stripe, rail: card, code: "expired_card",              canonical_class: INSTRUMENT_EXPIRED,  hard_decline: true,  confidence: 1.00}
+  - {psp: stripe, rail: card, code: "fraudulent",                canonical_class: RISK_BLOCK,          hard_decline: true,  confidence: 0.95}
+  - {psp: stripe, rail: card, code: "processing_error",          canonical_class: TECHNICAL_ERROR,     hard_decline: false, confidence: 0.90}
+  - {psp: stripe, rail: card, code: "authentication_required",   canonical_class: AUTH_NOT_COMPLETED,  hard_decline: false, confidence: 0.95}
+
+  # ---------------- Razorpay dialect ----------------------------------------
+  - {psp: razorpay, rail: card, code: "GATEWAY_ERROR",           canonical_class: TECHNICAL_ERROR,    hard_decline: false, confidence: 0.85}
+  - {psp: razorpay, rail: upi,  code: "GATEWAY_ERROR",           canonical_class: TECHNICAL_ERROR,    hard_decline: false, confidence: 0.85}
+  - {psp: razorpay, rail: netbanking, code: "BANK_DOWN",         canonical_class: TRANSIENT_TIMEOUT,  hard_decline: false, confidence: 0.92}
+  - {psp: razorpay, rail: netbanking, code: "USER_DROPPED",      canonical_class: USER_ABANDONED,     hard_decline: false, confidence: 0.95}
+
+  # ---------------- Netbanking / wallet -------------------------------------
+  - {psp: "*", rail: netbanking, code: "NB_TIMEOUT",   canonical_class: TRANSIENT_TIMEOUT,  hard_decline: false, confidence: 0.92}
+  - {psp: "*", rail: netbanking, code: "NB_ABANDON",   canonical_class: USER_ABANDONED,     hard_decline: false, confidence: 0.95}
+  - {psp: "*", rail: netbanking, code: "NB_NOFUNDS",   canonical_class: INSUFFICIENT_FUNDS, hard_decline: false, confidence: 1.00}
+  - {psp: "*", rail: wallet,     code: "W_LOWBAL",     canonical_class: INSUFFICIENT_FUNDS, hard_decline: false, confidence: 1.00}
+  - {psp: "*", rail: wallet,     code: "W_KYC",        canonical_class: RISK_BLOCK,         hard_decline: true,  confidence: 0.90}

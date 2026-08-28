@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+*.db
+*.db-journal
+*.db-wal
+runs/
+.coverage
+htmlcov/
+.DS_Store
