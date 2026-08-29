@@ -1,8 +1,13 @@
 """Build data/llm_cache.json — the offline demo's LLM responses (plan.md §17.3).
 
     uv run python -m scripts.build_llm_cache                  # heuristic stand-in
+    uv run python -m scripts.build_llm_cache --provider groq      # free tier
     uv run python -m scripts.build_llm_cache --provider anthropic
     uv run python -m scripts.build_llm_cache --provider ollama
+
+Build the cache ONCE with a real provider, commit it, then demo on `mock`. The
+whole project is ~150 unique calls, so any free tier covers it comfortably —
+and a live API call on stage is a live failure mode.
 
 **Honesty note.** With no credentials and no local model available in this
 environment, the default fills the cache with a deterministic KEYWORD
@@ -324,7 +329,7 @@ NARRATION = {
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", default="stub", choices=("stub", "anthropic", "ollama"))
+    ap.add_argument("--provider", default="stub", choices=("stub", "groq", "anthropic", "ollama"))
     args = ap.parse_args()
 
     cfg = load_config()

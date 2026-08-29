@@ -336,6 +336,118 @@ class OllamaProvider(_BaseProvider):
         return self._chat(NARRATE_SYSTEM_PROMPT, json.dumps(trace))
 
 
+class GroqProvider(_BaseProvider):
+    """Groq's OpenAI-compatible API — a free-tier path (plan.md §17.3 Option B).
+
+    Chosen deliberately over adding a dependency: the endpoint speaks the
+    OpenAI chat-completions shape, so this is plain `urllib` and the repo's
+    "MIT/BSD/Apache only, no paid tiers" claim is untouched.
+
+    ⚠️  Free-tier quotas, rate limits, model IDs and data-retention terms change
+    constantly. `DEFAULT_MODEL` below is a starting point, not a guarantee —
+    check the current model list and the current terms yourself before
+    depending on either, and do NOT put a specific quota number on a slide
+    (plan.md §17.3).
+
+    ⚠️  This sends error strings to a third party. Here they are synthetic, so
+    it is a non-issue. Against real traffic it is a data-processing decision,
+    not just a cost one.
+
+    NOTE: written against the documented OpenAI-compatible interface but NOT
+    exercised here — no Groq credentials are available in this environment.
+
+    Practical note: you almost certainly want this only to POPULATE THE CACHE,
+    not to serve the demo. The whole project needs ~150 unique calls, and a
+    live API call on stage is a live failure mode. Build the cache with
+    `--provider groq`, then demo on `mock`.
+    """
+
+    name = "groq"
+    BASE_URL = "https://api.groq.com/openai/v1/chat/completions"
+    #: Verify against Groq's current model list before relying on this.
+    DEFAULT_MODEL = "llama-3.3-70b-versatile"
+
+    def __init__(self, cfg: dict, cache: LLMCache, model: str | None = None) -> None:
+        super().__init__(
+            cfg=cfg,
+            cache=cache,
+            model=model or os.environ.get("GROQ_MODEL") or self.DEFAULT_MODEL,
+        )
+        self.api_key = os.environ.get("GROQ_API_KEY", "")
+        if not self.api_key:
+            raise RuntimeError(
+                "GROQ_API_KEY is not set. Get a key from Groq's console and put "
+                "it in .env (which is gitignored). See .env.example."
+            )
+
+    def _chat(self, system: str, user: str, max_tokens: int = 400) -> tuple[str, dict]:
+        import urllib.request
+
+        body = json.dumps(
+            {
+                "model": self.model,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                "temperature": 0.0,
+                "max_tokens": max_tokens,
+                # OpenAI-compatible JSON mode: constrains the response shape so we
+                # do not pay for retries on malformed output.
+                "response_format": {"type": "json_object"},
+            }
+        ).encode()
+        req = urllib.request.Request(
+            self.BASE_URL,
+            data=body,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.api_key}",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            payload = json.loads(resp.read())
+        return payload["choices"][0]["message"]["content"], payload.get("usage", {})
+
+    def classify(self, psp: str, rail: str, code: str, message: str) -> Classification | None:
+        key = LLMCache.key("classify", psp, rail, code, message)
+        hit = self.cache.get(key)
+        if hit is not None:
+            self._account(message, json.dumps(hit), cache_hit=True)
+            return _parse_classification(
+                hit, float(self.cfg["llm"]["confidence_threshold"]), f"groq:{self.model}"
+            )
+        user = _classify_user_prompt(psp, rail, code, message)
+        try:
+            text, usage = self._chat(SYSTEM_PROMPT, user)
+            parsed = json.loads(_extract_json(text))
+        except Exception:
+            return None  # falls through to UNKNOWN, never a guess
+        in_tok = int(usage.get("prompt_tokens") or estimate_tokens(user))
+        out_tok = int(usage.get("completion_tokens") or estimate_tokens(text))
+        self.calls.append(
+            LLMUsage(
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                cost_paise=0,  # free tier: actual spend is zero
+                notional_paise=notional_paise(self.cfg, "claude-opus-5", in_tok, out_tok),
+            )
+        )
+        parsed["source"] = f"groq:{self.model}"
+        self.cache.put(key, parsed)
+        return _parse_classification(
+            parsed, float(self.cfg["llm"]["confidence_threshold"]), f"groq:{self.model}"
+        )
+
+    def generate_message(self, ctx: dict) -> str:
+        text, _ = self._chat(MESSAGE_SYSTEM_PROMPT, json.dumps(ctx), max_tokens=300)
+        return json.loads(_extract_json(text)).get("text", "")
+
+    def narrate(self, trace: dict) -> str:
+        text, _ = self._chat(NARRATE_SYSTEM_PROMPT, json.dumps(trace), max_tokens=250)
+        return json.loads(_extract_json(text)).get("text", "")
+
+
 class AnthropicProvider(_BaseProvider):
     """Official `anthropic` SDK.
 
@@ -489,7 +601,7 @@ def _extract_json(text: str) -> str:
 
 
 def make_provider(cfg: dict, provider: str | None = None) -> _BaseProvider:
-    """`LLM_PROVIDER=mock|ollama|anthropic` swaps the backend.
+    """`LLM_PROVIDER=mock|groq|ollama|anthropic` swaps the backend.
 
     Business logic never sees which one is in use. The demo runs on `mock`.
     """
@@ -497,6 +609,8 @@ def make_provider(cfg: dict, provider: str | None = None) -> _BaseProvider:
     cache = LLMCache(REPO / cfg["llm"]["cache_path"])
     if name == "anthropic":
         return AnthropicProvider(cfg=cfg, cache=cache)
+    if name == "groq":
+        return GroqProvider(cfg, cache)
     if name == "ollama":
         return OllamaProvider(cfg, cache)
     return MockProvider(cfg=cfg, cache=cache, model=cfg["llm"]["model"])

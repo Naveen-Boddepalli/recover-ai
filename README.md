@@ -111,7 +111,14 @@ be re-verified against current rulebooks before any production use. The
 No GPU anywhere — the model is a closed-form Beta-Binomial posterior. No
 database server (SQLite), no cloud scheduler (virtual clock), no PSP account.
 The LLM sits behind a dictionary and a disk cache, and the demo runs on
-`LLM_PROVIDER=mock`: offline, deterministic, and free. Notional LLM cost is
+`LLM_PROVIDER=mock`: offline, deterministic, and free.
+
+Four backends swap via `LLM_PROVIDER` without business logic noticing:
+`mock` (demo default), `groq` (free tier, OpenAI-compatible, no extra
+dependency), `ollama` (local, offline), `anthropic`. The intended workflow is
+to populate `data/llm_cache.json` **once** with a real provider, commit it, and
+then demo on `mock` — the whole project is ~150 unique calls, so any free tier
+covers it, and a live API call on stage is a live failure mode. Notional LLM cost is
 still logged at published API rates so *"what would this cost at 100,000
 failures a month?"* has a real answer.
 
