@@ -14,6 +14,7 @@ from pathlib import Path
 
 from agent.features import FeatureStore
 from agent.learner import Learner
+from agent.llm import make_provider, persist_llm_call
 from agent.normalizer import Normalizer
 from runtime.config import DEFAULT_CONFIG_PATH, load_config
 from runtime.db import init_db
@@ -58,7 +59,11 @@ def run_policy(
         conn, attribution_window_s=int(cfg["experiment"]["attribution_window_days"]) * 86_400
     ).load()
     store.fit_segment_priors()
-    norm = Normalizer(confidence_threshold=cfg["llm"]["confidence_threshold"])
+    # LLM_PROVIDER=mock|ollama|anthropic swaps the backend without touching any
+    # business logic. The demo runs on `mock`: offline, deterministic, ₹0 — and
+    # a live API call on stage is a live failure mode.
+    provider = make_provider(cfg)
+    norm = Normalizer(llm=provider, confidence_threshold=cfg["llm"]["confidence_threshold"])
     rng = substream(seed, STREAM_AGENT)
 
     chains: dict = {}
@@ -96,6 +101,12 @@ def run_policy(
     )
     result = engine.run()
     result.run_id = run_id
+    # Notional LLM cost is logged even at ₹0 actual spend, so the unit-economics
+    # tile stays meaningful and "what would this cost at 100k failures/month?"
+    # has a real answer rather than a shrug (plan.md §17.5).
+    for usage in provider.calls:
+        persist_llm_call(conn, "classify", provider.name, provider.model, usage)
+    result.normalizer_coverage = norm.coverage()
     conn.commit()
     return result, conn
 

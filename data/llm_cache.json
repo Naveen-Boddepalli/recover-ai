@@ -1,0 +1,1907 @@
+{
+ "007b25cc3e596df2fcd32faf": {
+  "language": "en",
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "00d265a8fd2a2fe7c17157e3": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "3d secure",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "00fc6efc79910879966cc154": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "01feef5aad52cedfe469d817": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "02c65953358b641acd66eecc": {
+  "text": "Classified as USER_ABANDONED; RETRY_SCHEDULED had the highest expected value among the actions the policy gate allowed."
+ },
+ "02eac9570dd5cf9c91900041": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "0360663812682c10a0479b17": {
+  "text": "Classified as INSTRUMENT_EXPIRED; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "03a9f39eada769d25fad5d08": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "0432993dce6c407fe603d87a": {
+  "canonical_class": "ISSUER_DECLINE_SOFT",
+  "confidence": 0.82,
+  "evidence_span": "card was declined",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "0465ad77b0db65a43a5ad5af": {
+  "language": "hi",
+  "text": "आपके बैंक ने इस कार्ड को अस्वीकार कर दिया, इसलिए हम इसे दोबारा नहीं आज़माएँगे। कृपया यहाँ दूसरा तरीका चुनें।"
+ },
+ "0775acae9a9fed4f69b85049": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "did not respond",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "083a5ac2bc0c2d76303eff6e": {
+  "text": "Classified as USER_ABANDONED; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "08ca611e609d8cac27fdf1fc": {
+  "language": "en",
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "090441d7c811383ec2a2a7fd": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "0a18019dcc54dfeb1e5740a9": {
+  "text": "A risk engine blocked this payment, and no automated action clears that; it went to a human reviewer."
+ },
+ "0a908cdfa636412c1f64bbb8": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "0b8a9191429eb03a55c7bb06": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "unreachable",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "0cfacbdba584172694dd1efd": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "revoked",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "0d8bba3f33e8df61829a345c": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "server busy",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "0eecea794d7193b944a8d280": {
+  "text": "Classified as RISK_BLOCK; SEND_PAYMENT_LINK had the highest expected value among the actions the policy gate allowed."
+ },
+ "0fa171bc0f9f30c20737f81b": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "105b48372e301b100d6ed849": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "frozen",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "12091bc89fd34819ecf5b7e7": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "unreachable",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "129eed5d4770672e5b344f6d": {
+  "canonical_class": "RISK_BLOCK",
+  "confidence": 0.9,
+  "evidence_span": "risk engine",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "134b85ede420c7aa79467917": {
+  "language": "hi",
+  "text": "आपका भुगतान पूरा नहीं हो सका। आप जब चाहें इस लिंक से भुगतान कर सकते हैं — हम अपने आप दोबारा कोशिश नहीं करेंगे।"
+ },
+ "138c56c3f2a140c8cd0c4920": {
+  "text": "Classified as USER_ABANDONED; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "1417ab157369a4446201291f": {
+  "canonical_class": "TECHNICAL_ERROR",
+  "confidence": 0.82,
+  "evidence_span": "configuration",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "14194a16539a70596878a4e9": {
+  "text": "Classified as AUTH_NOT_COMPLETED; ESCALATE_HUMAN had the highest expected value among the actions the policy gate allowed."
+ },
+ "148e6c5da3c70fc85b7aaa56": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "149380d45b043516205b1dd9": {
+  "language": "en",
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "14e77a10bb716410de79588d": {
+  "text": "Classified as AUTH_NOT_COMPLETED; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "15366244f91f39c4fe6a1f52": {
+  "text": "Classified as TRANSIENT_TIMEOUT; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "156c4a671a76e303b9d1994b": {
+  "canonical_class": "ISSUER_DECLINE_SOFT",
+  "confidence": 0.82,
+  "evidence_span": "card was declined",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "1637fa6a5ad62ef4dd0dddeb": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "cancelled",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "176070b27feb65be29ccfa57": {
+  "text": "Classified as ISSUER_DECLINE_HARD; SEND_PAYMENT_LINK had the highest expected value among the actions the policy gate allowed."
+ },
+ "18683cc0a87b8add4db85789": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "18be97f5c848205075dbeaac": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "cvv",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "1a578443a5c8e8a85293c82f": {
+  "text": "Classified as UNKNOWN; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "1a88637d977c6fe7ba5eed7a": {
+  "language": "en",
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "1bb9256f3f4a0f1880d00339": {
+  "canonical_class": "INSTRUMENT_EXPIRED",
+  "confidence": 0.92,
+  "evidence_span": "card validity",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "1ce843ba7413d456983f013d": {
+  "text": "Classified as ISSUER_DECLINE_SOFT; REFRESH_INSTRUMENT had the highest expected value among the actions the policy gate allowed."
+ },
+ "1d129a6fdd6bb4b4de0bd1e3": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "revoked",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "1d6ea556fd445318ff642ed6": {
+  "text": "Classified as TRANSIENT_TIMEOUT; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "1d8b46707e1d6f95557890ee": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "unreachable",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "1dcfc5f81fd41246bb617cbf": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "1e03d391ef9d210a2d872be8": {
+  "text": "Classified as MANDATE_ISSUE; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "1ed64ac9e0064e59a1d48957": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "1fc48c96d84f2864bceca1b7": {
+  "language": "hi",
+  "text": "आपका भुगतान अधूरा रह गया। जहाँ छोड़ा था वहीं से जारी रखने के लिए यह लिंक है।"
+ },
+ "1fca0e41016de0eaf64f830b": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "206b5297914a3cea79009f57": {
+  "text": "Classified as TECHNICAL_ERROR; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "20c268b1b042134ef9022df8": {
+  "language": "hi",
+  "text": "सुरक्षा जाँच के कारण यह भुगतान रोका गया। हमारी टीम आपसे संपर्क करेगी — अभी कुछ करने की ज़रूरत नहीं।"
+ },
+ "21b5a80662838fcc8b5a9bfb": {
+  "text": "Classified as INSUFFICIENT_FUNDS; ESCALATE_HUMAN had the highest expected value among the actions the policy gate allowed."
+ },
+ "21bef8d700319373954c74eb": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "21ff6c633a649dea860311e3": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "224d34118b78ac93574c0327": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "connection reset",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "2262f061f7506eb04e713ca4": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "239f88f0ebdb126edfb7c9aa": {
+  "text": "Classified as TECHNICAL_ERROR; ESCALATE_HUMAN had the highest expected value among the actions the policy gate allowed."
+ },
+ "24b1d3ff25b20adef51ac07a": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "not enough available credit",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "25a2b428a9a397485e1ee9dd": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "server busy",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "277c36d9fc78478170680ba2": {
+  "language": "hi",
+  "text": "आपका भुगतान पूरा नहीं हुआ। कोई राशि नहीं कटी। आप जब चाहें यहाँ दोबारा कोशिश कर सकते हैं।"
+ },
+ "29915a1ce155f4003991a493": {
+  "language": "hi",
+  "text": "हमारी ओर से कोई समस्या आने के कारण आपका भुगतान पूरा नहीं हुआ। कोई राशि नहीं कटी। हम जल्द दोबारा कोशिश करेंगे।"
+ },
+ "2a130064d90f9b67b28a8002": {
+  "language": "en",
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "2a42c9866eb479a78350026f": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "otp",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "2a7cb5e87517293d67ed9057": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "3d secure",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "2a9ac214999b529fa48e7b1c": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "2aeab93eeb3d723202796fed": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "connection reset",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "2b3f32bf8acb8081818b531c": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "2b485c00d920d2269d538d49": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "umrn",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "2bd43d816d4a9d0850294585": {
+  "text": "Classified as ISSUER_DECLINE_SOFT; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "2bdfa51d7536a73e438de859": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "2c025088c3afe80b6a6acdc5": {
+  "text": "The issuer returned a do-not-retry decline, so retrying is blocked outright; we asked the customer for a different payment method instead."
+ },
+ "2c080bf91e6ae7d911b83ab7": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "cancelled",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "2c5cacca348ddee9310aeee0": {
+  "text": "Classified as INSUFFICIENT_FUNDS; REFRESH_INSTRUMENT had the highest expected value among the actions the policy gate allowed."
+ },
+ "2c7fcad7fa4ec7e6e1bf3401": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "cancelled",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "2cc7a95186cf63bc331dd48e": {
+  "text": "Classified as RISK_BLOCK; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "2d024ed160519545103aa2d9": {
+  "language": "en",
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "2d301583d6069dc02724a876": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "2ea1c63448d88453d9488dc7": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "2f260c1efa9adcacfec1527a": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "30fd61eabbdd902a1692be08": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "3139f937ec3c077ee54faa1b": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "balance",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "315e921b83946d14e20a31cf": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "321dcaeaf6cffca0a46e1250": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "cancelled",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "32e4bd342a333fd11fcbe65c": {
+  "text": "Classified as INSUFFICIENT_FUNDS; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "342f917f6d984392560a49df": {
+  "canonical_class": "ISSUER_DECLINE_SOFT",
+  "confidence": 0.82,
+  "evidence_span": "card was declined",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "3506739a202bce4b68589a40": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "37f96bff44245ec02199da60": {
+  "text": "The bank never returned an authorisation decision, so nothing was actually declined; an immediate retry is the highest-value action and costs nothing."
+ },
+ "39976936e3a1860671996222": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "3ad28b82b5f9bac4a79f7872": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "3b256432eddf06f3db638660": {
+  "text": "Classified as MANDATE_ISSUE; SEND_PAYMENT_LINK had the highest expected value among the actions the policy gate allowed."
+ },
+ "3b2f00dd30e7302bf576e50f": {
+  "text": "Classified as INSTRUMENT_EXPIRED; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "3b52585636849a9b000b8f47": {
+  "text": "The customer dropped out before authorising, so we sent a link to resume rather than re-attempting a debit they never approved."
+ },
+ "3bd93f38b914603d151fecb6": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "3c7151f263110a42b6ed9cfa": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "shesh rashi",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "3dca6d37626310be8c6ac226": {
+  "text": "Classified as ISSUER_DECLINE_HARD; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "3ddf72f583e0b88ffa0e3f61": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "account closed",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "3e9f35c9f819e28ebe8905a5": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "3ec8e7d7e51712b92381ef0a": {
+  "text": "Classified as UNKNOWN; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "40acf98fd3d748304a4a8d1a": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "410c310eaff9705027b6624c": {
+  "text": "Classified as MANDATE_ISSUE; ESCALATE_HUMAN had the highest expected value among the actions the policy gate allowed."
+ },
+ "4281993a31834c85a2609fd7": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "not enough available credit",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "439688db0890d15d7fc61b4e": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "funds not available",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "43f231a0097cb2fcd68f18d0": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "440ad1a4014bbdcf44a1b27b": {
+  "text": "Classified as AUTH_NOT_COMPLETED; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "45012dd210532a26bf18049c": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "timed out",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "45aa3d92fe11e9bf0abe0f63": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "closed the app",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "45d1499c59d5c1fc630f7743": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "connection reset",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "46d3baa2c559f4f5957ab993": {
+  "text": "Classified as TRANSIENT_TIMEOUT; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "47eda44c71e3041ee880107b": {
+  "text": "Classified as UNKNOWN; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "48359f043449554c510c3d65": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "frozen",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "4882a91b362d0924c4f34d64": {
+  "canonical_class": "TECHNICAL_ERROR",
+  "confidence": 0.82,
+  "evidence_span": "gateway error",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "48e5f20e9a605023339b347d": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "4945934812cac9d4f741083d": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "49bee0134d1fbdde24f3dda9": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "did not revert",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "49cc6c7e42f13e014456b7d3": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "4a4e740375140adeb5220e80": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "umrn",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "4b6c68f1584aef654c3467bd": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "4b958adb390165494579a3e5": {
+  "language": "hi",
+  "text": "आपके बैंक ने यह भुगतान अस्वीकार कर दिया। आप दोबारा कोशिश कर सकते हैं या यहाँ दूसरा तरीका चुन सकते हैं।"
+ },
+ "4ba1185b6648fe7333233ba9": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "frozen",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "4cb30019bea1a290265d4273": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "4e9c3342ca8734b97d5baf60": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "4f6a3f16033c1b153389c01e": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "514d2f66f8fd6a7808eb1b21": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "52696a6651d886c448ba92e3": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "55204bfc01d670d76f235d88": {
+  "text": "Classified as RISK_BLOCK; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "56e400002d1235b9d0dcdf6b": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "56ee660435ee17eb1944ce44": {
+  "language": "en",
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "57b87671bbe81f990b313b32": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "586ffa05e7647f003915e058": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "did not revert",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "5a507b9191bc408698e6e123": {
+  "text": "Classified as ISSUER_DECLINE_SOFT; SEND_PAYMENT_LINK had the highest expected value among the actions the policy gate allowed."
+ },
+ "5b2bd536a4816ed27fa28e07": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "not enough available credit",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "5ccd8ad7a1747d62a259c007": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "5da3a9c5c8cbf7a54bccec9e": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "closed the app",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "5e373e508079e58246feb013": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "5e4381896ae364d8829ddc24": {
+  "text": "Classified as ISSUER_DECLINE_SOFT; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "5e6d7bc6edd4a4148c836334": {
+  "language": "hi",
+  "text": "हमारी ओर से कोई समस्या आने के कारण आपका भुगतान पूरा नहीं हुआ। कोई राशि नहीं कटी। हम जल्द दोबारा कोशिश करेंगे।"
+ },
+ "5efd5e3c7b014442e0b6c8eb": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "5f1a49b532c2e8836407fddf": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "5f28031c9504c6b66b176317": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "timed out",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "5f78c4031bf41ca4bf6f9576": {
+  "text": "Classified as UNKNOWN; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "5f93ffd8a03479ef1ad78e92": {
+  "canonical_class": "TECHNICAL_ERROR",
+  "confidence": 0.82,
+  "evidence_span": "configuration",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "6020d3fe58562e46a035fcc3": {
+  "language": "en",
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "610823d322600d0dfd66ce75": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "620c3dfc003d40fed32ffab5": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "62712208d05d111a01d3fa63": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "upi pin",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "62cd6c37f452cb4265f4e1e6": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "6396c4ee2dd385766317b683": {
+  "text": "Classified as MANDATE_ISSUE; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "63c53fd3939d283299d920b4": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "64fa8e1b12d9ad8cb9d150d7": {
+  "text": "We could not confidently classify this failure, so the gate withheld any retry and routed it to a person."
+ },
+ "654823b8f53598fa79f87733": {
+  "text": "Classified as AUTH_NOT_COMPLETED; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "6860e1032237b486b0b6a882": {
+  "text": "Classified as TECHNICAL_ERROR; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "69d0a297435b202cb4e13715": {
+  "text": "Classified as RISK_BLOCK; RETRY_SCHEDULED had the highest expected value among the actions the policy gate allowed."
+ },
+ "6b3cafe8535399e8d5ba928a": {
+  "language": "en",
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "6bdfba8d3b4251d82ad7c31e": {
+  "canonical_class": "TECHNICAL_ERROR",
+  "confidence": 0.82,
+  "evidence_span": "gateway error",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "6c52809638717d7c421d27dc": {
+  "text": "The balance was short, the customer is showing signs of repeated shortfalls, and every remaining action costs more than it could recover — so we stopped."
+ },
+ "6dcb840f07d8d58e8d2577ff": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "timeout",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "6dddf39b95751a299299d857": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "6f3ebc8b23d780350bd9664a": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "6f8be4301a9e5e0cd14209a0": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "70635796ec9b6da7a7890549": {
+  "text": "Classified as INSUFFICIENT_FUNDS; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "70b8b644a85f89e0aa4d8a78": {
+  "canonical_class": "ISSUER_DECLINE_SOFT",
+  "confidence": 0.82,
+  "evidence_span": "contact your bank",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "716440bc6973016fb3005f42": {
+  "text": "Classified as INSTRUMENT_EXPIRED; RETRY_SCHEDULED had the highest expected value among the actions the policy gate allowed."
+ },
+ "7179fb8f52be88abe5d2aedf": {
+  "canonical_class": "TECHNICAL_ERROR",
+  "confidence": 0.82,
+  "evidence_span": "configuration",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "717eb14763dbbb4651aea083": {
+  "text": "The mandate was not in a debitable state, so we moved to repair the mandate rather than presenting a debit that would be rejected."
+ },
+ "7302d4996e3cc50c047f32bb": {
+  "text": "Classified as INSUFFICIENT_FUNDS; RETRY_SCHEDULED had the highest expected value among the actions the policy gate allowed."
+ },
+ "745108d4b6bcd83a3e50cd3a": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "74678b9fb207998ca5e0f72e": {
+  "text": "Classified as MANDATE_ISSUE; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "754c201f7ca9612e6e582069": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "76a89929b951dca98242f0fa": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "upi pin",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "7719aca6f3e0074739a415c8": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "78a278452a23f6e7d3cd14da": {
+  "language": "en",
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "7c8790de6882d8737c82d419": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "7d42ba3d1ceb7908a6e3f121": {
+  "text": "Classified as UNKNOWN; REFRESH_INSTRUMENT had the highest expected value among the actions the policy gate allowed."
+ },
+ "7e4cfba9d68504560a4e53da": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "cancelled",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "8089f58005706fd214b3b369": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "upi pin",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "809f4e5e09b833cb3c2e2781": {
+  "language": "hi",
+  "text": "आपके बैंक ने इस कार्ड को अस्वीकार कर दिया, इसलिए हम इसे दोबारा नहीं आज़माएँगे। कृपया यहाँ दूसरा तरीका चुनें।"
+ },
+ "80afccd3de39d8a4aae3f2f2": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "balance",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "80ca5554b8563013a559121a": {
+  "language": "en",
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "80e840933157260a80212907": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "cancelled",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "80f34d2941659fbdd1b7b05a": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "81e63aa2f22c88fb0bd2e7df": {
+  "text": "Classified as USER_ABANDONED; ESCALATE_HUMAN had the highest expected value among the actions the policy gate allowed."
+ },
+ "82b1fafb116422766949d90b": {
+  "language": "en",
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "833f58838a3263990f49c445": {
+  "text": "Classified as RISK_BLOCK; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "846529104b8bad153c84121d": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "85606fea86c2845d413471be": {
+  "canonical_class": "TECHNICAL_ERROR",
+  "confidence": 0.82,
+  "evidence_span": "gateway error",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "86040a259baab3221a28b59c": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "balance",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "86572bc9271c3157e4e760bc": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "umrn",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "87abb3dd502cb6293dca5045": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "account closed",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "88f2a66d930938c89f6b9ebc": {
+  "text": "Classified as UNKNOWN; SEND_PAYMENT_LINK had the highest expected value among the actions the policy gate allowed."
+ },
+ "8aa42fd2a56c318ca78b48d8": {
+  "text": "Classified as INSTRUMENT_EXPIRED; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "8acf07767353c14181ec4def": {
+  "text": "Classified as ISSUER_DECLINE_HARD; RETRY_SCHEDULED had the highest expected value among the actions the policy gate allowed."
+ },
+ "8bb6558e357a70908466e6c8": {
+  "language": "hi",
+  "text": "अगले भुगतान से पहले आपकी ऑटो-पे सेटिंग में बदलाव ज़रूरी है। आप इसे यहाँ अपडेट कर सकते हैं।"
+ },
+ "8bcda29fec7ba5780ae66856": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "8c3f67f1e5da934e7f8f1e45": {
+  "text": "The balance was short and this customer has already been debited recently, so we sent a link and let them choose when to pay instead of debiting again."
+ },
+ "8c8dc12900228efe00fb3c73": {
+  "text": "Classified as TECHNICAL_ERROR; RETRY_SCHEDULED had the highest expected value among the actions the policy gate allowed."
+ },
+ "8d27addb1161a9a8d56e4f38": {
+  "language": "hi",
+  "text": "अगले भुगतान से पहले आपकी ऑटो-पे सेटिंग में बदलाव ज़रूरी है। आप इसे यहाँ अपडेट कर सकते हैं।"
+ },
+ "8de999cf25c194e9b0f69217": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "8e2287d2e7d517b685a97bfd": {
+  "text": "Classified as INSUFFICIENT_FUNDS; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "8f3f6651d52ffaf7063bca00": {
+  "language": "hi",
+  "text": "आपका सहेजा गया कार्ड समाप्त हो चुका है। जारी रखने के लिए कृपया यहाँ नया कार्ड जोड़ें।"
+ },
+ "90550aaa42c5bead895571de": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "934292d7ff3783e8d8aa6ead": {
+  "language": "hi",
+  "text": "बैंक से जवाब न मिलने के कारण आपका भुगतान पूरा नहीं हुआ। कोई राशि नहीं कटी है। हम कुछ ही देर में दोबारा कोशिश करेंगे।"
+ },
+ "94d7a01ae6d5ec03a91f82f4": {
+  "text": "Classified as INSTRUMENT_EXPIRED; ESCALATE_HUMAN had the highest expected value among the actions the policy gate allowed."
+ },
+ "9539939e23f8d765e126d4ea": {
+  "text": "Classified as TECHNICAL_ERROR; REFRESH_INSTRUMENT had the highest expected value among the actions the policy gate allowed."
+ },
+ "968a0a7f24c560c5f38924f6": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "otp",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "96e43f0372f1e348033ccb3e": {
+  "language": "en",
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "97367e0e6e9b92da2a0a904a": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "97638301d8f6d998de8ef702": {
+  "text": "Classified as USER_ABANDONED; REFRESH_INSTRUMENT had the highest expected value among the actions the policy gate allowed."
+ },
+ "97ccf76402664c34f2b6bf07": {
+  "text": "Classified as INSTRUMENT_EXPIRED; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "97f6dec6d2426c2ba1031530": {
+  "text": "Classified as TRANSIENT_TIMEOUT; REFRESH_INSTRUMENT had the highest expected value among the actions the policy gate allowed."
+ },
+ "99ae6a52e647c5cf185a8af9": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "99ccbac548709afda69f547c": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "cvv",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "9a3844a897d39da1015431fd": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "otp",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "9c0cd99502da52e7ac47def5": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "otp",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "9c58702c70217c29c414439f": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "9e5490ec35b4a3ff691cc70f": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "timeout",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "9e8597a81b990e6e0901af1e": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "a04030e10d1129668c6cbb47": {
+  "language": "hi",
+  "text": "आपका भुगतान अधूरा रह गया। जहाँ छोड़ा था वहीं से जारी रखने के लिए यह लिंक है।"
+ },
+ "a05fbb86dcdacc6911a7bcef": {
+  "text": "Classified as ISSUER_DECLINE_HARD; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "a0df781b1eac08ee0913ad00": {
+  "canonical_class": "TECHNICAL_ERROR",
+  "confidence": 0.82,
+  "evidence_span": "gateway error",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "a1f12d50a6f891a64890dd92": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "a30f824ce6dbce301200e110": {
+  "text": "Classified as TECHNICAL_ERROR; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "a35b0691b842b7b0bc04da34": {
+  "text": "Classified as USER_ABANDONED; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "a3fad304ccba0ae932db1f5b": {
+  "text": "A generic issuer decline often clears after a cooldown, so we retried once on a delay rather than immediately."
+ },
+ "a40328ee4ee7414403b05a39": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "timeout",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "a43f2c2cac7069b9f7ecb1e6": {
+  "language": "hi",
+  "text": "आपका भुगतान समय पर पूरा नहीं हुआ। इसे पूरा करने के लिए यह नया लिंक है।"
+ },
+ "a5487896e20420e7a10e65f5": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "timed out",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "a578f8308de1f7db364d09ac": {
+  "text": "Classified as TECHNICAL_ERROR; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "a589089c995292f9001663b1": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "a6abcc7d97b795d054571d18": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "a6efcf220cf9bda960d4749d": {
+  "canonical_class": "ISSUER_DECLINE_SOFT",
+  "confidence": 0.82,
+  "evidence_span": "contact your bank",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "a747665ecae60a4ac902f001": {
+  "text": "Classified as ISSUER_DECLINE_SOFT; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "a875982f30174fd05904405f": {
+  "text": "Classified as RISK_BLOCK; REFRESH_INSTRUMENT had the highest expected value among the actions the policy gate allowed."
+ },
+ "a8eb41860ab9a0954da0de11": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "cvv",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "a8feb56bff2096aaf6ec0d15": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "did not respond",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "a9fddc7c9d6a3d79d1781885": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "cancelled",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "aa3a07d52b3561e045d92894": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "balance",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "ab6b1a32625dd250d41110bf": {
+  "text": "Classified as INSTRUMENT_EXPIRED; SEND_PAYMENT_LINK had the highest expected value among the actions the policy gate allowed."
+ },
+ "abe48f74dff3ed7a8ab2930e": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "ac972a75b99b35cf01bd71de": {
+  "text": "Classified as AUTH_NOT_COMPLETED; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "adabb8a711075536ce436c53": {
+  "language": "en",
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "b024ced922f9b95bf7f17a72": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "3d secure",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "b0453e7de7ba8108b48f5303": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "b055f36de5bc774caf9d90f7": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "The card on file has expired. Please add an updated card here to continue."
+ },
+ "b108518ec27e5cec78658610": {
+  "text": "Classified as UNKNOWN; RETRY_SCHEDULED had the highest expected value among the actions the policy gate allowed."
+ },
+ "b131e3065b81cc728c8cf186": {
+  "text": "Classified as INSTRUMENT_EXPIRED; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "b40c09bb13508458f5085352": {
+  "text": "Classified as ISSUER_DECLINE_SOFT; ESCALATE_HUMAN had the highest expected value among the actions the policy gate allowed."
+ },
+ "b42210e52385ded375a675b8": {
+  "text": "Classified as AUTH_NOT_COMPLETED; RETRY_SCHEDULED had the highest expected value among the actions the policy gate allowed."
+ },
+ "b442d5149c693bfc71747e40": {
+  "text": "The stored credential has expired, so re-presenting it cannot succeed; we requested an updated token from the network instead."
+ },
+ "b60a4d7b4b8501ef304523ef": {
+  "language": "hi",
+  "text": "आपका भुगतान पूरा नहीं हो सका। आप जब चाहें इस लिंक से भुगतान कर सकते हैं — हम अपने आप दोबारा कोशिश नहीं करेंगे।"
+ },
+ "b77bfbf07825e46d71fa2c66": {
+  "canonical_class": "RISK_BLOCK",
+  "confidence": 0.9,
+  "evidence_span": "risk engine",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "b8138b0d1031c2d6c1c5efae": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "b8a6c0c0fafde094a8dd644d": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "b8eb9b9c2b8edea062dbb45e": {
+  "text": "Classified as TECHNICAL_ERROR; SEND_PAYMENT_LINK had the highest expected value among the actions the policy gate allowed."
+ },
+ "b949cb27409db06433eacf13": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "b99ff21b3c7019122d0f6c88": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "shesh rashi",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "ba1e5c2cb88b1d67c9b097ae": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "otp",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "ba622ea5e30752f5f05c8ddb": {
+  "language": "hi",
+  "text": "सुरक्षा जाँच के कारण यह भुगतान रोका गया। हमारी टीम आपसे संपर्क करेगी — अभी कुछ करने की ज़रूरत नहीं।"
+ },
+ "bd023999f695821c31dd6f7c": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "bd6c83e1d1572f48a31dfe12": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "bd7018b751846bf7234dfa04": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "bdb71f715ed49527b0920186": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "revoked",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "bea4af7e59437207f8c2f806": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "cancelled",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "bf10f053b70a9cf0fb32af5d": {
+  "text": "Classified as ISSUER_DECLINE_HARD; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "bf7899e974cd3ce471548f3c": {
+  "language": "hi",
+  "text": "आपके बैंक ने यह भुगतान अस्वीकार कर दिया। आप दोबारा कोशिश कर सकते हैं या यहाँ दूसरा तरीका चुन सकते हैं।"
+ },
+ "c0455337e2b70e58c356436a": {
+  "language": "en",
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "c06ed45551ca439451bd9410": {
+  "text": "Classified as ISSUER_DECLINE_HARD; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "c09f09921d5a74545fc96c2a": {
+  "language": "en",
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "c20cf5f23885f574a94ec488": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "c2adaee0af415b090c63d38b": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your auto-pay setup needs attention before the next payment. You can update it here."
+ },
+ "c371077a492c1959259c281c": {
+  "language": "en",
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "c42a3a4fa0637965e3549ee6": {
+  "language": "en",
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "c639984ef1b6ded3702d365c": {
+  "language": "hi",
+  "text": "बैंक से जवाब न मिलने के कारण आपका भुगतान पूरा नहीं हुआ। कोई राशि नहीं कटी है। हम कुछ ही देर में दोबारा कोशिश करेंगे।"
+ },
+ "c7a52bb70ce6f9ee493e147c": {
+  "text": "Classified as RISK_BLOCK; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "c7fcd788963805f7ee6d6636": {
+  "text": "Classified as MANDATE_ISSUE; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "c872ee782f8f7c3b5f5580cd": {
+  "text": "Classified as TRANSIENT_TIMEOUT; STOP had the highest expected value among the actions the policy gate allowed."
+ },
+ "c97f5acafb816221cc1aa03a": {
+  "text": "The balance was short at the moment of the debit, so we scheduled the retry for this customer's own learned inflow day rather than retrying immediately."
+ },
+ "ca6301b35a2df1ea45d1025a": {
+  "text": "Classified as ISSUER_DECLINE_HARD; ESCALATE_HUMAN had the highest expected value among the actions the policy gate allowed."
+ },
+ "ca6ba713f7fa305ce765f988": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "did not respond",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "cab8354f07ab0bc69ca55d8a": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "closed the app",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "cb2e55f8944ed4701ecce8fb": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "shesh rashi",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "cb68202f773ad6699b586337": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "terminated by user",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "cb6a277f30ece5f57086a6c3": {
+  "text": "The customer never approved the payment, so re-presenting the same authorisation would fail; a fresh session is the action that can actually succeed."
+ },
+ "cc0465a72255cc071367f9cc": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "cda26a94d71f6870426ac237": {
+  "text": "Classified as AUTH_NOT_COMPLETED; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "cf020b375cd8540deb4b4c33": {
+  "text": "Classified as TRANSIENT_TIMEOUT; ESCALATE_HUMAN had the highest expected value among the actions the policy gate allowed."
+ },
+ "cf0fcde98c04e3403e126051": {
+  "language": "hi",
+  "text": "आपका भुगतान समय पर पूरा नहीं हुआ। इसे पूरा करने के लिए यह नया लिंक है।"
+ },
+ "cf3854efe6bc96699541085b": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "did not respond",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "cffd879d853e84ce8677a9fe": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "server busy",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "d045a24fe2b2842a3c15a4bc": {
+  "text": "Classified as MANDATE_ISSUE; SEND_REMINDER had the highest expected value among the actions the policy gate allowed."
+ },
+ "d20ddd32c62dc778ca204489": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "d29841a789ffa06c79dc65be": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "d352b2b796bd8d952688373c": {
+  "text": "Classified as UNKNOWN; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "d40eb3eaec1d356e1354dcb6": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "otp",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "d4326caeb3b0978b60b3f2b2": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "revoked",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "d5599924209998d9761aec5b": {
+  "text": "Classified as TECHNICAL_ERROR; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "d6146a09e7b2fb725edd781c": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "d710fa9812d64e132c54631f": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "account closed",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "d72c8bf45f7a84ba30adb9e9": {
+  "text": "Classified as USER_ABANDONED; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "d7a258311bfcb477506a82fd": {
+  "language": "en",
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "d864894a22c7659bde369732": {
+  "text": "Classified as ISSUER_DECLINE_SOFT; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "da698ff48e8ef8fbdbafd6f6": {
+  "text": "Classified as RISK_BLOCK; SWITCH_METHOD_PROMPT had the highest expected value among the actions the policy gate allowed."
+ },
+ "dc207c5d72fa3e1d73ce52c1": {
+  "text": "Classified as USER_ABANDONED; RETRY_ON_INFLOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "dca57e2db1484f2e915a7040": {
+  "language": "hi",
+  "text": "आपका भुगतान पूरा नहीं हुआ। कोई राशि नहीं कटी। आप जब चाहें यहाँ दोबारा कोशिश कर सकते हैं।"
+ },
+ "dd7253e8ae86dbe14957a064": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "terminated by user",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "df9d0a035e46a161d6e2505e": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "dfb624b4d25720d683d9c3d2": {
+  "text": "Classified as MANDATE_ISSUE; RETRY_SCHEDULED had the highest expected value among the actions the policy gate allowed."
+ },
+ "dfc9b6069a7e6df2f18df7bd": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "terminated by user",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "e07e281e3a7336dabe0dc82d": {
+  "text": "The provider is failing at an elevated rate right now, so we waited rather than retrying into a live outage window."
+ },
+ "e15d3cc960645a14c6f72381": {
+  "text": "Classified as AUTH_NOT_COMPLETED; REFRESH_INSTRUMENT had the highest expected value among the actions the policy gate allowed."
+ },
+ "e17cd670605e7632720fb8f5": {
+  "canonical_class": "INSTRUMENT_EXPIRED",
+  "confidence": 0.92,
+  "evidence_span": "card validity",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "e2b85e0b382d5e41ac4d641d": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Something went wrong on our side and your payment didn't complete. Nothing was charged. We'll retry shortly."
+ },
+ "e311b8bfacfe428f90a8ebd2": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "e4195c6427605d5375fdd64f": {
+  "text": "Classified as ISSUER_DECLINE_SOFT; RETRY_NOW had the highest expected value among the actions the policy gate allowed."
+ },
+ "e541530ce4be79ffcc6130d2": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "e56f95ec7978ae02035cce93": {
+  "language": "en",
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "e571cf6b64aa3ab22e392237": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "cvv",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "e6b2a624d73e861d2dc8a03b": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't complete. Nothing was charged. You can try again here whenever you're ready."
+ },
+ "e913dcb84b867a3d878a872f": {
+  "canonical_class": "ISSUER_DECLINE_SOFT",
+  "confidence": 0.82,
+  "evidence_span": "card was declined",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "e99baa5f07075acbac89a022": {
+  "canonical_class": "RISK_BLOCK",
+  "confidence": 0.9,
+  "evidence_span": "risk engine",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "e9f28371a5ef6a72d0073b74": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment couldn't be completed. You can pay whenever you're ready using this link — we won't retry automatically."
+ },
+ "ebbf40689862222cbb0099f8": {
+  "language": "en",
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "ec9799f56f69db946f568000": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your payment didn't go through because the bank didn't respond. Nothing was charged. We'll retry shortly — no action needed."
+ },
+ "ed4d45928d26daa2e05207c8": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "funds not available",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "edef67cf064a5728246abca7": {
+  "canonical_class": "USER_ABANDONED",
+  "confidence": 0.88,
+  "evidence_span": "closed the app",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "ee0fada453bb5704cf46aace": {
+  "canonical_class": "ISSUER_DECLINE_HARD",
+  "confidence": 0.88,
+  "evidence_span": "frozen",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "ee6ec86603222eed8ccbb638": {
+  "canonical_class": "TRANSIENT_TIMEOUT",
+  "confidence": 0.9,
+  "evidence_span": "did not revert",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "f024bd1a75822b2d154441ed": {
+  "fallback_from": "ta",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "f101a1aa4f2e15e94ca688ee": {
+  "canonical_class": "INSUFFICIENT_FUNDS",
+  "confidence": 0.94,
+  "evidence_span": "funds not available",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "f23dd972f7c2ebe4b92af8d9": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "This payment was stopped by a security check. Our team will get in touch — no action needed for now."
+ },
+ "f34b3b8819b8b6b5afb57da0": {
+  "text": "Classified as ISSUER_DECLINE_HARD; REFRESH_INSTRUMENT had the highest expected value among the actions the policy gate allowed."
+ },
+ "f3b5c652ccf7ec957e388e88": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "otp",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "f444630c6ee956bc94fe3daf": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "upi pin",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "f4842f6607db3640a2a75c2a": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "f49e8727a4a8a7ed5baa29dd": {
+  "fallback_from": "mr",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "f4e8c0370b7dcb8ab1d48915": {
+  "canonical_class": "INSTRUMENT_EXPIRED",
+  "confidence": 0.92,
+  "evidence_span": "card validity",
+  "hard_decline": true,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "f512e841d3f2f6476421bf7d": {
+  "canonical_class": "AUTH_NOT_COMPLETED",
+  "confidence": 0.88,
+  "evidence_span": "otp",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "f8714d07cebf5c3a359a6056": {
+  "canonical_class": "MANDATE_ISSUE",
+  "confidence": 0.88,
+  "evidence_span": "mandate",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "fa403747cbbf827778b41229": {
+  "language": "hi",
+  "text": "आपका सहेजा गया कार्ड समाप्त हो चुका है। जारी रखने के लिए कृपया यहाँ नया कार्ड जोड़ें।"
+ },
+ "fa6989f6ab202901ca832eac": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this payment. You could try again or use another payment method here."
+ },
+ "fa7829fca4264e806b0e0653": {
+  "language": "en",
+  "text": "Your payment wasn't confirmed in time. Here's a fresh link to complete it."
+ },
+ "fb12c6a176f1364ee7abe03b": {
+  "canonical_class": "ISSUER_DECLINE_SOFT",
+  "confidence": 0.82,
+  "evidence_span": "contact your bank",
+  "hard_decline": false,
+  "injection_stripped": false,
+  "source": "heuristic_stub"
+ },
+ "fc3fa423d830573063269f10": {
+  "fallback_from": "te",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "Your bank declined this card, so we won't try it again. Please use another payment method here."
+ },
+ "fd2e2065c8c1c043722af2ba": {
+  "fallback_from": "bn",
+  "language": "en",
+  "needs_native_review": true,
+  "text": "You left before finishing your payment. Here's a link to pick up where you left off."
+ },
+ "fda7710b709f3c535de80d5f": {
+  "text": "Classified as TRANSIENT_TIMEOUT; SEND_PAYMENT_LINK had the highest expected value among the actions the policy gate allowed."
+ }
+}

@@ -56,6 +56,7 @@ class RunResult:
     chains: dict[str, RecoveryChain] = field(default_factory=dict)
     censored: int = 0
     wall_seconds: float = 0.0
+    normalizer_coverage: dict | None = None
 
 
 class RecoveryEngine:

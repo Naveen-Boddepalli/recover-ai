@@ -32,8 +32,13 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from agent.llm import make_provider
+from runtime.config import load_config
 from runtime.money import fmt_inr, fmt_inr_compact
 from runtime.timeutil import local_iso
+from taxonomy.canonical import CONTACT_ACTIONS
+
+CONTACT_ACTION_NAMES = {a.value for a in CONTACT_ACTIONS}
 
 REPO = Path(__file__).resolve().parent.parent
 DEMO_DB = REPO / "data" / "demo.db"
@@ -70,8 +75,25 @@ def q(sql: str, params: tuple = ()) -> pd.DataFrame:
     return pd.read_sql_query(sql, conn, params=params)
 
 
+@st.cache_resource
+def get_llm():
+    """Served entirely from the committed disk cache: offline and ₹0."""
+    return make_provider(load_config(), "mock")
+
+
+@st.cache_data
+def customer_language(root_attempt_id: str) -> str:
+    df = q(
+        "SELECT c.preferred_language lang FROM payment_attempts a "
+        "JOIN customers c ON c.customer_id = a.customer_id WHERE a.attempt_id=?",
+        (root_attempt_id,),
+    )
+    return df.lang.iloc[0] if len(df) else "en"
+
+
 conn = get_conn()
 metrics = load_metrics()
+LLM = get_llm()
 
 if conn is None:
     st.error(
@@ -297,6 +319,37 @@ if len(view):
                 f"{fmt_inr(runner_ev)} → this decision was worth **{fmt_inr(worth)}**"
             )
         st.markdown("  \n".join(f"- {b}" for b in bits))
+
+        # --- the LLM's other two surfaces (plan.md §10) --------------------
+        # Both are display-time only, served from the disk cache, and neither
+        # touches the decision: the model handles language, the money decisions
+        # are made by a calibrated posterior and a deterministic gate.
+        ncol, mcol = st.columns(2)
+        with ncol:
+            st.markdown("**Narration** · LLM, read-only over the trace")
+            narration = LLM.narrate(
+                {"canonical_class": row.canonical_class, "action": d.chosen_action}
+            )
+            st.info(narration or "_no cached narration for this pair_", icon="💬")
+        with mcol:
+            if d.chosen_action in CONTACT_ACTION_NAMES:
+                lang = customer_language(row.root_attempt_id)
+                st.markdown(f"**Customer message** · generated in `{lang}`")
+                msg = LLM.generate_message(
+                    {
+                        "canonical_class": row.canonical_class,
+                        "language": lang,
+                        "channel": "sms",
+                    }
+                )
+                st.success(msg or "_no cached template_", icon="✉️")
+                st.caption(
+                    "Queued, not sent. Sending is gated on consent, quiet hours "
+                    "and the frequency cap — and on explicit merchant approval."
+                )
+            else:
+                st.markdown("**Customer message**")
+                st.caption(f"`{d.chosen_action}` contacts nobody, so no message is generated.")
 
         ex = q("SELECT * FROM recovery_executions WHERE decision_id=?", (d.decision_id,))
         if len(ex):
