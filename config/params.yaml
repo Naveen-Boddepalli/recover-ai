@@ -131,6 +131,19 @@ schedule:
   retry_scheduled_delay_s: 21600    # 6 h
   link_response_window_s: 172800    # 48 h to act on a link
   max_days_to_inflow: 12
+  # The AGENT's own assumption about how long each action takes to convert,
+  # used only for the opportunity-cost term. It is a belief, not ground truth —
+  # the simulator settles on its own schedule and never reveals it.
+  expected_settle_s:
+    RETRY_NOW: 600
+    RETRY_SCHEDULED: 21600
+    RETRY_ON_INFLOW: 0              # computed from the LEARNED inflow day
+    REFRESH_INSTRUMENT: 3600
+    SEND_PAYMENT_LINK: 43200
+    SEND_REMINDER: 64800
+    SWITCH_METHOD_PROMPT: 54000
+    ESCALATE_HUMAN: 86400
+    STOP: 0
 
 # ---------------------------------------------------------------- LLM (§17)
 llm:
