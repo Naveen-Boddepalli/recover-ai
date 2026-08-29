@@ -141,6 +141,10 @@ class _Base:
             runner_up_ev_paise=runner_up.ev_paise if runner_up else None,
         )
 
+    def recheck(self, ctx: DecisionContext, action: Action, at: int):
+        """Every rung is re-gated at execution time, not just at decision time."""
+        return self._engine.recheck(ctx, action, at)
+
     def observe(self, pending, success: bool) -> None:
         return None
 

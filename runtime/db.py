@@ -187,6 +187,27 @@ CREATE TABLE IF NOT EXISTS chain_outcomes (
   total_cost_paise INTEGER NOT NULL DEFAULT 0
 );
 
+-- Per-decision reward, written when the outcome is DETERMINED. This is the
+-- contextual-bandit reward that off-policy evaluation consumes.
+CREATE TABLE IF NOT EXISTS decision_rewards (
+  decision_id   TEXT PRIMARY KEY,
+  success       INTEGER NOT NULL,
+  reward_paise  INTEGER NOT NULL,
+  v_net_paise   INTEGER NOT NULL,
+  cost_paise    INTEGER NOT NULL,
+  censored      INTEGER NOT NULL DEFAULT 0
+);
+
+-- What each TARGET policy would have chosen on the same logged context.
+-- Recorded without side effects: no execution, no charge, no message.
+-- Off-policy evaluation scores those counterfactual choices against the logs.
+CREATE TABLE IF NOT EXISTS shadow_choices (
+  decision_id TEXT NOT NULL,
+  policy      TEXT NOT NULL,
+  action      TEXT NOT NULL,
+  PRIMARY KEY (decision_id, policy)
+);
+
 -- Written by the harness (runtime/), read by eval/. Holds the oracle's view of
 -- each decision so regret vs. the unreachable ceiling can be computed. NEVER
 -- read by agent/ — tests/test_no_oracle_leak.py enforces that.

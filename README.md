@@ -1,0 +1,139 @@
+# RecoverAI — AI payment recovery agent
+
+**We don't retry payments. We decide which failures are worth money, and prove how much.**
+
+Given a failed payment, RecoverAI infers *why* it failed, estimates *what each
+recovery action is worth*, executes the highest-expected-value action inside a
+hard compliance gate, and measures the incremental rupees recovered against a
+holdout control.
+
+```bash
+uv run python -m eval.run_experiment --seeds 20
+```
+
+That one command regenerates every number in [`RESULTS.md`](RESULTS.md). If a
+figure isn't in there, it doesn't go on a slide.
+
+---
+
+## What this is, and is not
+
+> ⚠️ **Every number in this repository comes from a calibrated simulation.**
+> No real money moves. There is no PSP account, no KYC, no merchant onboarding
+> — the executor is a simulator behind a gateway-shaped interface. Sources and
+> weaknesses for the generator's distributions are in
+> [`data/CALIBRATION.md`](data/CALIBRATION.md).
+
+**Not** a live PSP integration · **not** a fraud/chargeback system · **not** an
+autonomous message sender (messages are generated and queued; sending is gated
+on consent). **No card data ever** — the system operates on gateway tokens and
+mandate IDs only. No PAN, no CVV, no PCI scope.
+
+## Why it's built this way
+
+Three decisions carry the project:
+
+**1. Failures are not fungible.** A UPI timeout and a stolen-card decline can
+be the same amount and have opposite correct actions. Eleven canonical classes,
+resolved from messy multi-gateway error strings by a dictionary first
+(91% of volume, instant and auditable) and an LLM only for what the dictionary
+has never seen.
+
+**2. Decide by expected value, not probability.** `₹50,000 at 24%` is worth
+₹12,000; `₹2,000 at 91%` is worth ₹1,820. A probability threshold gets that
+backwards. Every action is scored:
+
+```
+EV(a) = p(a)·V_net − c_exec(a) − c_harm(a) − c_opportunity(a)
+```
+
+`STOP` is a first-class action with `EV = 0`, so when nothing beats zero the
+system stops — that's what makes it an optimiser rather than a retry bot.
+`V_net` is net of contribution margin and MDR, because recovering ₹100 does not
+add ₹100 of value. `c_harm` prices customer annoyance and NSF-fee risk, so
+hammering someone who is already short of money is expensive by construction.
+
+**3. Report incremental recovery, not recovery rate.** Recovery rate counts
+customers who would have paid anyway. 10% of customers are held out, receive no
+intervention at all, and the headline is the difference — with bootstrap
+confidence intervals, broken out per failure class, and classes whose interval
+crosses zero published as *no detectable lift*.
+
+## The safety argument
+
+The **Policy Gate** sits downstream of the model and can only remove options,
+never add them. Fifteen deterministic, unit-tested rules with veto power:
+
+| | |
+|---|---|
+| `G-HARD` | hard declines are **never** retried — a circuit breaker the model cannot argue with |
+| `G-IDEM` | deterministic idempotency key, `UNIQUE` in the database — the double-charge guard |
+| `G-DISTRESS` | stop debiting an account that keeps coming up short |
+| `G-QUIET` `G-CONSENT` `G-FREQ` | no message without consent, outside 09:00–21:00 local, or past the frequency cap |
+| `G-MANDATE` | recurring debits need a valid mandate, a served pre-debit notice, and AFA |
+| `G-CAPACITY` | human review is a finite daily queue, not a cheap action |
+
+Both the model's intended action and the gate's chosen action are logged, so
+*"how often does policy override the model, and what does it cost?"* is a
+number — the safety tax — rather than a claim. **The gate is re-evaluated at
+execution time, not just at decision time**, because hours pass in between and
+counters move.
+
+⚠️ The specific caps encode network and RBI rules **best-effort only** and must
+be re-verified against current rulebooks before any production use. The
+*mechanism* is right regardless of whether a cap is 15 or 12.
+
+## The evaluation is the deliverable
+
+- **Baseline ladder** B0 no-intervention → B1 blind retry → **B2 industry rules
+  (the honest bar)** → B3 RecoverAI → **B4 oracle ceiling**. The headline metric
+  is `(B3 − B2) / (B4 − B2)`: how much of the *achievable* gap we close.
+- **The ceiling is unreachable by construction.** The simulator holds a hidden
+  per-customer liquidity latent that the agent's feature set cannot recover. We
+  handicapped ourselves on purpose.
+- **The simulator is frozen and hash-committed.** `sha256(sim/oracle.py)` is
+  written into `run_meta` on every run and reprinted in `RESULTS.md`, so *"we
+  didn't tune the simulator until the agent looked good"* is checkable. It has
+  been amended once; both hashes and the reason are in `CALIBRATION.md`.
+- **`tests/test_no_oracle_leak.py`** is mechanical proof the evaluation isn't
+  circular: `agent/` cannot import `sim/` at all.
+- **Off-policy evaluation** (SNIPS + doubly-robust, from logged propensities)
+  scores policies we never ran, cross-checked against their real runs and marked
+  *unreliable* when overlap or effective sample size is poor.
+
+## Cost: ₹0
+
+No GPU anywhere — the model is a closed-form Beta-Binomial posterior. No
+database server (SQLite), no cloud scheduler (virtual clock), no PSP account.
+The LLM sits behind a dictionary and a disk cache, and the demo runs on
+`LLM_PROVIDER=mock`: offline, deterministic, and free. Notional LLM cost is
+still logged at published API rates so *"what would this cost at 100,000
+failures a month?"* has a real answer.
+
+All dependencies are MIT/BSD/Apache-2.0 or public domain. No copyleft, no paid
+tiers, no proprietary services required.
+
+## Layout
+
+```
+taxonomy/    canonical enums + (psp, rail, code) dictionary   [frozen contract]
+agent/       normalizer · features · model · ev · policy_gate · decide · learner
+sim/         generator · oracle (HIDDEN) · clock · executor · dialects
+runtime/     db · scheduler · engine · trace · money · config
+eval/        baselines B0–B4 · metrics · ope · run_experiment · sensitivity
+tests/       policy gate · idempotency · oracle-leak lint · money integers · evaluation
+```
+
+## Running things
+
+```bash
+uv sync                                            # reproduce the environment
+uv run pytest                                      # the safety assertions
+uv run python -m eval.run_experiment --seeds 20    # regenerate RESULTS.md
+uv run python -m eval.sensitivity --seeds 5        # attribution-window sweep
+uv run python -m scripts.checkpoint_phase4         # watch a campaign replay
+```
+
+Reproducibility: `uv.lock` and `.python-version` are committed, every run takes
+a `--seed`, the world/oracle/agent RNG streams are separate, and LLM calls are
+temperature-0 and cached.

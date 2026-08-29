@@ -51,6 +51,7 @@ class RunResult:
     n_failures: int
     n_decisions: int
     n_executions: int
+    n_suppressed: int
     learner: Learner | None
     chains: dict[str, RecoveryChain] = field(default_factory=dict)
     censored: int = 0
@@ -71,6 +72,7 @@ class RecoveryEngine:
         clock: SimClock,
         rng: np.random.Generator,
         chains: dict[str, RecoveryChain] | None = None,
+        shadow_policies: dict[str, object] | None = None,
     ) -> None:
         self.conn = conn
         self.world = world
@@ -101,6 +103,12 @@ class RecoveryEngine:
         self.attempt_rows: dict[str, dict] = {}
         self.n_decisions = 0
         self.n_executions = 0
+        #: actions vetoed by the gate at execution time, after being approved
+        #: at decision time — the TOCTOU counter
+        self.n_suppressed = 0
+        #: Target policies queried on each logged context WITHOUT side effects,
+        #: so off-policy evaluation has something to score (plan.md §8.2).
+        self.shadow_policies = shadow_policies or {}
 
     # -- setup -------------------------------------------------------------
 
@@ -184,6 +192,7 @@ class RecoveryEngine:
             for p in self.pendings.values():
                 if not p.resolved:
                     self.learner.censor(p)
+                    self._record_reward(p, False, censored=True)
                     censored += 1
         self._write_chain_outcomes()
         return RunResult(
@@ -193,6 +202,7 @@ class RecoveryEngine:
             n_failures=len(self.chains),
             n_decisions=self.n_decisions,
             n_executions=self.n_executions,
+            n_suppressed=self.n_suppressed,
             learner=self.learner,
             chains=self.chains,
             censored=censored,
@@ -240,6 +250,7 @@ class RecoveryEngine:
         self.decision_ctx[decision.decision_id] = ctx
         self._persist_decision(decision, ctx)
         self._record_oracle_view(decision, ctx, chain, now)
+        self._record_shadow_choices(decision, ctx)
 
         if decision.chosen_action is Action.STOP:
             return
@@ -255,12 +266,41 @@ class RecoveryEngine:
         chain = self.chains[decision.root_attempt_id]
         if chain.resolved:
             return
-        ctx = self.decision_ctx[decision_id]
         action = decision.chosen_action
 
-        # The gate is re-evaluated at EXECUTION time, not only at decision
-        # time: hours have passed, counters have moved, and a kill switch must
-        # be honoured within one tick.
+        # Re-gate at EXECUTION time against FRESH counters. Hours have passed
+        # since the decision; other actions on this customer have landed and a
+        # kill switch must be honoured within one tick. Without this, two
+        # messages that were each legal when planned can breach the frequency
+        # cap when they actually send.
+        row = self.attempt_rows[decision.root_attempt_id]
+        cls = self._classification[decision.root_attempt_id]
+        ctx = self.store.build(
+            row,
+            cls,
+            now=now,
+            chain_retries=chain.retry_index,
+            chain_contacts=chain.n_contacts,
+            nsf_retries_done=chain.nsf_retries_done,
+            in_flight_until=chain.in_flight_until,
+            root_attempt_id=decision.root_attempt_id,
+        )
+        self.decision_ctx[decision_id] = ctx
+        verdict = self.policy.recheck(ctx, action, now)
+        if not verdict.allowed:
+            self.n_suppressed += 1
+            self.conn.execute(
+                "UPDATE recovery_decisions SET gate_verdict=? WHERE decision_id=?",
+                (f"vetoed_at_execution:{verdict.veto_rule}", decision_id),
+            )
+            # The chain is not abandoned: decide again with the fresh counters.
+            if (
+                now <= chain.failed_at + self.window_s
+                and self.chain_decisions.get(chain.root_attempt_id, 0) < MAX_DECISIONS_PER_CHAIN
+            ):
+                self.sched.enqueue("decide", chain.root_attempt_id, now + RE_DECIDE_DELAY_S)
+            return
+
         result = self.psp.execute(
             decision_id, chain, action, at=now, slot=decision.scheduled_for or now
         )
@@ -330,14 +370,19 @@ class RecoveryEngine:
             if exec_row is not None:
                 self.psp.settle(chain, exec_row["execution_id"], decision.chosen_action, now)
                 self._cancel_chain_jobs(chain.root_attempt_id)
-            if self.learner is not None and pending is not None:
-                self.learner.resolve(pending, True)
+            if pending is not None:
+                if self.learner is not None:
+                    self.learner.resolve(pending, True)
+                self._record_reward(pending, True)
             return
 
         # A success that lands OUTSIDE the attribution window does not count as
         # a recovery — that is what the window means (plan.md §21.7).
-        if self.learner is not None and pending is not None:
-            self.learner.resolve(pending, bool(success and within_window))
+        if pending is not None:
+            determined = bool(success and within_window)
+            if self.learner is not None:
+                self.learner.resolve(pending, determined)
+            self._record_reward(pending, determined)
 
         still_open = not chain.resolved and within_window
         if (
@@ -411,6 +456,32 @@ class RecoveryEngine:
                 d.candidate_json(),
                 d.arm,
                 d.reasoning,
+            ),
+        )
+
+    def _record_shadow_choices(self, d: Decision, ctx) -> None:
+        if not self.shadow_policies:
+            return
+        rows = []
+        for name, policy in self.shadow_policies.items():
+            # Deliberately NOT wrapped in try/except. A silent handler here hid
+            # a plumbing bug that emptied the entire OPE table while the report
+            # still rendered — with zeros that looked like a finding.
+            rows.append((d.decision_id, name, policy.decide(ctx).chosen_action.value))
+        if rows:
+            self.conn.executemany("INSERT OR REPLACE INTO shadow_choices VALUES (?,?,?)", rows)
+
+    def _record_reward(self, pending, success: bool, censored: bool = False) -> None:
+        reward = (pending.v_net_paise if success else 0) - pending.cost_paise
+        self.conn.execute(
+            "INSERT OR REPLACE INTO decision_rewards VALUES (?,?,?,?,?,?)",
+            (
+                pending.decision_id,
+                int(success),
+                int(reward),
+                pending.v_net_paise,
+                pending.cost_paise,
+                int(censored),
             ),
         )
 

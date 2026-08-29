@@ -191,6 +191,12 @@ INFLOW_PEAK = 0.72
 INFLOW_TAU_DAYS = 2.2
 #: Large debits are harder to cover than small ones on a short balance.
 NSF_AMOUNT_TAU_PAISE = 900_000.0
+#: Time constant for organic self-recovery. FIXED, and deliberately NOT a
+#: function of the attribution window: how quickly a customer pays of their own
+#: accord is a fact about the customer, not about how long we chose to watch.
+#: (Amended in Phase 5 — see the AMENDMENT note at the foot of this file.)
+ORGANIC_TAU_DAYS = 2.7
+ORGANIC_HORIZON_DAYS = 60
 #: Ceiling so no action is ever a certainty.
 P_MAX = 0.94
 P_MIN = 0.0005
@@ -292,23 +298,30 @@ def draw_organic_recovery(
     hidden: HiddenCustomer,
     true_class: FailureClass,
     failed_at: int,
-    window_days: int,
+    window_days: int,  # noqa: ARG001 - retained for call-site compatibility
     days_to_inflow: int,
 ) -> int | None:
     """When (if ever) this chain self-recovers with no intervention.
 
     Drawn for EVERY chain, treatment and holdout alike, so that "would they
-    have paid anyway?" has a ground-truth answer we can check the holdout
-    estimator against.
+    have paid anyway?" has a ground-truth answer the holdout estimator can be
+    checked against.
+
+    The draw is INDEPENDENT of the attribution window. The window decides
+    whether a self-recovery is *counted*, never whether it *happens* — how soon
+    a customer pays of their own accord is a fact about the customer, not about
+    how long we chose to watch. Getting this wrong makes any comparison across
+    windows incoherent, because the process being measured changes with the
+    measurement.
     """
     if rng.random() >= p_organic_recovery(hidden, true_class):
         return None
     if true_class is FC.INSUFFICIENT_FUNDS:
         # Short-of-money customers self-pay around their own inflow.
-        day = min(window_days, max(0, days_to_inflow)) + rng.exponential(0.9)
+        day = max(0, days_to_inflow) + rng.exponential(0.9)
     else:
-        day = rng.exponential(window_days / 2.6)
-    if day > window_days:
+        day = rng.exponential(ORGANIC_TAU_DAYS)
+    if day > ORGANIC_HORIZON_DAYS:
         return None
     return int(failed_at + day * DAY + rng.integers(0, DAY))
 
@@ -368,3 +381,32 @@ def params_sha256() -> str:
     touched after the results were produced — and you can prove it wasn't.
     """
     return hashlib.sha256(inspect.getsource(inspect.getmodule(p_success)).encode()).hexdigest()
+
+
+# ---------------------------------------------------------------------------
+# AMENDMENT LOG
+#
+# This file was frozen at the end of Phase 1, before the agent existed
+# (plan.md §25). It has been amended exactly once since, and the change is
+# recorded here rather than quietly absorbed.
+#
+# Phase 5 — `draw_organic_recovery` no longer takes its time constant from the
+#   attribution window.
+#
+#   The bug: organic recovery times were drawn as `exponential(window_days/2.6)`
+#   and truncated at `window_days`, so the organic process ITSELF changed
+#   whenever the window changed. That is fine at a fixed 7-day window — the
+#   rates were calibrated there — but it makes the window sensitivity analysis
+#   incoherent, because widening the window altered the thing being measured
+#   instead of how long it was measured for.
+#
+#   Why this is not simulator tuning: the change is to the STRUCTURE of the
+#   process, not to any success probability, and its direction does not favour
+#   the agent. Organic recovery is what the holdout arm measures and what gets
+#   SUBTRACTED from the treatment arm, so raising it lowers the headline lift.
+#   No `BASE_SUCCESS` value, no `ORGANIC_RECOVERY_7D` value, and no outage
+#   parameter was touched.
+#
+#   Both hashes are recorded in data/CALIBRATION.md, and every number in
+#   RESULTS.md was regenerated after the amendment.
+# ---------------------------------------------------------------------------

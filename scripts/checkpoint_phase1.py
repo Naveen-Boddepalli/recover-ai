@@ -60,7 +60,15 @@ def main(seed: int = 20260828, db_path: str = "data/phase1.db") -> None:
         )
 
     failed_paise = sum(c.amount_paise for c in chains)
-    organic = [c for c in chains if c.organic_recovery_at is not None]
+    # Only self-recoveries that land INSIDE the attribution window count. The
+    # draw itself is window-independent (see sim/oracle.py AMENDMENT LOG); the
+    # window decides what is credited, not what happens.
+    horizon = window * DAY
+    organic = [
+        c
+        for c in chains
+        if c.organic_recovery_at is not None and c.organic_recovery_at <= c.failed_at + horizon
+    ]
     organic_paise = sum(c.amount_paise for c in organic)
 
     print("=" * 74)
@@ -92,7 +100,11 @@ def main(seed: int = 20260828, db_path: str = "data/phase1.db") -> None:
         by_cls[c.true_class.value].append(c)
     print(f"    {'class':<22}{'chains':>8}{'stranded':>12}{'organic':>10}{'organic ₹':>12}")
     for cls, rows in sorted(by_cls.items(), key=lambda kv: -len(kv[1])):
-        rec = [r for r in rows if r.organic_recovery_at is not None]
+        rec = [
+            r
+            for r in rows
+            if r.organic_recovery_at is not None and r.organic_recovery_at <= r.failed_at + horizon
+        ]
         val = sum(r.amount_paise for r in rows)
         rval = sum(r.amount_paise for r in rec)
         print(

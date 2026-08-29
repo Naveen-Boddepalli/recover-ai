@@ -64,11 +64,37 @@ and the reported headroom would be meaningless. We handicapped ourselves on
 purpose, and the B4 oracle row in the baseline ladder is therefore genuinely
 unreachable.
 
-## Freeze proof
+## Freeze proof, and the one amendment
 
-`sim/oracle.py` parameters were frozen before the agent was built. Every run
-writes `sha256(sim/oracle.py)` into `run_meta.oracle_sha256`, and `RESULTS.md`
-reprints it. If that hash does not match the committed file, the simulator was
-edited after the results were produced — the claim "we did not tune the
-simulator until the agent looked good" is checkable, not merely asserted
+`sim/oracle.py` was frozen at the end of Phase 1, **before the agent existed**.
+Every run writes `sha256(sim/oracle.py)` into `run_meta.oracle_sha256`, and
+`RESULTS.md` reprints it. If that hash does not match the committed file, the
+simulator was edited after the results were produced — so "we did not tune the
+simulator until the agent looked good" is checkable rather than asserted
 (plan.md §25).
+
+It has been amended **once**, and rather than quietly absorbing the change we
+record both hashes:
+
+| | sha256 (first 16) | |
+|---|---|---|
+| Frozen, end of Phase 1 | `96b1faf246ac0b63` | original |
+| Amended, Phase 5 | `3d80dcef96333407` | current — used for every number in RESULTS.md |
+
+**What changed.** `draw_organic_recovery` took its time constant from the
+attribution window (`exponential(window_days / 2.6)`, truncated at
+`window_days`). That meant the organic-recovery *process itself* changed
+whenever the window changed, which is harmless at a fixed 7-day window — the
+rates were calibrated there — but makes the window sensitivity analysis
+incoherent, because widening the window altered the thing being measured rather
+than how long it was measured for. Organic recovery is now drawn from a fixed
+per-customer, per-class distribution; the window decides only what gets
+*credited*.
+
+**Why this is not simulator tuning.** The change is structural, not numeric: no
+`BASE_SUCCESS` entry, no `ORGANIC_RECOVERY_7D` entry, and no outage parameter
+was touched. Its direction does not favour the agent either — organic recovery
+is precisely what the holdout arm measures and what is SUBTRACTED from the
+treatment arm, so any increase in it *lowers* the headline lift. The full
+reasoning is in the AMENDMENT LOG at the foot of `sim/oracle.py`, and every
+number in `RESULTS.md` was regenerated afterwards.

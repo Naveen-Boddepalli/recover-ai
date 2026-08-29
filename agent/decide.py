@@ -179,6 +179,19 @@ class DecisionEngine:
     def note_escalation(self, at: int) -> None:
         self._escalation_ledger[at // DAY] = self._escalation_ledger.get(at // DAY, 0) + 1
 
+    def recheck(self, ctx: DecisionContext, action: Action, at: int):
+        """Re-evaluate the gate at EXECUTION time.
+
+        A decision made at 14:00 may execute at 09:00 the next morning. In
+        between, other actions on the same customer have landed, counters have
+        moved, and a kill switch may have been thrown. Approving once at
+        decision time and acting on it hours later is how a frequency cap gets
+        breached by two messages that were each individually legal when
+        planned. The gate has to be the last word before money or a message
+        moves, not the first.
+        """
+        return self.gate.evaluate(action, self.gate_context(ctx, at))
+
     # -- scoring ------------------------------------------------------------
 
     def score(self, ctx: DecisionContext) -> tuple[list[Candidate], dict[Action, Verdict]]:

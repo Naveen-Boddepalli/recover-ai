@@ -36,6 +36,7 @@ def run_policy(
     cfg: dict | None = None,
     world=None,
     learn: bool = True,
+    shadow: dict | None = None,
 ) -> tuple[RunResult, object]:
     """`policy_factory(cfg, model, cost_model, gate, rng, psp)` -> policy."""
     cfg = cfg or load_config()
@@ -76,6 +77,7 @@ def run_policy(
         clock=clock,
         rng=rng,
         chains=chains,
+        shadow_policies=shadow,
     )
     run_id = f"R-{policy.name}-{seed}"
     engine.run_id = run_id
