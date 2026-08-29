@@ -669,13 +669,29 @@ def write_results(
     a("Published deliberately (plan.md §12.4). A system with no listed weaknesses")
     a("has not been measured.")
     a("")
-    for cls, d in sorted(pc.items(), key=lambda kv: kv[1]["lift"][0]):
-        m, lo, hi = d["lift"]
-        if lo <= 0 <= hi:
-            a(
-                f"- **{cls}: no detectable lift** (n≈{d['n']}, CI {lo:+.1%} to {hi:+.1%}). "
-                "Reported rather than hidden."
-            )
+    undetectable = [
+        (cls, d)
+        for cls, d in sorted(pc.items(), key=lambda kv: kv[1]["lift"][0])
+        if d["lift"][1] <= 0 <= d["lift"][2]
+    ]
+    for cls, d in undetectable:
+        _m, lo, hi = d["lift"]
+        a(
+            f"- **{cls}: no detectable lift** (n≈{d['n']}, CI {lo:+.1%} to {hi:+.1%}). "
+            "Reported rather than hidden."
+        )
+    if not undetectable and pc:
+        a("- **Every failure class shows detectable lift, which is a warning sign,")
+        a("  not a triumph.** The plan expected some classes to come back")
+        a("  inconclusive, and a result where everything works is usually a result")
+        a("  about the simulator. Two things drive it here: the ground-truth model")
+        a("  gives every class at least one action with a materially better success")
+        a("  rate than doing nothing, and averaging over 20 seeds tightens the")
+        a("  intervals well below what a single run supports. On the smallest")
+        a("  classes the per-seed holdout is only a handful of chains, so the")
+        a("  per-class point estimates are far softer than the intervals imply.")
+        a("  Treat the per-class ranking as directional and the aggregate as the")
+        a("  measured result.")
     a("")
     a("- **Learned inflow day is weak for thin histories.** Roughly 47% of")
     a("  customers fall below 0.30 confidence in a 60-day window, and the")

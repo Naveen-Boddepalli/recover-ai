@@ -7,14 +7,14 @@ value-maximising policy, because value it cannot be credited for is not
 value. Lengthening the window raises measured recovery but muddies
 attribution — more of what it counts would have happened anyway.
 
-Seeds per window: 3. Headline results use **7 days**.
+Seeds per window: 5. Headline results use **7 days**.
 
 | window | incremental lift | NSF lift | organic (holdout) | RETRY_ON_INFLOW share | incremental ₹ |
 |---|---|---|---|---|---|
-| **3d** | +49.0% [+47.3%, +50.7%] | +26.2% | 13.5% | 0.6% | ₹51.88L |
-| **7d**  ← headline | +50.3% [+48.0%, +52.7%] | +32.1% | 19.2% | 1.6% | ₹53.55L |
-| **14d** | +52.4% [+50.6%, +54.1%] | +37.7% | 20.9% | 4.3% | ₹55.65L |
-| **21d** | +52.4% [+51.2%, +53.5%] | +35.7% | 22.9% | 4.6% | ₹55.60L |
+| **3d** | +48.0% [+43.9%, +52.2%] | +22.6% | 14.2% | 1.1% | ₹50.77L |
+| **7d**  ← headline | +49.3% [+45.7%, +53.0%] | +32.7% | 20.6% | 1.8% | ₹52.30L |
+| **14d** | +51.2% [+48.4%, +54.0%] | +37.8% | 22.6% | 2.9% | ₹54.28L |
+| **21d** | +51.8% [+49.4%, +54.3%] | +38.2% | 23.9% | 4.6% | ₹54.85L |
 
 ## Reading this
 

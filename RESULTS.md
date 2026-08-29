@@ -8,7 +8,7 @@
 > [data/CALIBRATION.md](data/CALIBRATION.md).
 
 - seeds: **20** · attribution window: **7 days** · holdout: **10%** (randomised per customer)
-- wall clock for the whole sweep: **130.9s**
+- wall clock for the whole sweep: **134.8s**
 - `sha256(config/params.yaml)` = `a2d7fd3e4f706969…`
 - `sha256(sim/oracle.py)` = `3d80dcef96333407…` — the frozen simulator (see CALIBRATION.md → Freeze proof)
 
@@ -216,6 +216,17 @@ code never reaches the model at all, because the dictionary answers first.
 Published deliberately (plan.md §12.4). A system with no listed weaknesses
 has not been measured.
 
+- **Every failure class shows detectable lift, which is a warning sign,
+  not a triumph.** The plan expected some classes to come back
+  inconclusive, and a result where everything works is usually a result
+  about the simulator. Two things drive it here: the ground-truth model
+  gives every class at least one action with a materially better success
+  rate than doing nothing, and averaging over 20 seeds tightens the
+  intervals well below what a single run supports. On the smallest
+  classes the per-seed holdout is only a handful of chains, so the
+  per-class point estimates are far softer than the intervals imply.
+  Treat the per-class ranking as directional and the aggregate as the
+  measured result.
 
 - **Learned inflow day is weak for thin histories.** Roughly 47% of
   customers fall below 0.30 confidence in a 60-day window, and the
