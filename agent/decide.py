@@ -96,6 +96,8 @@ class DecisionEngine:
         self.policy_version = str(cfg["meta"]["policy_version"])
         self.quiet = tuple(cfg["gate"]["quiet_hours_local"])
         self.n_decisions = 0
+        #: day-of-run -> escalations already queued, for G-CAPACITY
+        self._escalation_ledger: dict[int, int] = {}
 
     # -- scheduling ---------------------------------------------------------
 
@@ -165,9 +167,17 @@ class DecisionEngine:
             pre_debit_notice_served=True,
             afa_satisfied=True,
             in_flight_until=ctx.in_flight_until,
+            escalations_today=self.escalations_today(at),
+            max_escalations_per_day=int(g.get("max_escalations_per_day", 10)),
             kill_switch=bool(g["kill_switch"]),
             merchant_paused=ctx.merchant_id in (g.get("paused_merchants") or []),
         )
+
+    def escalations_today(self, at: int) -> int:
+        return self._escalation_ledger.get(at // DAY, 0)
+
+    def note_escalation(self, at: int) -> None:
+        self._escalation_ledger[at // DAY] = self._escalation_ledger.get(at // DAY, 0) + 1
 
     # -- scoring ------------------------------------------------------------
 
@@ -262,6 +272,8 @@ class DecisionEngine:
             propensity = 1.0 if chosen == greedy else 0.0
 
         self.n_decisions += 1
+        if chosen is Action.ESCALATE_HUMAN:
+            self.note_escalation(self.schedule_for(chosen, ctx))
         chosen_c = by_action[chosen]
         runner_up = next((c for c in allowed if c.action != chosen), None)
         verdict = verdicts[chosen]

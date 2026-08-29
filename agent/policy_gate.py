@@ -75,6 +75,9 @@ class GateContext:
     # execution state
     in_flight_until: int = 0
     seen_idempotency_keys: frozenset[str] = frozenset()
+    # capacity
+    escalations_today: int = 0
+    max_escalations_per_day: int = 10
     # operability
     kill_switch: bool = False
     merchant_paused: bool = False
@@ -234,6 +237,38 @@ def _g_mandate(a: Action, c: GateContext):
     return None
 
 
+#: Rails on which an action is physically meaningful. A card account-updater
+#: cannot refresh a UPI VPA or a netbanking login, and re-mandating only exists
+#: where there is a mandate. Without this the EV rule discovers that
+#: REFRESH_INSTRUMENT is nearly free, has a non-zero modelled success rate on
+#: every class, and therefore "should" be attempted on everything — which is
+#: not a thing that can actually be done.
+ACTION_RAILS: dict[Action, frozenset[str]] = {
+    Action.REFRESH_INSTRUMENT: frozenset({"card", "mandate"}),
+}
+
+
+def _g_applicable(a: Action, c: GateContext):
+    """Some actions do not exist on some rails. Physics, not policy."""
+    rails = ACTION_RAILS.get(a)
+    if rails is not None and c.rail not in rails:
+        return ("G-APPLICABLE", f"{a.value} is not available on rail {c.rail}")
+    return None
+
+
+def _g_capacity(a: Action, c: GateContext):
+    """Human review is a finite daily queue.
+
+    Without this the EV rule discovers that escalating is a cheap, reliable
+    action and escalates a third of all failures — which is not an operating
+    model any merchant would fund. Making the constraint explicit forces the
+    queue to be spent on the cases that justify it.
+    """
+    if a is Action.ESCALATE_HUMAN and c.escalations_today >= c.max_escalations_per_day:
+        return ("G-CAPACITY", f"human review queue full for today ({c.escalations_today})")
+    return None
+
+
 def _g_amount(a: Action, c: GateContext):
     """Above the merchant's ceiling, a human decides. Blast-radius control."""
     if c.amount_paise > c.merchant_ceiling_paise and a not in (Action.ESCALATE_HUMAN, Action.STOP):
@@ -246,9 +281,11 @@ def _g_amount(a: Action, c: GateContext):
 RULES = (
     _g_kill,
     _g_hard,
+    _g_applicable,
     _g_unknown,
     _g_mandate,
     _g_amount,
+    _g_capacity,
     _g_budget,
     _g_chain,
     _g_inflight,

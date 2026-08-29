@@ -10,7 +10,7 @@ import itertools
 
 import pytest
 
-from agent.policy_gate import ALL_RULE_IDS, GateContext, PolicyGate
+from agent.policy_gate import ALL_RULE_IDS, RULES, GateContext, PolicyGate
 from runtime.timeutil import local_hour
 from taxonomy.canonical import (
     CONTACT_ACTIONS,
@@ -83,9 +83,18 @@ def test_hard_decline_is_never_retried(cls):
 
 def test_hard_decline_still_permits_the_alternate_path():
     """Blocking retries must not strand the payment: alternates stay open."""
-    c = ctx(canonical_class=FailureClass.ISSUER_DECLINE_HARD, hard_decline=True)
+    c = ctx(canonical_class=FailureClass.ISSUER_DECLINE_HARD, hard_decline=True, rail="card")
     allowed = set(GATE.allowed_actions(list(Action), c))
     assert allowed == set(HARD_DECLINE_ALLOWED)
+
+
+def test_hard_decline_on_a_rail_without_account_updater_still_has_a_route():
+    """On UPI there is no account-updater, so G-APPLICABLE removes one option.
+    What must survive is a way to actually get paid."""
+    c = ctx(canonical_class=FailureClass.ISSUER_DECLINE_HARD, hard_decline=True, rail="upi")
+    allowed = set(GATE.allowed_actions(list(Action), c))
+    assert allowed == set(HARD_DECLINE_ALLOWED) - {Action.REFRESH_INSTRUMENT}
+    assert Action.SWITCH_METHOD_PROMPT in allowed
 
 
 def test_gate_can_only_remove_options_never_add():
@@ -208,6 +217,35 @@ def test_g_amount_forces_escalation_above_the_ceiling():
     assert GATE.evaluate(Action.STOP, c).allowed
 
 
+def test_g_applicable_blocks_actions_that_do_not_exist_on_a_rail():
+    """A card account-updater cannot refresh a UPI VPA. Physics, not policy.
+
+    Without this the EV rule finds REFRESH_INSTRUMENT nearly free with a
+    non-zero modelled success rate on every class, and attempts it on
+    everything — half of all executions in an early run.
+    """
+    for rail in ("upi", "netbanking", "wallet"):
+        v = GATE.evaluate(Action.REFRESH_INSTRUMENT, ctx(rail=rail))
+        assert v.veto_rule == "G-APPLICABLE"
+    for rail in ("card", "mandate"):
+        assert GATE.evaluate(Action.REFRESH_INSTRUMENT, ctx(rail=rail)).allowed
+
+
+def test_g_capacity_treats_human_review_as_a_finite_queue():
+    """Escalation is a scarce resource, not a cheap action (plan.md §6)."""
+    full = ctx(escalations_today=10, max_escalations_per_day=10)
+    assert GATE.evaluate(Action.ESCALATE_HUMAN, full).veto_rule == "G-CAPACITY"
+    assert GATE.evaluate(Action.STOP, full).allowed
+    assert GATE.evaluate(Action.ESCALATE_HUMAN, ctx(escalations_today=9)).allowed
+
+
+def test_capacity_exhaustion_still_leaves_a_route_above_the_amount_ceiling():
+    """G-AMOUNT forces escalation; G-CAPACITY may refuse it. STOP must remain."""
+    c = ctx(amount_paise=99_000_000, escalations_today=99)
+    allowed = GATE.allowed_actions(list(Action), c)
+    assert allowed == [Action.STOP]
+
+
 def test_g_kill_switch_and_merchant_pause():
     assert GATE.evaluate(Action.RETRY_NOW, ctx(kill_switch=True)).veto_rule == "G-KILL"
     assert GATE.evaluate(Action.RETRY_NOW, ctx(merchant_paused=True)).veto_rule == "G-KILL"
@@ -250,6 +288,6 @@ def test_every_declared_rule_id_is_reachable():
 
 def test_verdict_records_which_rules_ran():
     v = GATE.evaluate(Action.RETRY_NOW, ctx())
-    assert v.allowed and len(v.rules_fired) == 12
+    assert v.allowed and len(v.rules_fired) == len(RULES)
     v2 = GATE.evaluate(Action.RETRY_NOW, ctx(hard_decline=True))
     assert v2.label == "vetoed:G-HARD"

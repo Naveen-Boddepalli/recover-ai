@@ -82,6 +82,7 @@ class RecoveryChain:
     organic_recovery_at: int | None = None
 
     retry_index: int = 0
+    nsf_retries_done: int = 0  # drives G-DISTRESS
     n_contacts: int = 0
     n_actions: int = 0
     mandate_ok: bool = True

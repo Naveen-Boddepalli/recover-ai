@@ -48,6 +48,7 @@ class DecisionContext:
     is_recurring: bool
     now: int
     failed_at: int
+    deadline: int  # failed_at + attribution window
 
     canonical_class: FailureClass
     hard_decline: bool
@@ -94,6 +95,10 @@ class DecisionContext:
     contacts_7d: int = 0
     in_flight_until: int = 0
 
+    @property
+    def seconds_to_deadline(self) -> int:
+        return max(0, self.deadline - self.now)
+
     def amount_band_key(self, edges: list[int]) -> str:
         for i, edge in enumerate(edges):
             if self.amount_paise < edge:
@@ -135,6 +140,7 @@ class FeatureStore:
     """
 
     conn: object
+    attribution_window_s: int = 7 * DAY
     segment_inflow_prior: dict[str, int] = field(default_factory=dict)
     _customers: dict[str, dict] = field(default_factory=dict)
     _merchants: dict[str, dict] = field(default_factory=dict)
@@ -334,6 +340,7 @@ class FeatureStore:
             is_recurring=bool(attempt["is_recurring"]),
             now=now,
             failed_at=int(attempt["attempted_at"]),
+            deadline=int(attempt["attempted_at"]) + self.attribution_window_s,
             canonical_class=classification.canonical_class,
             hard_decline=bool(classification.hard_decline),
             class_confidence=float(classification.confidence),

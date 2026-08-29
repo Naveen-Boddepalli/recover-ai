@@ -17,7 +17,7 @@ from agent.normalizer import Normalizer, persist_classification
 from agent.policy_gate import PolicyGate
 from runtime.config import load_config
 from runtime.db import init_db
-from runtime.money import fmt_inr, fmt_inr_compact
+from runtime.money import fmt_inr_compact
 from runtime.rng import STREAM_AGENT, substream
 from runtime.trace import render_trace
 from sim.generator import generate_world, write_world

@@ -154,11 +154,22 @@ def expected_value(
     n_prior_contacts: int,
     distress_score: float,
     days_to_inflow: int,
+    seconds_to_deadline: int | None = None,
 ) -> tuple[int, int, int, int, int]:
-    """Returns (ev, value_component, exec_cost, harm_cost, opportunity_cost)."""
+    """Returns (ev, value_component, exec_cost, harm_cost, opportunity_cost).
+
+    `seconds_to_deadline` is the time left in the attribution window. An action
+    that cannot complete before the window closes earns NOTHING, however likely
+    it is to succeed eventually — a recovery outside the window is not a
+    recovery as far as this experiment is concerned. Without this the agent
+    happily schedules a retry for the customer's payday nine days out against a
+    seven-day window and books expected value it can never be paid.
+    """
     if action is Action.STOP:
         return 0, 0, 0, 0, 0
     delay = cost_model.delay_s(action, days_to_inflow)
+    if seconds_to_deadline is not None and delay > seconds_to_deadline:
+        p = 0.0
     value = apply_rate(v_net_paise, p)
     c_exec = cost_model.exec_cost(action)
     c_harm = cost_model.harm_cost(action, cls, n_prior_contacts, distress_score)

@@ -142,13 +142,17 @@ CREATE TABLE IF NOT EXISTS contact_log (
 );
 
 -- Durable leased jobs on virtual time (plan.md §11, Phase 4).
+-- `ref_id` is polymorphic (decision_id or chain root) so the same table drives
+-- execution, settlement, outcome resolution, organic recovery, and chain close.
 CREATE TABLE IF NOT EXISTS scheduler_jobs (
   job_id         TEXT PRIMARY KEY,
-  decision_id    TEXT NOT NULL REFERENCES recovery_decisions,
+  kind           TEXT NOT NULL,      -- execute|resolve|organic|close
+  ref_id         TEXT NOT NULL,
   run_at         INTEGER NOT NULL,
   lease_until    INTEGER NOT NULL DEFAULT 0,
   state          TEXT NOT NULL DEFAULT 'pending',  -- pending|leased|done|dead
-  attempts       INTEGER NOT NULL DEFAULT 0
+  attempts       INTEGER NOT NULL DEFAULT 0,
+  payload        TEXT
 );
 
 -- Every LLM call, with real and notional cost (plan.md §17.5).
@@ -183,6 +187,21 @@ CREATE TABLE IF NOT EXISTS chain_outcomes (
   total_cost_paise INTEGER NOT NULL DEFAULT 0
 );
 
+-- Written by the harness (runtime/), read by eval/. Holds the oracle's view of
+-- each decision so regret vs. the unreachable ceiling can be computed. NEVER
+-- read by agent/ — tests/test_no_oracle_leak.py enforces that.
+CREATE TABLE IF NOT EXISTS oracle_eval (
+  decision_id       TEXT PRIMARY KEY,
+  root_attempt_id   TEXT NOT NULL,
+  chosen_action     TEXT NOT NULL,
+  chosen_true_p     REAL NOT NULL,
+  chosen_true_ev    INTEGER NOT NULL,
+  best_action       TEXT NOT NULL,
+  best_true_p       REAL NOT NULL,
+  best_true_ev      INTEGER NOT NULL,
+  regret_paise      INTEGER NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS ix_attempts_order   ON payment_attempts(order_id);
 CREATE INDEX IF NOT EXISTS ix_attempts_cust    ON payment_attempts(customer_id, attempted_at);
 CREATE INDEX IF NOT EXISTS ix_attempts_parent  ON payment_attempts(parent_attempt_id);
@@ -190,6 +209,7 @@ CREATE INDEX IF NOT EXISTS ix_decisions_root   ON recovery_decisions(root_attemp
 CREATE INDEX IF NOT EXISTS ix_decisions_attempt ON recovery_decisions(attempt_id);
 CREATE INDEX IF NOT EXISTS ix_exec_decision    ON recovery_executions(decision_id);
 CREATE INDEX IF NOT EXISTS ix_jobs_due         ON scheduler_jobs(state, run_at);
+CREATE INDEX IF NOT EXISTS ix_jobs_ref         ON scheduler_jobs(ref_id);
 CREATE INDEX IF NOT EXISTS ix_contact_cust     ON contact_log(customer_id, sent_at);
 """
 

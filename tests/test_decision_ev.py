@@ -33,6 +33,7 @@ def ctx(**over) -> DecisionContext:
         is_recurring=False,
         now=NOON,
         failed_at=NOON - 60,
+        deadline=NOON - 60 + 7 * 86_400,
         canonical_class=FailureClass.TRANSIENT_TIMEOUT,
         hard_decline=False,
         class_confidence=0.9,

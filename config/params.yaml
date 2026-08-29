@@ -61,11 +61,14 @@ action_cost_paise:
   RETRY_NOW: 0
   RETRY_SCHEDULED: 0
   RETRY_ON_INFLOW: 0
-  REFRESH_INSTRUMENT: 150           # account-updater / token refresh API fee
+  REFRESH_INSTRUMENT: 1000          # network account-updater query fee (~₹10)
   SEND_REMINDER: 800
   SEND_PAYMENT_LINK: 800
   SWITCH_METHOD_PROMPT: 800
-  ESCALATE_HUMAN: 3500              # ~5 min of a support agent
+  # A fully-loaded support touch on a payment case: ~12 min of an agent's time
+  # plus overhead. The earlier ₹35 was indefensible and made escalation the
+  # agent's favourite action, which is not a real operating model.
+  ESCALATE_HUMAN: 12000
   STOP: 0
 
 # c_harm — modelled customer-annoyance / churn / NSF-fee cost (§6, §22).
@@ -102,6 +105,11 @@ gate:
   distress_threshold: 0.60
   max_nsf_retries_when_distressed: 1
   max_retries_per_order: 4
+  # Human review is a SCARCE RESOURCE, not a per-unit cost. A real merchant has
+  # a support queue with finite daily throughput, so the EV rule has to spend
+  # it on the cases that justify it rather than escalating everything it is
+  # unsure about.
+  max_escalations_per_day: 10
   kill_switch: false
   paused_merchants: []
 
