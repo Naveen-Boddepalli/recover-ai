@@ -1,10 +1,9 @@
 # RecoverAI — AI payment recovery agent
 
-[![CI](https://github.com/OWNER/RecoverAI/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/RecoverAI/actions/workflows/ci.yml)
+[![CI](https://github.com/Naveen-Boddepalli/recover-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Naveen-Boddepalli/recover-ai/actions/workflows/ci.yml)
 
-<!-- Replace OWNER once the repo has a remote. CI runs the full suite plus the
-     named safety assertions and an end-to-end run that fails the build on any
-     safety violation. -->
+<!-- CI runs lint, the full suite, the named safety assertions, and an
+     end-to-end run that fails the build on any safety violation. -->
 
 **We don't retry payments. We decide which failures are worth money, and prove how much.**
 
