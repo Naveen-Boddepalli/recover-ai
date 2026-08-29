@@ -80,9 +80,18 @@ entries:
   - {psp: razorpay, rail: netbanking, code: "BANK_DOWN",         canonical_class: TRANSIENT_TIMEOUT,  hard_decline: false, confidence: 0.92}
   - {psp: razorpay, rail: netbanking, code: "USER_DROPPED",      canonical_class: USER_ABANDONED,     hard_decline: false, confidence: 0.95}
 
+  - {psp: "*", rail: mandate, code: "U69", canonical_class: TRANSIENT_TIMEOUT,  hard_decline: false, confidence: 0.90, note: "Auto-debit timed out at switch (promoted from miss telemetry)"}
+  - {psp: "*", rail: mandate, code: "U28", canonical_class: TRANSIENT_TIMEOUT,  hard_decline: false, confidence: 0.90, note: "Remitter bank offline during debit window (promoted)"}
+  - {psp: "*", rail: mandate, code: "05",  canonical_class: ISSUER_DECLINE_SOFT, hard_decline: false, confidence: 0.85, note: "Recurring debit declined by bank (promoted)"}
+  - {psp: "*", rail: mandate, code: "U16", canonical_class: RISK_BLOCK,          hard_decline: true,  confidence: 0.90, note: "Recurring debit blocked by risk rules (promoted)"}
+
   # ---------------- Netbanking / wallet -------------------------------------
   - {psp: "*", rail: netbanking, code: "NB_TIMEOUT",   canonical_class: TRANSIENT_TIMEOUT,  hard_decline: false, confidence: 0.92}
   - {psp: "*", rail: netbanking, code: "NB_ABANDON",   canonical_class: USER_ABANDONED,     hard_decline: false, confidence: 0.95}
   - {psp: "*", rail: netbanking, code: "NB_NOFUNDS",   canonical_class: INSUFFICIENT_FUNDS, hard_decline: false, confidence: 1.00}
   - {psp: "*", rail: wallet,     code: "W_LOWBAL",     canonical_class: INSUFFICIENT_FUNDS, hard_decline: false, confidence: 1.00}
   - {psp: "*", rail: wallet,     code: "W_KYC",        canonical_class: RISK_BLOCK,         hard_decline: true,  confidence: 0.90}
+  # Promoted from miss telemetry: these PSPs reuse one timeout/gateway code
+  # across rails, so the (rail, code) key needs the extra rows.
+  - {psp: "*", rail: netbanking, code: "GATEWAY_ERROR", canonical_class: TECHNICAL_ERROR,    hard_decline: false, confidence: 0.85}
+  - {psp: "*", rail: wallet,     code: "NB_TIMEOUT",    canonical_class: TRANSIENT_TIMEOUT,  hard_decline: false, confidence: 0.90}
