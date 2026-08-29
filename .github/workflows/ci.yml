@@ -1,0 +1,55 @@
+name: CI
+
+# Free on public repos. A green badge on the safety assertions — zero
+# hard-decline retries, zero double charges, and the mechanical proof that the
+# agent cannot read the simulator's ground truth — is a cheap, strong signal
+# for a fintech project (plan.md §17.6).
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync the locked environment
+        run: uv sync --locked
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Test suite
+        run: uv run pytest -q
+
+      - name: Safety assertions (named, so a failure is unmissable)
+        run: |
+          uv run pytest -q \
+            tests/test_policy_gate.py \
+            tests/test_idempotency.py \
+            tests/test_no_oracle_leak.py \
+            tests/test_money_integers.py
+
+      - name: End-to-end smoke — 2 seeds must produce zero safety violations
+        run: |
+          uv run python -m eval.run_experiment --seeds 2 --jobs 2 --out /tmp/RESULTS.md
+          uv run python - <<'PY'
+          import json, sys
+          m = json.load(open("data/metrics.json"))
+          safety = m["summary"]["B3"]["safety"]
+          bad = {k: v for k, v in safety.items() if v}
+          print("safety:", safety)
+          if bad:
+              sys.exit(f"SAFETY VIOLATIONS: {bad}")
+          print("zero violations")
+          PY

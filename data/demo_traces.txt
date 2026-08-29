@@ -1,0 +1,343 @@
+RecoverAI — pre-generated decision traces
+================================================================================================
+Offline fallback for the demo: never debug live (plan.md §25).
+Source: data/demo.db. Regenerate with `uv run python -m scripts.export_traces`.
+
+⚠️  Calibrated simulation. No real money moved.
+
+
+### TRANSIENT_TIMEOUT
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-007062  ·  ₹2,20,189.75  ·  UPI  ·  psp_code (no code) → TRANSIENT_TIMEOUT (llm, conf 0.90)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  RETRY_SCHEDULED       0.82 [0.59,0.97]    ₹21,620.28      ₹0      ₹0  ₹21,610.37   🚫 G-AMOUNT
+  RETRY_NOW             0.45 [0.23,0.68]    ₹11,872.98      ₹0      ₹0  ₹11,872.70   🚫 G-AMOUNT
+  SEND_PAYMENT_LINK     0.37 [0.17,0.59]     ₹9,684.87      ₹8     ₹40   ₹9,617.05   🚫 G-AMOUNT
+  ESCALATE_HUMAN        0.36 [0.15,0.61]     ₹9,620.48    ₹120      ₹0   ₹9,460.85   ✅ ←
+  SEND_REMINDER         0.29 [0.10,0.53]     ₹7,662.77      ₹8     ₹25   ₹7,600.04   🚫 G-AMOUNT
+  RETRY_ON_INFLOW       0.27 [0.18,0.37]     ₹7,145.31      ₹0      ₹0   ₹6,590.43   🚫 G-AMOUNT
+  REFRESH_INSTRUMENT    0.24 [0.21,0.27]     ₹6,378.46     ₹10      ₹0   ₹6,366.81   🚫 G-APPLICABLE
+  SWITCH_METHOD_PROMPT  0.24 [0.17,0.32]     ₹6,458.90      ₹8     ₹95   ₹6,331.13   🚫 G-AMOUNT
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: ESCALATE_HUMAN (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ OVERRIDDEN: model wanted RETRY_SCHEDULED; policy chose otherwise. Safety tax on this decision: ₹12,149.52
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT)
+→ SCHEDULED: 2026-08-10 01:52:27 (+0.2h)
+→ COUNTERFACTUAL: second-best (STOP) EV was ₹0 → decision worth +₹9,460.85
+
+### INSUFFICIENT_FUNDS
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-009239  ·  ₹1,09,623.95  ·  CARD  ·  psp_code 51 → INSUFFICIENT_FUNDS (dictionary, conf 1.00)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  ESCALATE_HUMAN        0.62 [0.40,0.83]     ₹6,842.01    ₹120      ₹0   ₹6,705.57   ✅ ←
+  RETRY_ON_INFLOW       0.28 [0.09,0.53]     ₹3,081.65      ₹0  ₹71.28   ₹2,961.04   🚫 G-AMOUNT
+  REFRESH_INSTRUMENT    0.23 [0.06,0.47]     ₹2,571.59     ₹10      ₹0   ₹2,560.90   🚫 G-AMOUNT
+  RETRY_NOW             0.22 [0.17,0.27]     ₹2,417.25      ₹0  ₹71.28   ₹2,345.86   🚫 G-AMOUNT
+  RETRY_SCHEDULED       0.19 [0.03,0.43]     ₹2,067.52      ₹0  ₹71.28   ₹1,992.13   🚫 G-AMOUNT
+  SWITCH_METHOD_PROMPT  0.11 [0.01,0.32]     ₹1,256.70      ₹8     ₹95   ₹1,143.42   🚫 G-AMOUNT
+  SEND_PAYMENT_LINK     0.10 [0.00,0.29]     ₹1,094.84      ₹8     ₹40   ₹1,038.62   🚫 G-AMOUNT
+  SEND_REMINDER         0.10 [0.00,0.29]     ₹1,071.85      ₹8     ₹25   ₹1,026.52   🚫 G-AMOUNT
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: ESCALATE_HUMAN (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-08-24 10:14:29 (+0.2h)
+→ COUNTERFACTUAL: second-best (STOP) EV was ₹0 → decision worth +₹6,705.57
+
+### INSTRUMENT_EXPIRED
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-006980  ·  ₹95,936.84  ·  CARD  ·  psp_code 54 → INSTRUMENT_EXPIRED (dictionary, conf 1.00)  [HARD DECLINE]
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  REFRESH_INSTRUMENT    0.65 [0.54,0.76]     ₹6,274.18     ₹10      ₹0   ₹6,263.58   ✅ ←
+  RETRY_SCHEDULED       0.50 [0.47,0.53]     ₹4,809.77      ₹0      ₹0   ₹4,806.17   🚫 G-HARD
+  ESCALATE_HUMAN        0.39 [0.34,0.44]     ₹3,722.35    ₹120      ₹0   ₹3,587.96   ✅
+  SEND_PAYMENT_LINK     0.34 [0.30,0.39]     ₹3,296.74      ₹8     ₹40   ₹3,241.54   🚫 G-HARD
+  SWITCH_METHOD_PROMPT  0.29 [0.21,0.37]     ₹2,771.51      ₹8     ₹95   ₹2,659.52   ✅
+  SEND_REMINDER         0.28 [0.21,0.35]     ₹2,664.14      ₹8     ₹25   ₹2,620.35   🚫 G-HARD
+  RETRY_NOW             0.21 [0.17,0.26]     ₹2,044.77      ₹0      ₹0   ₹2,044.67   🚫 G-HARD
+  RETRY_ON_INFLOW       0.09 [0.04,0.16]       ₹875.59      ₹0      ₹0     ₹832.42   🚫 G-HARD
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: REFRESH_INSTRUMENT (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-08-09 11:26:53 (+0.1h)
+→ COUNTERFACTUAL: second-best (ESCALATE_HUMAN) EV was ₹3,587.96 → decision worth +₹2,675.62
+
+### TECHNICAL_ERROR
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-005981  ·  ₹81,458.68  ·  NETBANKING  ·  psp_code GATEWAY_ERROR → TECHNICAL_ERROR (dictionary, conf 0.85)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  RETRY_SCHEDULED       0.58 [0.51,0.65]     ₹4,939.20      ₹0      ₹0   ₹4,935.99   ✅ ←
+  RETRY_NOW             0.42 [0.20,0.65]     ₹3,588.36      ₹0      ₹0   ₹3,588.27   ✅
+  ESCALATE_HUMAN        0.31 [0.11,0.57]     ₹2,689.27    ₹120      ₹0   ₹2,556.44   ✅
+  SEND_PAYMENT_LINK     0.28 [0.11,0.50]     ₹2,426.31      ₹8     ₹40   ₹2,371.90   🚫 G-CONSENT
+  SEND_REMINDER         0.26 [0.06,0.51]     ₹2,192.14      ₹8     ₹25   ₹2,149.52   🚫 G-CONSENT
+  SWITCH_METHOD_PROMPT  0.22 [0.15,0.30]     ₹1,915.91      ₹8     ₹95   ₹1,804.89   🚫 G-CONSENT
+  RETRY_ON_INFLOW       0.22 [0.13,0.32]     ₹1,866.14      ₹0      ₹0   ₹1,673.69   ✅
+  REFRESH_INSTRUMENT    0.18 [0.04,0.39]     ₹1,529.90     ₹10      ₹0   ₹1,519.37   🚫 G-APPLICABLE
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: RETRY_SCHEDULED (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-08-03 18:38:08 (+6.0h)
+→ COUNTERFACTUAL: second-best (RETRY_NOW) EV was ₹3,588.27 → decision worth +₹1,347.72
+
+### ISSUER_DECLINE_SOFT
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-009645  ·  ₹82,107.41  ·  CARD  ·  psp_code 05 → ISSUER_DECLINE_SOFT (dictionary, conf 0.90)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  ESCALATE_HUMAN        0.53 [0.28,0.78]     ₹4,382.62    ₹120      ₹0   ₹4,250.30   ✅ ←
+  SEND_PAYMENT_LINK     0.43 [0.21,0.66]     ₹3,501.14      ₹8     ₹64   ₹3,422.98   ✅
+  REFRESH_INSTRUMENT    0.38 [0.31,0.45]     ₹3,109.59     ₹10      ₹0   ₹3,099.08   ✅
+  RETRY_SCHEDULED       0.37 [0.23,0.52]     ₹3,023.56      ₹0      ₹0   ₹3,020.48   ✅
+  RETRY_NOW             0.26 [0.10,0.47]     ₹2,142.30      ₹0      ₹0   ₹2,142.21   ✅
+  SEND_REMINDER         0.23 [0.05,0.48]     ₹1,884.32      ₹8     ₹40   ₹1,827.08   ✅
+  RETRY_ON_INFLOW       0.21 [0.06,0.41]     ₹1,693.97      ₹0      ₹0   ₹1,620.07   ✅
+  SWITCH_METHOD_PROMPT  0.17 [0.03,0.41]     ₹1,430.43      ₹8    ₹152   ₹1,262.73   ✅
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: ESCALATE_HUMAN (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-08-29 16:33:14 (+0.2h)
+→ COUNTERFACTUAL: second-best (SEND_PAYMENT_LINK) EV was ₹3,422.98 → decision worth +₹827.32
+
+### ISSUER_DECLINE_HARD
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-007518  ·  ₹67,131.79  ·  CARD  ·  psp_code 43 → ISSUER_DECLINE_HARD (dictionary, conf 1.00)  [HARD DECLINE]
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  ESCALATE_HUMAN        0.60 [0.39,0.79]     ₹4,030.95    ₹120      ₹0   ₹3,900.88   ✅ ←
+  SWITCH_METHOD_PROMPT  0.54 [0.37,0.70]     ₹3,608.56      ₹8     ₹95   ₹3,499.27   ✅
+  RETRY_SCHEDULED       0.49 [0.46,0.52]     ₹3,314.09      ₹0      ₹0   ₹3,311.57   🚫 G-HARD
+  SEND_PAYMENT_LINK     0.34 [0.30,0.39]     ₹2,296.71      ₹8     ₹40   ₹2,243.68   🚫 G-HARD
+  SEND_REMINDER         0.27 [0.21,0.33]     ₹1,799.50      ₹8     ₹25   ₹1,758.95   🚫 G-HARD
+  RETRY_NOW             0.21 [0.17,0.26]     ₹1,433.40      ₹0      ₹0   ₹1,433.33   🚫 G-HARD
+  REFRESH_INSTRUMENT    0.14 [0.04,0.28]       ₹945.40     ₹10      ₹0     ₹934.98   ✅
+  RETRY_ON_INFLOW       0.09 [0.04,0.16]       ₹612.69      ₹0      ₹0     ₹552.27   🚫 G-HARD
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: ESCALATE_HUMAN (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-08-13 08:32:20 (+0.2h)
+→ COUNTERFACTUAL: second-best (SWITCH_METHOD_PROMPT) EV was ₹3,499.27 → decision worth +₹401.61
+
+### AUTH_NOT_COMPLETED
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-006575  ·  ₹74,771.89  ·  CARD  ·  psp_code OTP_TIMEOUT → AUTH_NOT_COMPLETED (llm, conf 0.88)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  SEND_PAYMENT_LINK     0.45 [0.36,0.54]     ₹3,369.96      ₹8     ₹40   ₹3,316.35   ✅ ←
+  ESCALATE_HUMAN        0.34 [0.18,0.51]     ₹2,515.30    ₹120      ₹0   ₹2,384.08   🚫 G-CAPACITY
+  SEND_REMINDER         0.31 [0.22,0.41]     ₹2,320.35      ₹8     ₹25   ₹2,278.94   ✅
+  SWITCH_METHOD_PROMPT  0.23 [0.16,0.31]     ₹1,715.36      ₹8     ₹95   ₹1,605.35   ✅
+  RETRY_SCHEDULED       0.11 [0.07,0.17]       ₹838.22      ₹0      ₹0     ₹835.42   ✅
+  REFRESH_INSTRUMENT    0.09 [0.02,0.20]       ₹644.69     ₹10      ₹0     ₹634.22   ✅
+  RETRY_NOW             0.07 [0.01,0.16]       ₹500.78      ₹0      ₹0     ₹500.70   ✅
+  RETRY_ON_INFLOW       0.06 [0.00,0.17]       ₹455.75      ₹0      ₹0     ₹152.92   ✅
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: SEND_PAYMENT_LINK (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-08-06 17:47:12 (+0.0h)
+→ COUNTERFACTUAL: second-best (SEND_REMINDER) EV was ₹2,278.94 → decision worth +₹1,037.41
+
+### USER_ABANDONED
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-002331  ·  ₹54,548.02  ·  NETBANKING  ·  psp_code USER_DROPPED → USER_ABANDONED (dictionary, conf 0.95)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  ESCALATE_HUMAN        0.49 [0.23,0.76]     ₹2,830.25    ₹120      ₹0   ₹2,701.66   ✅ ←
+  SEND_PAYMENT_LINK     0.47 [0.30,0.64]     ₹2,671.01      ₹8     ₹40   ₹2,618.71   🚫 G-CONSENT
+  SEND_REMINDER         0.36 [0.23,0.51]     ₹2,076.23      ₹8     ₹25   ₹2,036.79   🚫 G-CONSENT
+  RETRY_SCHEDULED       0.21 [0.09,0.37]     ₹1,229.74      ₹0      ₹0   ₹1,227.59   ✅
+  REFRESH_INSTRUMENT    0.21 [0.17,0.25]     ₹1,199.56     ₹10      ₹0   ₹1,189.20   🚫 G-APPLICABLE
+  SWITCH_METHOD_PROMPT  0.21 [0.13,0.29]     ₹1,186.42      ₹8     ₹95   ₹1,078.05   🚫 G-CONSENT
+  RETRY_NOW             0.12 [0.03,0.25]       ₹671.27      ₹0      ₹0     ₹671.21   ✅
+  RETRY_ON_INFLOW       0.11 [0.02,0.26]       ₹644.35      ₹0      ₹0     ₹412.38   ✅
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: ESCALATE_HUMAN (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-07-12 17:50:46 (+0.2h)
+→ COUNTERFACTUAL: second-best (RETRY_SCHEDULED) EV was ₹1,227.59 → decision worth +₹1,474.07
+
+### RISK_BLOCK
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-009223  ·  ₹45,921.16  ·  CARD  ·  psp_code 59 → RISK_BLOCK (dictionary, conf 0.92)  [HARD DECLINE]
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  ESCALATE_HUMAN        0.53 [0.28,0.77]     ₹2,421.12    ₹120      ₹0   ₹2,294.23   ✅ ←
+  RETRY_SCHEDULED       0.50 [0.47,0.52]     ₹2,277.47      ₹0      ₹0   ₹2,275.75   🚫 G-HARD
+  SWITCH_METHOD_PROMPT  0.37 [0.14,0.64]     ₹1,719.22      ₹8     ₹95   ₹1,611.91   ✅
+  SEND_PAYMENT_LINK     0.34 [0.30,0.38]     ₹1,552.36      ₹8     ₹40   ₹1,500.92   🚫 G-HARD
+  SEND_REMINDER         0.24 [0.19,0.30]     ₹1,119.12      ₹8     ₹25   ₹1,080.95   🚫 G-HARD
+  RETRY_NOW             0.20 [0.16,0.24]       ₹919.73      ₹0      ₹0     ₹919.68   🚫 G-HARD
+  REFRESH_INSTRUMENT    0.08 [0.00,0.25]       ₹382.18     ₹10      ₹0     ₹371.89   ✅
+  RETRY_ON_INFLOW       0.10 [0.05,0.18]       ₹477.07      ₹0      ₹0     ₹325.53   🚫 G-HARD
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: ESCALATE_HUMAN (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-08-24 06:59:02 (+0.2h)
+→ COUNTERFACTUAL: second-best (SWITCH_METHOD_PROMPT) EV was ₹1,611.91 → decision worth +₹682.32
+
+### MANDATE_ISSUE
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-008260  ·  ₹2,407.40  ·  MANDATE  ·  psp_code M01 → MANDATE_ISSUE (dictionary, conf 0.95)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: saas_subscription · margin 80% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  ESCALATE_HUMAN        0.70 [0.48,0.88]     ₹1,341.73    ₹120      ₹0   ₹1,218.86   ✅ ←
+  REFRESH_INSTRUMENT    0.39 [0.26,0.53]       ₹746.10     ₹10      ₹0     ₹735.98   ✅
+  RETRY_SCHEDULED       0.25 [0.06,0.50]       ₹469.15      ₹0      ₹0     ₹468.43   ✅
+  SWITCH_METHOD_PROMPT  0.26 [0.19,0.33]       ₹493.58      ₹8     ₹95     ₹388.79   ✅
+  RETRY_NOW             0.20 [0.03,0.44]       ₹376.13      ₹0      ₹0     ₹376.11   ✅
+  SEND_REMINDER         0.19 [0.03,0.43]       ₹359.04      ₹8     ₹25     ₹323.89   ✅
+  RETRY_ON_INFLOW       0.15 [0.08,0.23]       ₹281.77      ₹0      ₹0     ₹281.77   ✅
+  SEND_PAYMENT_LINK     0.10 [0.01,0.26]       ₹184.24      ₹8     ₹40     ₹134.80   ✅
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: ESCALATE_HUMAN (exploit; propensity 0.98) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-08-17 16:34:09 (+0.2h)
+→ COUNTERFACTUAL: second-best (REFRESH_INSTRUMENT) EV was ₹735.98 → decision worth +₹482.88
+
+### *STOP wins
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-009306  ·  ₹2,37,959.29  ·  CARD  ·  psp_code 91 → TRANSIENT_TIMEOUT (dictionary, conf 0.95)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  RETRY_SCHEDULED       0.82 [0.60,0.97]    ₹19,595.22      ₹0      ₹0  ₹19,586.30   🚫 G-AMOUNT
+  RETRY_NOW             0.44 [0.23,0.65]    ₹10,402.46      ₹0      ₹0  ₹10,402.21   🚫 G-AMOUNT
+  SEND_PAYMENT_LINK     0.37 [0.17,0.59]     ₹8,777.45      ₹8     ₹40   ₹8,711.60   🚫 G-AMOUNT
+  ESCALATE_HUMAN        0.30 [0.11,0.52]     ₹7,067.99    ₹120      ₹0   ₹6,912.30   🚫 G-CAPACITY
+  SEND_REMINDER         0.28 [0.09,0.52]     ₹6,658.64      ₹8     ₹25   ₹6,598.87   🚫 G-AMOUNT
+  RETRY_ON_INFLOW       0.28 [0.19,0.38]     ₹6,726.31      ₹0      ₹0   ₹6,440.76   🚫 G-AMOUNT
+  SWITCH_METHOD_PROMPT  0.27 [0.20,0.34]     ₹6,319.57      ₹8     ₹95   ₹6,194.26   🚫 G-AMOUNT
+  REFRESH_INSTRUMENT    0.25 [0.23,0.28]     ₹6,012.56     ₹10      ₹0   ₹6,001.07   🚫 G-AMOUNT
+  STOP                  —                            —       —       —          ₹0   ✅ ←
+
+→ DECISION: STOP (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ OVERRIDDEN: model wanted RETRY_SCHEDULED; policy chose otherwise. Safety tax on this decision: ₹19,586.30
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT)
+
+### *gate override
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-007062  ·  ₹2,20,189.75  ·  UPI  ·  psp_code (no code) → TRANSIENT_TIMEOUT (llm, conf 0.90)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  RETRY_SCHEDULED       0.82 [0.59,0.97]    ₹21,620.28      ₹0      ₹0  ₹21,610.37   🚫 G-AMOUNT
+  RETRY_NOW             0.45 [0.23,0.68]    ₹11,872.98      ₹0      ₹0  ₹11,872.70   🚫 G-AMOUNT
+  SEND_PAYMENT_LINK     0.37 [0.17,0.59]     ₹9,684.87      ₹8     ₹40   ₹9,617.05   🚫 G-AMOUNT
+  ESCALATE_HUMAN        0.36 [0.15,0.61]     ₹9,620.48    ₹120      ₹0   ₹9,460.85   ✅ ←
+  SEND_REMINDER         0.29 [0.10,0.53]     ₹7,662.77      ₹8     ₹25   ₹7,600.04   🚫 G-AMOUNT
+  RETRY_ON_INFLOW       0.27 [0.18,0.37]     ₹7,145.31      ₹0      ₹0   ₹6,590.43   🚫 G-AMOUNT
+  REFRESH_INSTRUMENT    0.24 [0.21,0.27]     ₹6,378.46     ₹10      ₹0   ₹6,366.81   🚫 G-APPLICABLE
+  SWITCH_METHOD_PROMPT  0.24 [0.17,0.32]     ₹6,458.90      ₹8     ₹95   ₹6,331.13   🚫 G-AMOUNT
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: ESCALATE_HUMAN (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ OVERRIDDEN: model wanted RETRY_SCHEDULED; policy chose otherwise. Safety tax on this decision: ₹12,149.52
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT)
+→ SCHEDULED: 2026-08-10 01:52:27 (+0.2h)
+→ COUNTERFACTUAL: second-best (STOP) EV was ₹0 → decision worth +₹9,460.85
+
+### *hard decline
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-006980  ·  ₹95,936.84  ·  CARD  ·  psp_code 54 → INSTRUMENT_EXPIRED (dictionary, conf 1.00)  [HARD DECLINE]
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  REFRESH_INSTRUMENT    0.65 [0.54,0.76]     ₹6,274.18     ₹10      ₹0   ₹6,263.58   ✅ ←
+  RETRY_SCHEDULED       0.50 [0.47,0.53]     ₹4,809.77      ₹0      ₹0   ₹4,806.17   🚫 G-HARD
+  ESCALATE_HUMAN        0.39 [0.34,0.44]     ₹3,722.35    ₹120      ₹0   ₹3,587.96   ✅
+  SEND_PAYMENT_LINK     0.34 [0.30,0.39]     ₹3,296.74      ₹8     ₹40   ₹3,241.54   🚫 G-HARD
+  SWITCH_METHOD_PROMPT  0.29 [0.21,0.37]     ₹2,771.51      ₹8     ₹95   ₹2,659.52   ✅
+  SEND_REMINDER         0.28 [0.21,0.35]     ₹2,664.14      ₹8     ₹25   ₹2,620.35   🚫 G-HARD
+  RETRY_NOW             0.21 [0.17,0.26]     ₹2,044.77      ₹0      ₹0   ₹2,044.67   🚫 G-HARD
+  RETRY_ON_INFLOW       0.09 [0.04,0.16]       ₹875.59      ₹0      ₹0     ₹832.42   🚫 G-HARD
+  STOP                  —                            —       —       —          ₹0   ✅
+
+→ DECISION: REFRESH_INSTRUMENT (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT · G-CAPACITY · G-BUDGET · G-CHAIN · G-INFLIGHT · G-CONSENT · G-QUIET · G-FREQ · G-DISTRESS)
+→ SCHEDULED: 2026-08-09 11:26:53 (+0.1h)
+→ COUNTERFACTUAL: second-best (ESCALATE_HUMAN) EV was ₹3,587.96 → decision worth +₹2,675.62
+
+### *high value
+
+────────────────────────────────────────────────────────────────────────────────────────────────
+A-009306  ·  ₹2,37,959.29  ·  CARD  ·  psp_code 91 → TRANSIENT_TIMEOUT (dictionary, conf 0.95)
+Customer: 0 prior successes, 0 failures · inflow day 1 (conf 0.00, 0d away) · not distressed (0.00)
+Context: PSP razorpay failure rate 0% in the last 15 min
+Merchant: travel_high_ticket · margin 12% · arm: treatment
+
+  ACTION                p(success)               value    cost    harm          EV   gate
+  RETRY_SCHEDULED       0.82 [0.60,0.97]    ₹19,595.22      ₹0      ₹0  ₹19,586.30   🚫 G-AMOUNT
+  RETRY_NOW             0.44 [0.23,0.65]    ₹10,402.46      ₹0      ₹0  ₹10,402.21   🚫 G-AMOUNT
+  SEND_PAYMENT_LINK     0.37 [0.17,0.59]     ₹8,777.45      ₹8     ₹40   ₹8,711.60   🚫 G-AMOUNT
+  ESCALATE_HUMAN        0.30 [0.11,0.52]     ₹7,067.99    ₹120      ₹0   ₹6,912.30   🚫 G-CAPACITY
+  SEND_REMINDER         0.28 [0.09,0.52]     ₹6,658.64      ₹8     ₹25   ₹6,598.87   🚫 G-AMOUNT
+  RETRY_ON_INFLOW       0.28 [0.19,0.38]     ₹6,726.31      ₹0      ₹0   ₹6,440.76   🚫 G-AMOUNT
+  SWITCH_METHOD_PROMPT  0.27 [0.20,0.34]     ₹6,319.57      ₹8     ₹95   ₹6,194.26   🚫 G-AMOUNT
+  REFRESH_INSTRUMENT    0.25 [0.23,0.28]     ₹6,012.56     ₹10      ₹0   ₹6,001.07   🚫 G-AMOUNT
+  STOP                  —                            —       —       —          ₹0   ✅ ←
+
+→ DECISION: STOP (exploit; propensity 1.00) · policy v0.1.0-B3_recoverai · arm: treatment
+→ OVERRIDDEN: model wanted RETRY_SCHEDULED; policy chose otherwise. Safety tax on this decision: ₹19,586.30
+→ GATE: approved (G-KILL · G-HARD · G-APPLICABLE · G-UNKNOWN · G-MANDATE · G-AMOUNT)

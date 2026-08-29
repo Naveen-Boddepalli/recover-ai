@@ -1,5 +1,11 @@
 # RecoverAI — AI payment recovery agent
 
+[![CI](https://github.com/OWNER/RecoverAI/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/RecoverAI/actions/workflows/ci.yml)
+
+<!-- Replace OWNER once the repo has a remote. CI runs the full suite plus the
+     named safety assertions and an end-to-end run that fails the build on any
+     safety violation. -->
+
 **We don't retry payments. We decide which failures are worth money, and prove how much.**
 
 Given a failed payment, RecoverAI infers *why* it failed, estimates *what each
@@ -128,11 +134,26 @@ tests/       policy gate · idempotency · oracle-leak lint · money integers ·
 
 ```bash
 uv sync                                            # reproduce the environment
-uv run pytest                                      # the safety assertions
+uv run pytest                                      # 99 tests, incl. the safety assertions
 uv run python -m eval.run_experiment --seeds 20    # regenerate RESULTS.md
 uv run python -m eval.sensitivity --seeds 5        # attribution-window sweep
-uv run python -m scripts.checkpoint_phase4         # watch a campaign replay
+uv run python -m scripts.eval_normalizer           # dictionary vs fallback, P/R/F1
+uv run streamlit run dashboard/app.py              # the dashboard
+uv run python -m scripts.checkpoint_phase4         # watch a 60-day campaign replay
 ```
+
+**Measured on the machine this was built on** (Apple M4, 10 cores, 16 GB, no
+GPU): a 60-day campaign over ~2,000 failure chains replays in **~4 seconds**;
+the full sweep of 20 seeds × 5 policies = 100 runs takes **~2 minutes** on 8
+workers. Per-run databases are deleted as they are consumed, so the sweep's
+disk footprint stays flat.
+
+### Demoing it
+
+Demo on `LLM_PROVIDER=mock` — offline, deterministic, ₹0, and immune to venue
+wifi. `data/demo_traces.txt` holds pre-rendered decision traces (regenerate
+with `uv run python -m scripts.export_traces`) so the trace panel can be shown
+without a live run. Never debug on stage.
 
 Reproducibility: `uv.lock` and `.python-version` are committed, every run takes
 a `--seed`, the world/oracle/agent RNG streams are separate, and LLM calls are

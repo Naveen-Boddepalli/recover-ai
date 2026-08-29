@@ -7,8 +7,8 @@
 > generator's distributions and their weaknesses are documented in
 > [data/CALIBRATION.md](data/CALIBRATION.md).
 
-- seeds: **2** · attribution window: **7 days** · holdout: **10%** (randomised per customer)
-- wall clock for the whole sweep: **17.7s**
+- seeds: **20** · attribution window: **7 days** · holdout: **10%** (randomised per customer)
+- wall clock for the whole sweep: **130.9s**
 - `sha256(config/params.yaml)` = `a2d7fd3e4f706969…`
 - `sha256(sim/oracle.py)` = `3d80dcef96333407…` — the frozen simulator (see CALIBRATION.md → Freeze proof)
 
@@ -20,13 +20,13 @@ intervention at all, and the headline is the difference.
 
 | metric | value |
 |---|---|
-| Treatment recovery rate | 71.1% |
-| Holdout recovery rate (organic) | 20.4% |
-| **Incremental lift (95% CI)** | **+50.8% [+47.4%, +54.1%]** |
-| **Incremental ₹ recovered** | **₹50.63L [₹49.76L, ₹51.49L]** |
-| ₹ recovered per ₹ spent | 92.9× |
-| Attempts per recovered payment | 2.71 |
-| Mean time to recovery | 1.07 days |
+| Treatment recovery rate | 69.4% |
+| Holdout recovery rate (organic) | 20.0% |
+| **Incremental lift (95% CI)** | **+49.4% [+48.1%, +50.7%]** |
+| **Incremental ₹ recovered** | **₹53.55L [₹50.18L, ₹56.92L]** |
+| ₹ recovered per ₹ spent | 104.3× |
+| Attempts per recovered payment | 2.76 |
+| Mean time to recovery | 1.09 days |
 
 ## Baseline ladder
 
@@ -37,13 +37,13 @@ and the oracle ceiling.
 
 | rung | recovery rate | incremental lift (95% CI) | incremental ₹ | regret vs oracle |
 |---|---|---|---|---|
-| B0 · no intervention (organic only) | 20.1% | -0.3% [-2.7%, +2.1%] | -₹33.0K [-₹2.73L, ₹2.07L] | ₹8.74L |
-| B1 · blind retry ×3 | 50.4% | +30.0% [+24.3%, +35.8%] | ₹29.90L [₹25.61L, ₹34.19L] | ₹10.93L |
-| B2 · industry rules per code  ← the honest bar | 68.0% | +47.7% [+47.4%, +47.9%] | ₹47.58L [₹45.03L, ₹50.13L] | ₹4.55L |
-| B3 · RecoverAI (model + EV + gate) | 71.1% | +50.8% [+47.4%, +54.1%] | ₹50.63L [₹49.76L, ₹51.49L] | ₹5.41L |
-| B4 · oracle ceiling (unreachable) | 76.2% | +55.8% [+55.8%, +55.8%] | ₹55.70L [₹52.98L, ₹58.41L] | ₹2.83L |
+| B0 · no intervention (organic only) | 19.4% | -0.6% [-1.7%, +0.5%] | -₹65.7K [-₹1.83L, ₹51.2K] | ₹9.61L |
+| B1 · blind retry ×3 | 49.8% | +29.7% [+28.6%, +30.9%] | ₹32.19L [₹30.16L, ₹34.23L] | ₹11.46L |
+| B2 · industry rules per code  ← the honest bar | 66.1% | +46.0% [+45.0%, +47.1%] | ₹49.84L [₹46.97L, ₹52.71L] | ₹4.96L |
+| B3 · RecoverAI (model + EV + gate) | 69.4% | +49.4% [+48.1%, +50.7%] | ₹53.55L [₹50.18L, ₹56.92L] | ₹5.67L |
+| B4 · oracle ceiling (unreachable) | 75.4% | +55.3% [+54.2%, +56.4%] | ₹59.86L [₹56.57L, ₹63.15L] | ₹3.03L |
 
-**Headroom captured: `(B3 − B2) / (B4 − B2)` = 37.5%.**
+**Headroom captured: `(B3 − B2) / (B4 − B2)` = 37.0%.**
 
 That is the number to quote. It says how much of the *achievable* gap
 over a competent baseline this system closes, against a ceiling that is
@@ -51,7 +51,7 @@ unreachable by construction — the oracle reads a hidden per-customer
 liquidity latent the agent's feature set cannot recover.
 
 **Measurement sanity check:** B0 does nothing, and the apparatus
-reports its lift as -0.3% [-2.7%, +2.1%] — a CI straddling zero, as it
+reports its lift as -0.6% [-1.7%, +0.5%] — a CI straddling zero, as it
 must. A measurement that credited the do-nothing policy would be broken.
 
 ## Lift by failure class
@@ -62,16 +62,16 @@ those is a credibility win, not a loss.
 
 | failure class | n | incremental lift (95% CI) | incremental ₹ | detectable? |
 |---|---|---|---|---|
-| TRANSIENT_TIMEOUT | 446 | +62.1% [+58.6%, +65.6%] | ₹12.22L | yes |
-| INSUFFICIENT_FUNDS | 644 | +34.3% [+29.9%, +38.7%] | ₹10.38L | yes |
-| ISSUER_DECLINE_SOFT | 153 | +56.9% [+50.3%, +63.4%] | ₹7.14L | yes |
-| AUTH_NOT_COMPLETED | 229 | +35.7% [+30.2%, +41.1%] | ₹4.49L | yes |
-| USER_ABANDONED | 157 | +44.8% [+42.1%, +47.6%] | ₹4.28L | yes |
-| TECHNICAL_ERROR | 143 | +65.3% [+47.9%, +82.7%] | ₹3.40L | yes |
-| INSTRUMENT_EXPIRED | 64 | +92.9% [+78.9%, +106.9%] | ₹2.95L | yes |
-| ISSUER_DECLINE_HARD | 51 | +62.4% [+49.0%, +75.8%] | ₹2.35L | yes |
-| MANDATE_ISSUE | 98 | +99.3% [+98.0%, +100.7%] | ₹1.45L | yes |
-| RISK_BLOCK | 41 | +24.8% [+1.2%, +48.4%] | ₹42.9K | yes |
+| TRANSIENT_TIMEOUT | 415 | +57.1% [+53.8%, +60.4%] | ₹13.18L | yes |
+| INSUFFICIENT_FUNDS | 647 | +30.5% [+28.6%, +32.5%] | ₹9.20L | yes |
+| ISSUER_DECLINE_SOFT | 152 | +69.3% [+64.0%, +74.7%] | ₹8.68L | yes |
+| AUTH_NOT_COMPLETED | 229 | +38.4% [+32.7%, +44.0%] | ₹5.75L | yes |
+| TECHNICAL_ERROR | 145 | +72.1% [+67.9%, +76.4%] | ₹5.16L | yes |
+| USER_ABANDONED | 133 | +41.7% [+36.7%, +46.8%] | ₹3.71L | yes |
+| INSTRUMENT_EXPIRED | 67 | +87.7% [+82.3%, +93.1%] | ₹3.40L | yes |
+| ISSUER_DECLINE_HARD | 44 | +58.6% [+49.7%, +67.5%] | ₹2.54L | yes |
+| MANDATE_ISSUE | 99 | +89.4% [+84.4%, +94.5%] | ₹1.28L | yes |
+| RISK_BLOCK | 48 | +45.8% [+39.0%, +52.6%] | ₹1.21L | yes |
 
 ## Decision quality
 
@@ -82,11 +82,11 @@ leads and AUC is secondary.
 
 | metric | value |
 |---|---|
-| Expected calibration error (ECE) | 0.0555 |
-| Brier score | 0.1885 |
-| AUC (secondary) | 0.760 |
-| Regret vs oracle | ₹5.41L |
-| Censoring rate (pending ≠ failed) | 3.6% |
+| Expected calibration error (ECE) | 0.0548 |
+| Brier score | 0.1863 |
+| AUC (secondary) | 0.765 |
+| Regret vs oracle | ₹5.67L |
+| Censoring rate (pending ≠ failed) | 4.1% |
 
 ### Reliability diagram
 
@@ -128,8 +128,8 @@ self-normalised estimator is the one to quote.
 
 | target policy | SNIPS (₹/decision) | DR (₹/decision) | actual (₹/decision) | ESS | overlap | verdict |
 |---|---|---|---|---|---|---|
-| B1 | 1,067 | 541 | 1,516 | 14 | 7.8% | UNRELIABLE — see note |
-| B2 | 2,416 | 1,369 | 2,098 | 60 | 36.5% | reliable |
+| B1 | 1,671 | 740 | 1,632 | 20 | 14.7% | UNRELIABLE — see note |
+| B2 | 2,609 | 1,591 | 2,374 | 134 | 44.6% | reliable |
 
 ## Safety
 
@@ -147,19 +147,19 @@ summed across every seed in the sweep.
 | frequency cap violations | **0** | 0 |
 | dangling executions | **0** | 0 |
 
-- **Gate overrode the model** on 37.4% of decisions — the model's preferred action was vetoed and the next-best allowed action taken instead.
-- **EV forgone to safety (the safety tax):** ₹4.67L per run. This is the price of the compliance layer, stated rather than hidden.
-- Vetoed at EXECUTION time after being approved at decision time: 2.0% — the counters moved in between, which is exactly why the gate is re-run.
-- Exploration fired on 1.5% of decisions (constrained: never above the amount cap, never on a distressed customer, never into a vetoed action).
-- Human escalations: 515 per run, against a capacity cap of 10/day.
-- Customer contacts: 826 per run (0.12 per ₹1L recovered).
+- **Gate overrode the model** on 36.1% of decisions — the model's preferred action was vetoed and the next-best allowed action taken instead.
+- **EV forgone to safety (the safety tax):** ₹4.34L per run. This is the price of the compliance layer, stated rather than hidden.
+- Vetoed at EXECUTION time after being approved at decision time: 1.8% — the counters moved in between, which is exactly why the gate is re-run.
+- Exploration fired on 1.6% of decisions (constrained: never above the amount cap, never on a distressed customer, never into a vetoed action).
+- Human escalations: 511 per run, against a capacity cap of 10/day.
+- Customer contacts: 897 per run (0.11 per ₹1L recovered).
 
 ## Unit economics
 
 | metric | value |
 |---|---|
-| Total cost per run | ₹76.6K [₹75.8K, ₹77.4K] |
-| Recovered per rupee spent | 92.9× |
+| Total cost per run | ₹76.1K [₹74.9K, ₹77.4K] |
+| Recovered per rupee spent | 104.3× |
 | LLM spend (actual) | ₹0 — demo runs on `LLM_PROVIDER=mock` |
 
 ## Failure normalization
@@ -172,8 +172,8 @@ already told us.
 
 | path | share of failures |
 |---|---|
-| dictionary (`code_map.yaml`) | 91.7% |
-| LLM fallback | 8.3% |
+| dictionary (`code_map.yaml`) | 91.8% |
+| LLM fallback | 8.2% |
 | unresolved (`UNKNOWN`, conservative policy) | 0.0% |
 
 On the 344-row hand-labelled set (`uv run python -m scripts.eval_normalizer`):
@@ -203,7 +203,7 @@ code never reaches the model at all, because the dictionary answers first.
 
 ### LLM cost
 
-- 169 fallback calls per run, **100% served from the disk cache**.
+- 163 fallback calls per run, **100% served from the disk cache**.
 - Actual spend: **₹0.00** — the demo runs on
   `LLM_PROVIDER=mock`, offline and deterministic.
 - A cold run (empty cache) costs on the order of **₹0.07** at Opus 5
@@ -242,6 +242,6 @@ has not been measured.
 ## Reproduce
 
 ```bash
-uv run python -m eval.run_experiment --seeds 2
+uv run python -m eval.run_experiment --seeds 20
 ```
 
