@@ -22,6 +22,12 @@ CREATE TABLE IF NOT EXISTS run_meta (
   config_version  TEXT NOT NULL,
   config_sha256   TEXT NOT NULL,
   oracle_sha256   TEXT NOT NULL,      -- frozen-simulator proof (plan.md §25)
+  -- Which declared world this run happened in. 'baseline' is the frozen world
+  -- every published number came from; 'backpressure' adds the separately
+  -- hashed issuer-response multiplier (sim/backpressure.py). The oracle hash
+  -- above is IDENTICAL in both, because the oracle itself is never amended.
+  world_variant   TEXT NOT NULL DEFAULT 'baseline',
+  world_ext_sha256 TEXT NOT NULL DEFAULT '',
   created_at      INTEGER NOT NULL
 );
 

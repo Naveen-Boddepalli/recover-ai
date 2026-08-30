@@ -57,6 +57,9 @@ class RunResult:
     censored: int = 0
     wall_seconds: float = 0.0
     normalizer_coverage: dict | None = None
+    #: Where this run sat on the issuer-backpressure curve; None in the
+    #: baseline world, where the mechanism is inert.
+    backpressure: dict | None = None
 
 
 class RecoveryEngine:

@@ -12,8 +12,8 @@ import ast
 import pathlib
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-FORBIDDEN_MODULES = {"sim.oracle", "sim.generator"}
-FORBIDDEN_PREFIXES = ("sim.oracle", "sim.generator")
+FORBIDDEN_MODULES = {"sim.oracle", "sim.generator", "sim.backpressure"}
+FORBIDDEN_PREFIXES = ("sim.oracle", "sim.generator", "sim.backpressure")
 
 #: Packages the agent is allowed to import from. `sim` is NOT one of them:
 #: the agent talks to the world only through the DB and the executor interface.

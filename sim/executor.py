@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from sim.backpressure import IssuerBackpressure
 from sim.clock import DAY, HOUR, local_day_of_month
 from sim.oracle import (
     HiddenCustomer,
@@ -122,6 +123,7 @@ class SimulatedPSP:
         rng: np.random.Generator,
         action_cost_paise: dict[str, int],
         attribution_window_days: int,
+        backpressure: IssuerBackpressure | None = None,
     ) -> None:
         self._conn = conn
         self._hidden = hidden
@@ -130,6 +132,8 @@ class SimulatedPSP:
         self._cost = action_cost_paise
         self._window_days = attribution_window_days
         self._new_attempt_seq = 0
+        # Inert unless world.issuer_backpressure.enabled (sim/backpressure.py).
+        self.backpressure = backpressure or IssuerBackpressure()
 
     # -- chain lifecycle ---------------------------------------------------
 
@@ -168,10 +172,20 @@ class SimulatedPSP:
         )
 
     def true_p(self, chain: RecoveryChain, action: Action, t: int) -> float:
-        """The oracle's probability. eval/ only — never reachable from agent/."""
+        """The oracle's probability. eval/ only — never reachable from agent/.
+
+        The frozen oracle is not touched here. When issuer backpressure is
+        enabled its multiplier is applied ON TOP, so `sha256(sim/oracle.py)`
+        is identical in both worlds and the second world is provable by its
+        own separate hash. Read-only: scoring a counterfactual must never
+        move the world, so only `execute` calls `observe_retry`.
+        """
         if action is Action.STOP:
             return 0.0
-        return p_success(action, self._hidden[chain.customer_id], self.world_context(chain, t))
+        p = p_success(action, self._hidden[chain.customer_id], self.world_context(chain, t))
+        if action in (A.RETRY_NOW, A.RETRY_SCHEDULED, A.RETRY_ON_INFLOW):
+            p *= self.backpressure.multiplier(chain.instrument_token, t)
+        return p
 
     # -- execution ---------------------------------------------------------
 
@@ -230,6 +244,12 @@ class SimulatedPSP:
         if action in (A.RETRY_NOW, A.RETRY_SCHEDULED, A.RETRY_ON_INFLOW):
             chain.retry_index += 1
             chain.in_flight_until = at + 120  # G-INFLIGHT window
+            # Raise issuer pressure AFTER the draw: an attempt must not
+            # degrade itself, only the ones that follow it.
+            self.backpressure.record_applied(
+                self.backpressure.multiplier(chain.instrument_token, at)
+            )
+            self.backpressure.observe_retry(chain.instrument_token, at)
         if action in (A.SWITCH_METHOD_PROMPT, A.SEND_PAYMENT_LINK, A.SEND_REMINDER):
             chain.n_contacts += 1
         if action is Action.REFRESH_INSTRUMENT and res is ExecResult.SUCCESS:

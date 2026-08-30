@@ -106,6 +106,42 @@ be re-verified against current rulebooks before any production use. The
   scores policies we never ran, cross-checked against their real runs and marked
   *unreliable* when overlap or effective sample size is poor.
 
+## Two declared worlds
+
+The largest stated threat to this project's validity (plan.md §21.5) was that
+**real issuers push back**: auth rates degrade under retry pressure, and
+nothing modelled that. It is now a measurement instead of a concession.
+
+In the second world every executed retry raises a decayed pressure counter on
+the customer's *issuing bank*, and pressure suppresses subsequent retries on
+that same bank. Retry capacity becomes a shared, congestible resource —
+hammering one customer degrades outcomes for everyone else who banks there.
+
+```bash
+uv run python -m eval.run_experiment --seeds 20 --backpressure   # -> RESULTS_backpressure.md
+uv run python -m eval.backpressure_sweep --seeds 20              # severity curve
+```
+
+**The frozen oracle was not amended.** `sha256(sim/oracle.py)` is identical in
+both worlds; backpressure is a separately hashed multiplier applied on top of
+it (`sim/backpressure.py`), off by default, and both hashes are recorded in
+`CALIBRATION.md`. Two declared worlds, each provable — not one world that
+quietly changed. It is invisible to the agent, so the handicap that makes B4
+unreachable survives; and it does not touch organic recovery, so the holdout
+baseline is identical in both worlds and the two are comparable.
+
+**The result is not the one we expected, and it is the more interesting one.**
+Blind retry is punished hardest and monotonically, as predicted. But
+RecoverAI's margin over the honest bar is *U-shaped* in severity: at moderate
+backpressure B3 **loses** ground to B2, because it retries more and eats more
+of the shared resource while having no way to see that it is doing so. `EV(a)`
+is computed per chain and prices no congestion externality, so per-chain EV
+maximisation is not socially optimal under congestion. B4 barely moves across
+the sweep, which confirms the diagnosis — the information is in the world, the
+agent just cannot reach it. The fix that points at is a congestion term in
+`c_opportunity` or a `G-PRESSURE` rule; neither is built, and both are named in
+the results rather than left out.
+
 ## Cost: ₹0
 
 No GPU anywhere — the model is a closed-form Beta-Binomial posterior. No
@@ -130,9 +166,10 @@ tiers, no proprietary services required.
 ```
 taxonomy/    canonical enums + (psp, rail, code) dictionary   [frozen contract]
 agent/       normalizer · features · model · ev · policy_gate · decide · learner
-sim/         generator · oracle (HIDDEN) · clock · executor · dialects
+sim/         generator · oracle (HIDDEN) · backpressure · clock · executor · dialects
 runtime/     db · scheduler · engine · trace · money · config
 eval/        baselines B0–B4 · metrics · ope · run_experiment · sensitivity
+             · backpressure_sweep
 dashboard/   Streamlit dashboard                                [reference UI]
 api/         read-only FastAPI over the frozen run              [serves web/]
 web/         Next.js frontend — the same five panels
@@ -143,7 +180,7 @@ tests/       policy gate · idempotency · oracle-leak lint · money integers ·
 
 ```bash
 uv sync                                            # reproduce the environment
-uv run pytest                                      # 114 tests, incl. the safety assertions
+uv run pytest                                      # 140 tests, incl. the safety assertions
 uv run python -m eval.run_experiment --seeds 20    # regenerate RESULTS.md
 uv run python -m eval.sensitivity --seeds 5        # attribution-window sweep
 uv run python -m scripts.eval_normalizer           # dictionary vs fallback, P/R/F1

@@ -8,8 +8,8 @@
 > [data/CALIBRATION.md](data/CALIBRATION.md).
 
 - seeds: **20** · attribution window: **7 days** · holdout: **10%** (randomised per customer)
-- wall clock for the whole sweep: **141.1s**
-- `sha256(config/params.yaml)` = `a2d7fd3e4f706969…`
+- wall clock for the whole sweep: **144.6s**
+- `sha256(config/params.yaml)` = `723e355b05e8e879…`
 - `sha256(sim/oracle.py)` = `3d80dcef96333407…` — the frozen simulator (see CALIBRATION.md → Freeze proof)
 
 ## Headline

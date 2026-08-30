@@ -13,6 +13,30 @@ experiment:
   n_seeds: 20                       # §11: never report a single lucky run
   bootstrap_resamples: 2000
 
+# --------------------------------------------------------------------- world
+# Adversarial dynamics. plan.md §21.5 lists the ABSENCE of these as the largest
+# stated threat to validity; the flag turns the concession into a measurement.
+#
+# OFF BY DEFAULT. With `enabled: false` the world is byte-for-byte the world
+# every published baseline number was produced in. Turning it on declares a
+# SECOND world — it does not amend the first. See sim/backpressure.py.
+world:
+  issuer_backpressure:
+    enabled: false
+    # Issuers respond to retry pressure by tightening auth. Pressure is a
+    # decayed count of OUR retries against one issuing bank; it suppresses the
+    # success probability of subsequent retries on that same issuer, so the
+    # cost of hammering is paid by every customer who banks there.
+    #
+    # These four numbers encode a HYPOTHESIS, not a measurement: the issuer-side
+    # response curve is the issuers' own risk telemetry and is not published
+    # anywhere. They are swept in the stress grid rather than asserted, and the
+    # realised operating point is printed in RESULTS.md.
+    tau_hours: 24        # issuer risk counters are daily objects
+    k_retries: 12        # pressure at which suppression is halfway to the floor
+    alpha: 1.5           # >1 gives a knee rather than a slow slide
+    floor: 0.70          # hardest degradation the world will ever apply (-30%)
+
 # ------------------------------------------------------------------ scenario
 simulation:
   n_customers: 800

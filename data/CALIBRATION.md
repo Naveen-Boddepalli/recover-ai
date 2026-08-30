@@ -98,3 +98,61 @@ is precisely what the holdout arm measures and what is SUBTRACTED from the
 treatment arm, so any increase in it *lowers* the headline lift. The full
 reasoning is in the AMENDMENT LOG at the foot of `sim/oracle.py`, and every
 number in `RESULTS.md` was regenerated afterwards.
+
+---
+
+## The second world: issuer backpressure
+
+`sim/oracle.py` has **not** been amended again. The hash above is still the one
+every number in `RESULTS.md` was produced under, and it is unchanged by
+anything below.
+
+plan.md §21.5 lists *"no adversarial dynamics — real issuers respond to retry
+pressure; auth rates degrade under hammering"* as the largest stated threat to
+this project's validity. Rather than edit the frozen oracle to model it, the
+mechanism lives in a **separate, separately hashed module**, applied as a
+multiplier on top of the frozen oracle in `SimulatedPSP.true_p`:
+
+| | sha256 (first 16) | |
+|---|---|---|
+| `sim/oracle.py` | `3d80dcef96333407` | frozen; identical in both worlds |
+| `sim/backpressure.py` | `04ab46490a5b2924` | the second world's multiplier |
+
+So there are two **declared worlds**, each provable by hash, rather than one
+world that quietly changed:
+
+| world | flag | published as |
+|---|---|---|
+| baseline | `world.issuer_backpressure.enabled: false` (default) | `RESULTS.md` |
+| backpressure | `enabled: true` | `RESULTS_backpressure.md` |
+| backpressure, swept by severity | `--grid` | `RESULTS_backpressure_severity.md` |
+
+**What the mechanism is.** Every executed retry raises a decayed pressure
+counter on the customer's *issuing bank* (derived inside `sim/` from the
+instrument token, never persisted where `agent/` can read it). Pressure
+suppresses the success probability of subsequent retries on that same bank:
+
+    multiplier(p) = floor + (1 - floor) / (1 + (p / k) ** alpha)
+
+Retry capacity is therefore a shared, congestible resource — hammering one
+customer degrades outcomes for every other customer at the same bank.
+
+**Where the parameters come from — and this is the weak point.** They do not
+come from anywhere. `τ=24h, k=12, α=1.5, floor=0.70` encode a *hypothesis*
+about the shape of the issuer response, not a measurement of it: the real curve
+is the issuers' own risk telemetry and is not published. This is a materially
+weaker sourcing basis than anything else in this file, and it is why the
+severity is **swept rather than asserted** — the whole curve is published in
+`RESULTS_backpressure_severity.md`, including the region where the result is
+unfavourable to RecoverAI. Treat the *direction* as the finding and the
+absolute magnitudes as arbitrary.
+
+**Two things the mechanism deliberately does not do.**
+
+1. *It is invisible to the agent.* No feature is added and nothing is persisted
+   where `agent/` can read it, so the handicap that makes B4 unreachable
+   survives intact. B4 does see it, because B4 is defined as reading the world.
+2. *It does not touch organic recovery.* The holdout arm issues no retries and
+   so generates no pressure, which means the organic baseline is identical in
+   both worlds and the two are directly comparable. Backpressure moves the
+   treatment arm only — which is exactly the claim being tested.

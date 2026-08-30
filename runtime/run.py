@@ -20,6 +20,8 @@ from runtime.config import DEFAULT_CONFIG_PATH, load_config
 from runtime.db import init_db
 from runtime.engine import RecoveryEngine, RunResult
 from runtime.rng import STREAM_AGENT, STREAM_WORLD, substream
+from sim.backpressure import IssuerBackpressure
+from sim.backpressure import params_sha256 as backpressure_sha256
 from sim.clock import SimClock
 from sim.executor import SimulatedPSP
 from sim.generator import generate_world, write_world
@@ -47,6 +49,10 @@ def run_policy(
     write_world(conn, world)
 
     clock = SimClock(world.clock.start)
+    # Inert unless world.issuer_backpressure.enabled. When on, this is a
+    # SECOND declared world, not an amendment to the frozen one — the oracle
+    # hash below is identical either way (sim/backpressure.py).
+    backpressure = IssuerBackpressure.from_config(cfg)
     psp = SimulatedPSP(
         conn,
         world.hidden,
@@ -54,6 +60,7 @@ def run_policy(
         substream(seed, STREAM_WORLD + 11),
         cfg["action_cost_paise"],
         int(cfg["experiment"]["attribution_window_days"]),
+        backpressure=backpressure,
     )
     store = FeatureStore(
         conn, attribution_window_s=int(cfg["experiment"]["attribution_window_days"]) * 86_400
@@ -87,7 +94,7 @@ def run_policy(
     run_id = f"R-{policy.name}-{seed}"
     engine.run_id = run_id
     conn.execute(
-        "INSERT OR REPLACE INTO run_meta VALUES (?,?,?,?,?,?,?,?)",
+        "INSERT OR REPLACE INTO run_meta VALUES (?,?,?,?,?,?,?,?,?,?)",
         (
             run_id,
             seed,
@@ -96,6 +103,8 @@ def run_policy(
             str(cfg["meta"]["config_version"]),
             config_sha256(),
             params_sha256(),
+            "backpressure" if backpressure.enabled else "baseline",
+            backpressure_sha256() if backpressure.enabled else "",
             int(time.time()),
         ),
     )
@@ -107,6 +116,7 @@ def run_policy(
     for usage in provider.calls:
         persist_llm_call(conn, "classify", provider.name, provider.model, usage)
     result.normalizer_coverage = norm.coverage()
+    result.backpressure = backpressure.operating_point() if backpressure.enabled else None
     conn.commit()
     return result, conn
 
