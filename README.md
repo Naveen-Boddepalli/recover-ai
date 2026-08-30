@@ -143,7 +143,7 @@ tests/       policy gate · idempotency · oracle-leak lint · money integers ·
 
 ```bash
 uv sync                                            # reproduce the environment
-uv run pytest                                      # 99 tests, incl. the safety assertions
+uv run pytest                                      # 114 tests, incl. the safety assertions
 uv run python -m eval.run_experiment --seeds 20    # regenerate RESULTS.md
 uv run python -m eval.sensitivity --seeds 5        # attribution-window sweep
 uv run python -m scripts.eval_normalizer           # dictionary vs fallback, P/R/F1

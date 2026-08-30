@@ -36,7 +36,7 @@ from eval.metrics import (
     reliability_curve,
 )
 from runtime.config import load_config
-from runtime.money import fmt_inr_compact
+from runtime.money import fmt_inr, fmt_inr_compact
 from runtime.rng import STREAM_ASSIGN, substream
 from runtime.run import config_sha256, run_policy
 from runtime.timeutil import DAY, local_hour
@@ -205,6 +205,9 @@ def run_one(seed: int, policy_key: str, cfg: dict, db_path: str, world=None) -> 
         "median_ttr_days": float(np.median(ttr)) if ttr else 0.0,
         "regret_paise": int(regret["r"]),
         "n_oracle_scored": int(regret["n"]),
+        # Regret accrues per decision, so the SUM ranks policies by how often
+        # they act, not by how well. Normalised is the comparable figure.
+        "regret_per_decision_paise": (int(regret["r"]) / int(regret["n"]) if regret["n"] else 0.0),
         "ece": ece(probs, outs),
         "brier": brier(probs, outs),
         "log_loss": log_loss(probs, outs),
@@ -319,6 +322,10 @@ def aggregate(all_rows: list[dict]) -> dict:
             "cost_paise": mean_ci([float(r["cost_paise"]) for r in rows]),
             "roi": mean_ci([r["roi"] for r in rows if np.isfinite(r["roi"])]),
             "regret_paise": mean_ci([float(r["regret_paise"]) for r in rows]),
+            "regret_per_decision_paise": mean_ci(
+                [float(r["regret_per_decision_paise"]) for r in rows]
+            ),
+            "n_oracle_scored": mean_ci([float(r["n_oracle_scored"]) for r in rows]),
             "ece": mean_ci([r["ece"] for r in rows]),
             "brier": mean_ci([r["brier"] for r in rows]),
             "auc": mean_ci([r["auc"] for r in rows]),
@@ -428,7 +435,10 @@ def write_results(
     a("payments team actually ships. What matters is where B3 lands between B2")
     a("and the oracle ceiling.")
     a("")
-    a("| rung | recovery rate | incremental lift (95% CI) | incremental ₹ | regret vs oracle |")
+    a(
+        "| rung | recovery rate | incremental lift (95% CI) | incremental ₹ "
+        "| EV forgone vs EV-max (₹/decision) |"
+    )
     a("|---|---|---|---|---|")
     for key in LADDER:
         s = summary.get(key)
@@ -436,8 +446,23 @@ def write_results(
             continue
         a(
             f"| {LADDER_LABELS[key]} | {s['rate_treatment'][0]:.1%} | {_pct(s['lift'])} "
-            f"| {_money(s['incremental_paise'])} | {fmt_inr_compact(int(s['regret_paise'][0]))} |"
+            f"| {_money(s['incremental_paise'])} "
+            f"| {fmt_inr(int(s['regret_per_decision_paise'][0]))} |"
         )
+    a("")
+    a("**Read the last column per decision, not per run.** It is the expected")
+    a("value the policy left on the table against an unconstrained EV-maximiser")
+    a("reading the simulator's true probabilities — and it is accrued *per")
+    a("decision*, so a policy that acts more accumulates more of it. Summed over")
+    a("a run it would rank a policy that does nothing above one that recovers")
+    a("more money, which is a fact about decision counts, not about quality.")
+    a("")
+    a("**B4's figure is not a contradiction.** The oracle ceiling selects the")
+    a("EV-maximising action on true probabilities, then passes through the same")
+    a("Policy Gate as every other rung — so what it forgoes is what the gate")
+    a("refuses to let *anyone* take. That is the safety tax, measured here in")
+    a("true EV and independently of the believed-EV figure in the Safety")
+    a("section. A zero there would mean the gate was never binding.")
     a("")
     hr = summary.get("_headroom")
     if hr is not None:
@@ -485,7 +510,11 @@ def write_results(
     a(f"| Expected calibration error (ECE) | {b3['ece'][0]:.4f} |")
     a(f"| Brier score | {b3['brier'][0]:.4f} |")
     a(f"| AUC (secondary) | {b3['auc'][0]:.3f} |")
-    a(f"| Regret vs oracle | {fmt_inr_compact(int(b3['regret_paise'][0]))} |")
+    a(f"| EV forgone vs EV-max | {fmt_inr(int(b3['regret_per_decision_paise'][0]))} per decision |")
+    a(
+        f"| — summed over the run | {fmt_inr_compact(int(b3['regret_paise'][0]))}"
+        f" across {int(b3['n_oracle_scored'][0]):,} decisions |"
+    )
     a(f"| Censoring rate (pending ≠ failed) | {b3['censoring_rate'][0]:.1%} |")
     a("")
     rel = next((r["reliability"] for r in all_rows if r["policy"] == "B3" and r["reliability"]), [])

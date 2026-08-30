@@ -8,7 +8,7 @@
 > [data/CALIBRATION.md](data/CALIBRATION.md).
 
 - seeds: **20** · attribution window: **7 days** · holdout: **10%** (randomised per customer)
-- wall clock for the whole sweep: **134.8s**
+- wall clock for the whole sweep: **141.1s**
 - `sha256(config/params.yaml)` = `a2d7fd3e4f706969…`
 - `sha256(sim/oracle.py)` = `3d80dcef96333407…` — the frozen simulator (see CALIBRATION.md → Freeze proof)
 
@@ -35,13 +35,27 @@ hard/soft split with a standard backoff per class that a competent
 payments team actually ships. What matters is where B3 lands between B2
 and the oracle ceiling.
 
-| rung | recovery rate | incremental lift (95% CI) | incremental ₹ | regret vs oracle |
+| rung | recovery rate | incremental lift (95% CI) | incremental ₹ | EV forgone vs EV-max (₹/decision) |
 |---|---|---|---|---|
-| B0 · no intervention (organic only) | 19.4% | -0.6% [-1.7%, +0.5%] | -₹65.7K [-₹1.83L, ₹51.2K] | ₹9.61L |
-| B1 · blind retry ×3 | 49.8% | +29.7% [+28.6%, +30.9%] | ₹32.19L [₹30.16L, ₹34.23L] | ₹11.46L |
-| B2 · industry rules per code  ← the honest bar | 66.1% | +46.0% [+45.0%, +47.1%] | ₹49.84L [₹46.97L, ₹52.71L] | ₹4.96L |
-| B3 · RecoverAI (model + EV + gate) | 69.4% | +49.4% [+48.1%, +50.7%] | ₹53.55L [₹50.18L, ₹56.92L] | ₹5.67L |
-| B4 · oracle ceiling (unreachable) | 75.4% | +55.3% [+54.2%, +56.4%] | ₹59.86L [₹56.57L, ₹63.15L] | ₹3.03L |
+| B0 · no intervention (organic only) | 19.4% | -0.6% [-1.7%, +0.5%] | -₹65.7K [-₹1.83L, ₹51.2K] | ₹539.76 |
+| B1 · blind retry ×3 | 49.8% | +29.7% [+28.6%, +30.9%] | ₹32.19L [₹30.16L, ₹34.23L] | ₹288.99 |
+| B2 · industry rules per code  ← the honest bar | 66.1% | +46.0% [+45.0%, +47.1%] | ₹49.84L [₹46.97L, ₹52.71L] | ₹146.43 |
+| B3 · RecoverAI (model + EV + gate) | 69.4% | +49.4% [+48.1%, +50.7%] | ₹53.55L [₹50.18L, ₹56.92L] | ₹143.69 |
+| B4 · oracle ceiling (unreachable) | 75.4% | +55.3% [+54.2%, +56.4%] | ₹59.86L [₹56.57L, ₹63.15L] | ₹74.19 |
+
+**Read the last column per decision, not per run.** It is the expected
+value the policy left on the table against an unconstrained EV-maximiser
+reading the simulator's true probabilities — and it is accrued *per
+decision*, so a policy that acts more accumulates more of it. Summed over
+a run it would rank a policy that does nothing above one that recovers
+more money, which is a fact about decision counts, not about quality.
+
+**B4's figure is not a contradiction.** The oracle ceiling selects the
+EV-maximising action on true probabilities, then passes through the same
+Policy Gate as every other rung — so what it forgoes is what the gate
+refuses to let *anyone* take. That is the safety tax, measured here in
+true EV and independently of the believed-EV figure in the Safety
+section. A zero there would mean the gate was never binding.
 
 **Headroom captured: `(B3 − B2) / (B4 − B2)` = 37.0%.**
 
@@ -85,7 +99,8 @@ leads and AUC is secondary.
 | Expected calibration error (ECE) | 0.0548 |
 | Brier score | 0.1863 |
 | AUC (secondary) | 0.765 |
-| Regret vs oracle | ₹5.67L |
+| EV forgone vs EV-max | ₹143.69 per decision |
+| — summed over the run | ₹5.67L across 3,934 decisions |
 | Censoring rate (pending ≠ failed) | 4.1% |
 
 ### Reliability diagram
