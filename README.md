@@ -133,6 +133,9 @@ agent/       normalizer · features · model · ev · policy_gate · decide · l
 sim/         generator · oracle (HIDDEN) · clock · executor · dialects
 runtime/     db · scheduler · engine · trace · money · config
 eval/        baselines B0–B4 · metrics · ope · run_experiment · sensitivity
+dashboard/   Streamlit dashboard                                [reference UI]
+api/         read-only FastAPI over the frozen run              [serves web/]
+web/         Next.js frontend — the same five panels
 tests/       policy gate · idempotency · oracle-leak lint · money integers · evaluation
 ```
 
@@ -147,6 +150,33 @@ uv run python -m scripts.eval_normalizer           # dictionary vs fallback, P/R
 uv run streamlit run dashboard/app.py              # the dashboard
 uv run python -m scripts.checkpoint_phase4         # watch a 60-day campaign replay
 ```
+
+### Two frontends, one set of numbers
+
+```bash
+uv sync --extra api                                    # once
+uv run uvicorn api.main:app --reload --port 8000       # terminal 1
+cd web && npm install && npm run dev                   # terminal 2 → localhost:3000
+```
+
+`dashboard/` (Streamlit) is the **reference implementation** and stays that way:
+it reads `data/demo.db` directly, in-process, with nothing between it and the
+ledger. `web/` (Next.js) is the same five panels over `api/`, a read-only
+FastAPI layer — every route is a `GET`, the SQLite handle is opened `mode=ro`,
+and `tests/test_api.py` asserts that the API's headline arithmetic matches the
+dashboard's. If the two ever disagree about how much money was recovered, that
+test fails.
+
+Money is formatted **server-side** and crosses the wire as
+`{paise, display, compact}`, so Indian digit grouping has exactly one
+implementation in the repo (`runtime/money.py`) and the frontend does no money
+arithmetic. The charts are hand-drawn inline SVG — three static figures don't
+justify a plotting runtime in the bundle, and inline SVG inherits the page's
+theme tokens, so light and dark need no second palette.
+
+The API extra is deliberately **not** in the default install: `uv sync`, the
+test suite and the whole eval path are exactly as heavy as they were before the
+frontend existed.
 
 **Measured on the machine this was built on** (Apple M4, 10 cores, 16 GB, no
 GPU): a 60-day campaign over ~2,000 failure chains replays in **~4 seconds**;

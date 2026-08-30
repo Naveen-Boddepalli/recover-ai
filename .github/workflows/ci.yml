@@ -53,3 +53,41 @@ jobs:
               sys.exit(f"SAFETY VIOLATIONS: {bad}")
           print("zero violations")
           PY
+
+  frontend:
+    # Kept separate from `test` so the core path stays exactly as heavy as it
+    # was: the API extra and Node are installed here and nowhere else.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync with the API extra
+        run: uv sync --locked --extra api
+
+      - name: Generate a demo run for the API to serve
+        # data/demo.db is gitignored — it is an artefact, not a source file.
+        run: uv run python -m eval.run_experiment --seeds 1 --jobs 1 --out /tmp/RESULTS.md
+
+      - name: API tests
+        run: uv run pytest -q tests/test_api.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Typecheck and build
+        working-directory: web
+        run: |
+          npm run lint
+          npm run build

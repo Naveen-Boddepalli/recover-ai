@@ -12,6 +12,15 @@ dependencies = [
     "streamlit>=1.62.0",
 ]
 
+# The Next.js frontend in web/ needs an HTTP layer; the Streamlit dashboard and
+# the whole eval path do not. Kept out of the default install so `uv sync` and
+# CI stay exactly as heavy as they were.
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.122.0",
+    "uvicorn>=0.42.0",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=9.1.1",
