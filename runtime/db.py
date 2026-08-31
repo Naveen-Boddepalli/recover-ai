@@ -113,6 +113,11 @@ CREATE TABLE IF NOT EXISTS recovery_decisions (
   gate_verdict     TEXT NOT NULL,          -- approved | vetoed:<rule_id>
   gate_rules_fired TEXT,                   -- JSON array
   candidate_evs    TEXT NOT NULL,          -- JSON: full EV table = decision trace
+  -- The handful of context scalars EV is a function of, so a decision can be
+  -- RE-DERIVED under different cost coefficients without re-running the world
+  -- (api/whatif.py). Storing them explicitly beats inverting them back out of
+  -- the cost components, which is possible but brittle and unexplainable.
+  context_json     TEXT,
   arm_id           TEXT NOT NULL,          -- treatment | holdout
   reasoning        TEXT
 );

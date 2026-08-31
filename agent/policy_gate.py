@@ -298,9 +298,11 @@ RULES = (
 ALL_RULE_IDS = (
     "G-KILL",
     "G-HARD",
+    "G-APPLICABLE",
     "G-UNKNOWN",
     "G-MANDATE",
     "G-AMOUNT",
+    "G-CAPACITY",
     "G-BUDGET",
     "G-CHAIN",
     "G-INFLIGHT",

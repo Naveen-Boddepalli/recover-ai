@@ -62,6 +62,25 @@ class RunResult:
     backpressure: dict | None = None
 
 
+def _ev_context(ctx) -> dict:
+    """The scalars `expected_value` is a function of, for later re-derivation.
+
+    Deliberately the MINIMUM set: everything else about a decision is either
+    already on the row or irrelevant to EV. Kept in sync with the signature of
+    `agent.ev.expected_value` and `CostModel.v_net`.
+    """
+    return {
+        "amount_paise": int(ctx.amount_paise),
+        "contribution_margin": float(ctx.contribution_margin),
+        "rail": ctx.rail.value,
+        "canonical_class": ctx.canonical_class.value,
+        "n_prior_contacts": int(ctx.chain_contacts),
+        "distress_score": float(ctx.distress_score),
+        "days_to_inflow": int(ctx.days_to_inflow),
+        "seconds_to_deadline": int(ctx.seconds_to_deadline),
+    }
+
+
 class RecoveryEngine:
     def __init__(
         self,
@@ -435,8 +454,8 @@ class RecoveryEngine:
             "decided_at, chosen_action, intended_action, scheduled_for, ev_paise, "
             "runner_up_action, runner_up_ev_paise, p_success, p_success_lo, p_success_hi, "
             "propensity, policy_version, exploration, gate_verdict, gate_rules_fired, "
-            "candidate_evs, arm_id, reasoning) "
-            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "candidate_evs, context_json, arm_id, reasoning) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (
                 d.decision_id,
                 getattr(self, "run_id", None),
@@ -458,6 +477,7 @@ class RecoveryEngine:
                 d.gate_verdict,
                 json.dumps(d.gate_rules_fired),
                 d.candidate_json(),
+                json.dumps(_ev_context(ctx)),
                 d.arm,
                 d.reasoning,
             ),

@@ -178,6 +178,18 @@ schedule:
     STOP: 0
 
 # ---------------------------------------------------------------- LLM (§17)
+# ------------------------------------------------------ normalizer stress (§12)
+normalizer:
+  # Deliberately corrupt this share of resolved classifications, to measure how
+  # much the EV layer depends on getting the failure class right
+  # (eval/stress_grid.py). ZERO in every published headline run — if this is
+  # non-zero in a run that produced RESULTS.md, that run is invalid.
+  #
+  # Corruption is confined to NON-hard classes: flipping across the hard/soft
+  # boundary is a compliance question, not an EV one, and the safety counters
+  # read the classified label. See the note in agent/normalizer.py.
+  forced_error_rate: 0.0
+
 llm:
   provider: mock                    # mock | ollama | anthropic  — DEMO ON MOCK
   model: claude-opus-5

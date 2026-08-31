@@ -199,3 +199,40 @@ export async function tryGet<T>(
 export const pct = (v: number, digits = 1) => `${(v * 100).toFixed(digits)}%`;
 export const signedPct = (v: number, digits = 1) =>
   `${v >= 0 ? "+" : ""}${(v * 100).toFixed(digits)}%`;
+
+/** What-if panel: cost coefficients the panel may move. */
+export type Knob = {
+  key: string;
+  label: string;
+  help: string;
+  default: number;
+  min: number;
+  max: number;
+  step: number;
+  unit: string;
+};
+
+export type WhatIfMix = {
+  action: string;
+  n: number;
+  share: number;
+  baseline_n: number;
+  baseline_share: number;
+};
+
+export type WhatIf = {
+  n_decisions: number;
+  changed: number;
+  changed_share: number;
+  stop_share: number;
+  baseline_stop_share: number;
+  contact_share: number;
+  baseline_contact_share: number;
+  retry_share: number;
+  baseline_retry_share: number;
+  total_ev: Money;
+  baseline_total_ev: Money;
+  safety_tax: Money;
+  mix: WhatIfMix[];
+  caveat: string;
+};

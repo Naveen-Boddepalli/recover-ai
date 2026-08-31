@@ -70,7 +70,12 @@ def run_policy(
     # business logic. The demo runs on `mock`: offline, deterministic, ₹0 — and
     # a live API call on stage is a live failure mode.
     provider = make_provider(cfg)
-    norm = Normalizer(llm=provider, confidence_threshold=cfg["llm"]["confidence_threshold"])
+    norm = Normalizer(
+        llm=provider,
+        confidence_threshold=cfg["llm"]["confidence_threshold"],
+        forced_error_rate=float(cfg.get("normalizer", {}).get("forced_error_rate", 0.0)),
+        seed=seed,
+    )
     rng = substream(seed, STREAM_AGENT)
 
     chains: dict = {}

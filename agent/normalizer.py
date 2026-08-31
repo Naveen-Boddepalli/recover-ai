@@ -23,6 +23,7 @@ the dictionary path never interprets it at all (plan.md §10).
 from __future__ import annotations
 
 import collections
+import random
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -74,12 +75,19 @@ class Normalizer:
         code_map_path: str | Path = DEFAULT_MAP_PATH,
         llm: LLMClassifier | None = None,
         confidence_threshold: float = 0.70,
+        forced_error_rate: float = 0.0,
+        seed: int = 0,
     ) -> None:
         raw = yaml.safe_load(Path(code_map_path).read_text())
         self.version: str = str(raw.get("version", "0"))
         self.verified_against = raw.get("verified_against")
         self._llm = llm
         self._threshold = float(confidence_threshold)
+        # Stress-grid knob ONLY (eval/stress_grid.py): deliberately corrupt a
+        # share of classifications, to measure how much the EV layer depends
+        # on getting the class right. Zero in every published headline run.
+        self._forced_error_rate = float(forced_error_rate)
+        self._error_rng = random.Random(seed)
 
         self._table: dict[tuple[str, str, str], Classification] = {}
         for e in raw["entries"]:
@@ -125,7 +133,7 @@ class Normalizer:
             hit = self._dictionary_lookup(psp, rail_s, code_s)
             if hit is not None:
                 self.stats["dictionary"] += 1
-                return hit
+                return self._maybe_corrupt(hit)
 
         self.misses[(psp, rail_s, code_s)] += 1
 
@@ -136,18 +144,56 @@ class Normalizer:
                 # An LLM may not invent a hard/soft flag out of line with the
                 # class it chose: the class-level default wins on disagreement.
                 hard = guess.hard_decline or guess.canonical_class in HARD_DECLINE_CLASSES
-                return Classification(
-                    canonical_class=guess.canonical_class,
-                    hard_decline=hard,
-                    source=ClassSource.LLM,
-                    confidence=guess.confidence,
-                    evidence=guess.evidence,
-                    model_version=guess.model_version,
+                return self._maybe_corrupt(
+                    Classification(
+                        canonical_class=guess.canonical_class,
+                        hard_decline=hard,
+                        source=ClassSource.LLM,
+                        confidence=guess.confidence,
+                        evidence=guess.evidence,
+                        model_version=guess.model_version,
+                    )
                 )
             self.stats["llm_low_confidence"] += 1
 
         self.stats["unknown"] += 1
         return UNKNOWN_CLASSIFICATION
+
+    def _maybe_corrupt(self, c: Classification) -> Classification:
+        """Stress-grid degradation. Inert unless `forced_error_rate` > 0.
+
+        Corruption is confined to the NON-hard classes on purpose. Flipping a
+        class across the hard/soft boundary is a compliance question — it
+        would let the gate retry something the network forbids — and the
+        safety counters read the classified label, so such a run would report
+        zero violations while committing them. That is a real blind spot, but
+        it is a different measurement from *how much does the EV layer depend
+        on the class*, and mixing the two makes the cell uninterpretable. The
+        hard/soft split is listed as out of scope in the stress-grid report
+        rather than silently swept in.
+        """
+        if self._forced_error_rate <= 0.0 or c.is_unknown or c.hard_decline:
+            return c
+        if self._error_rng.random() >= self._forced_error_rate:
+            return c
+        pool = [
+            f
+            for f in FailureClass
+            if f is not c.canonical_class
+            and f not in HARD_DECLINE_CLASSES
+            and f is not FailureClass.UNKNOWN
+        ]
+        if not pool:
+            return c
+        self.stats["forced_error"] += 1
+        return Classification(
+            canonical_class=self._error_rng.choice(pool),
+            hard_decline=False,
+            source=c.source,
+            confidence=c.confidence,
+            evidence=c.evidence,
+            model_version=c.model_version,
+        )
 
     # -- reporting ---------------------------------------------------------
 
@@ -161,6 +207,7 @@ class Normalizer:
             "dictionary_coverage": self.stats["dictionary"] / total,
             "llm_fallback_rate": self.stats["llm"] / total,
             "unknown_rate": self.stats["unknown"] / total,
+            "forced_error_rate": self.stats["forced_error"] / total,
         }
 
     def promotion_candidates(self, top: int = 15) -> list[tuple[tuple[str, str, str], int]]:

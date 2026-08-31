@@ -251,6 +251,30 @@ def test_g_kill_switch_and_merchant_pause():
     assert GATE.evaluate(Action.RETRY_NOW, ctx(merchant_paused=True)).veto_rule == "G-KILL"
 
 
+def test_refresh_instrument_is_refused_on_a_rail_without_cards():
+    """G-APPLICABLE. Physics, not policy — there is no card to refresh on UPI.
+
+    Fired 307 times in the demo run and had no coverage until it was found
+    missing from ALL_RULE_IDS.
+    """
+    assert GATE.evaluate(Action.REFRESH_INSTRUMENT, ctx(rail="upi")).veto_rule == "G-APPLICABLE"
+    assert GATE.evaluate(Action.REFRESH_INSTRUMENT, ctx(rail="card")).allowed
+    assert GATE.evaluate(Action.REFRESH_INSTRUMENT, ctx(rail="mandate")).allowed
+
+
+def test_human_review_is_a_finite_daily_queue():
+    """G-CAPACITY. Human review is a scarce resource, not a per-unit cost.
+
+    Fired 452 times in the demo run — the most common veto — and likewise had
+    no coverage.
+    """
+    full = ctx(escalations_today=10, max_escalations_per_day=10)
+    assert GATE.evaluate(Action.ESCALATE_HUMAN, full).veto_rule == "G-CAPACITY"
+    assert GATE.evaluate(Action.ESCALATE_HUMAN, ctx(escalations_today=9)).allowed
+    # The cap constrains escalation only; it must not leak onto other actions.
+    assert GATE.evaluate(Action.RETRY_NOW, full).allowed
+
+
 # --- bookkeeping ------------------------------------------------------------
 
 
@@ -260,6 +284,11 @@ def test_every_declared_rule_id_is_reachable():
     scenarios = [
         (Action.RETRY_NOW, ctx(kill_switch=True)),
         (Action.RETRY_NOW, ctx(hard_decline=True, canonical_class=FailureClass.RISK_BLOCK)),
+        (Action.REFRESH_INSTRUMENT, ctx(rail="upi")),
+        (
+            Action.ESCALATE_HUMAN,
+            ctx(escalations_today=10, max_escalations_per_day=10),
+        ),
         (Action.RETRY_NOW, ctx(canonical_class=FailureClass.UNKNOWN)),
         (Action.RETRY_NOW, ctx(is_recurring=True, mandate_valid=False)),
         (Action.RETRY_NOW, ctx(amount_paise=99_000_000)),

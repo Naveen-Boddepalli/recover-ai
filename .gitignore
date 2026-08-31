@@ -11,3 +11,7 @@ runs/
 .coverage
 htmlcov/
 .DS_Store
+
+# Regenerable audit artefact — 2MB, one command away. The two markdown
+# deliverables in audit/ ARE committed.
+audit/decisions.csv

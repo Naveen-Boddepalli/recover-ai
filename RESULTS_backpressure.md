@@ -8,8 +8,8 @@
 > [data/CALIBRATION.md](data/CALIBRATION.md).
 
 - seeds: **20** · attribution window: **7 days** · holdout: **10%** (randomised per customer)
-- wall clock for the whole sweep: **144.9s**
-- `sha256(config/params.yaml)` = `723e355b05e8e879…`
+- wall clock for the whole sweep: **142.7s**
+- `sha256(config/params.yaml)` = `64bf04587fab1e9d…`
 - `sha256(sim/oracle.py)` = `3d80dcef96333407…` — the frozen simulator (see CALIBRATION.md → Freeze proof)
 - `sha256(sim/backpressure.py)` = `04ab46490a5b2924…` — the second world's multiplier, hashed separately
 

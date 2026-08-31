@@ -88,9 +88,9 @@
         0.0
       ],
       "wall_seconds": [
-        2.2305303479515715,
-        1.8838017998431131,
-        2.57725889606003
+        2.290146885451395,
+        1.9874742271435144,
+        2.5928195437592754
       ],
       "censoring_rate": [
         0.0,
@@ -197,9 +197,9 @@
         0.0
       ],
       "wall_seconds": [
-        7.780109560201526,
-        7.105806341290671,
-        8.454412779112383
+        7.132589562394424,
+        6.284232680886097,
+        7.98094644390275
       ],
       "censoring_rate": [
         0.0,
@@ -306,9 +306,9 @@
         131.32895955369906
       ],
       "wall_seconds": [
-        7.011409779204405,
-        6.25174755779055,
-        7.771072000618259
+        8.151501777151134,
+        7.329597825197965,
+        8.973405729104304
       ],
       "censoring_rate": [
         0.021951635786266695,
@@ -415,9 +415,9 @@
         520.8581832994479
       ],
       "wall_seconds": [
-        15.050436189593166,
-        13.663066108420464,
-        16.437806270765865
+        16.426154945907182,
+        15.154337543379178,
+        17.697972348435187
       ],
       "censoring_rate": [
         0.04061830535584053,
@@ -524,9 +524,9 @@
         515.2311338627197
       ],
       "wall_seconds": [
-        8.751925104190013,
-        7.775435552180201,
-        9.728414656199826
+        9.160746756149456,
+        8.265004375744818,
+        10.056489136554093
       ],
       "censoring_rate": [
         0.02522438761594877,
@@ -688,7 +688,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.8830384170287289,
+      "wall_seconds": 1.7382550830370747,
       "lift": {
         "label": "ALL",
         "n_treatment": 1769,
@@ -915,7 +915,7 @@
       "n_executions": 2921,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.626460875035264,
+      "wall_seconds": 5.795811332995072,
       "lift": {
         "label": "ALL",
         "n_treatment": 1769,
@@ -1149,7 +1149,7 @@
       "n_executions": 2717,
       "n_contacts": 987,
       "n_escalations": 108,
-      "wall_seconds": 8.576982584025245,
+      "wall_seconds": 9.079232625022996,
       "lift": {
         "label": "ALL",
         "n_treatment": 1769,
@@ -1395,7 +1395,7 @@
       "n_executions": 3476,
       "n_contacts": 731,
       "n_escalations": 527,
-      "wall_seconds": 15.32455158297671,
+      "wall_seconds": 17.443772041995544,
       "lift": {
         "label": "ALL",
         "n_treatment": 1769,
@@ -1722,7 +1722,7 @@
       "n_executions": 3558,
       "n_contacts": 675,
       "n_escalations": 499,
-      "wall_seconds": 8.800469250010792,
+      "wall_seconds": 8.844908541010227,
       "lift": {
         "label": "ALL",
         "n_treatment": 1769,
@@ -2010,7 +2010,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 2.005732749996241,
+      "wall_seconds": 1.8353460420039482,
       "lift": {
         "label": "ALL",
         "n_treatment": 1884,
@@ -2237,7 +2237,7 @@
       "n_executions": 3136,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.984353707986884,
+      "wall_seconds": 6.327757332997862,
       "lift": {
         "label": "ALL",
         "n_treatment": 1884,
@@ -2471,7 +2471,7 @@
       "n_executions": 2934,
       "n_contacts": 1053,
       "n_escalations": 120,
-      "wall_seconds": 8.926553457975388,
+      "wall_seconds": 10.088590500003193,
       "lift": {
         "label": "ALL",
         "n_treatment": 1884,
@@ -2717,7 +2717,7 @@
       "n_executions": 3562,
       "n_contacts": 921,
       "n_escalations": 503,
-      "wall_seconds": 17.21956349996617,
+      "wall_seconds": 19.393315667053685,
       "lift": {
         "label": "ALL",
         "n_treatment": 1884,
@@ -3044,7 +3044,7 @@
       "n_executions": 3782,
       "n_contacts": 764,
       "n_escalations": 491,
-      "wall_seconds": 10.114910957985558,
+      "wall_seconds": 9.87564633396687,
       "lift": {
         "label": "ALL",
         "n_treatment": 1884,
@@ -3326,7 +3326,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.970654749951791,
+      "wall_seconds": 1.8742419590125792,
       "lift": {
         "label": "ALL",
         "n_treatment": 1890,
@@ -3553,7 +3553,7 @@
       "n_executions": 3071,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.883690875023603,
+      "wall_seconds": 6.19389754103031,
       "lift": {
         "label": "ALL",
         "n_treatment": 1890,
@@ -3787,7 +3787,7 @@
       "n_executions": 2830,
       "n_contacts": 1013,
       "n_escalations": 133,
-      "wall_seconds": 8.877379707992077,
+      "wall_seconds": 9.219803541956935,
       "lift": {
         "label": "ALL",
         "n_treatment": 1890,
@@ -4033,7 +4033,7 @@
       "n_executions": 3944,
       "n_contacts": 944,
       "n_escalations": 530,
-      "wall_seconds": 18.20293370797299,
+      "wall_seconds": 20.71664945903467,
       "lift": {
         "label": "ALL",
         "n_treatment": 1890,
@@ -4360,7 +4360,7 @@
       "n_executions": 3915,
       "n_contacts": 812,
       "n_escalations": 521,
-      "wall_seconds": 10.228312916995492,
+      "wall_seconds": 11.355752374976873,
       "lift": {
         "label": "ALL",
         "n_treatment": 1890,
@@ -4648,7 +4648,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.720761834003497,
+      "wall_seconds": 1.6312315000104718,
       "lift": {
         "label": "ALL",
         "n_treatment": 1656,
@@ -4875,7 +4875,7 @@
       "n_executions": 2756,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.425103750021663,
+      "wall_seconds": 5.562123582989443,
       "lift": {
         "label": "ALL",
         "n_treatment": 1656,
@@ -5109,7 +5109,7 @@
       "n_executions": 2524,
       "n_contacts": 921,
       "n_escalations": 145,
-      "wall_seconds": 6.609875458001625,
+      "wall_seconds": 8.910244458995294,
       "lift": {
         "label": "ALL",
         "n_treatment": 1656,
@@ -5355,7 +5355,7 @@
       "n_executions": 2921,
       "n_contacts": 712,
       "n_escalations": 526,
-      "wall_seconds": 14.187443082977552,
+      "wall_seconds": 15.682997958967462,
       "lift": {
         "label": "ALL",
         "n_treatment": 1656,
@@ -5682,7 +5682,7 @@
       "n_executions": 3463,
       "n_contacts": 677,
       "n_escalations": 510,
-      "wall_seconds": 8.55988808395341,
+      "wall_seconds": 8.381968582980335,
       "lift": {
         "label": "ALL",
         "n_treatment": 1656,
@@ -5970,7 +5970,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.9044924579793587,
+      "wall_seconds": 1.8636654159636237,
       "lift": {
         "label": "ALL",
         "n_treatment": 1787,
@@ -6197,7 +6197,7 @@
       "n_executions": 2943,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.706245833018329,
+      "wall_seconds": 5.956243499997072,
       "lift": {
         "label": "ALL",
         "n_treatment": 1787,
@@ -6431,7 +6431,7 @@
       "n_executions": 2804,
       "n_contacts": 1033,
       "n_escalations": 139,
-      "wall_seconds": 8.809445083956234,
+      "wall_seconds": 9.199835708946921,
       "lift": {
         "label": "ALL",
         "n_treatment": 1787,
@@ -6677,7 +6677,7 @@
       "n_executions": 3336,
       "n_contacts": 958,
       "n_escalations": 525,
-      "wall_seconds": 14.860512916988228,
+      "wall_seconds": 16.917497834016103,
       "lift": {
         "label": "ALL",
         "n_treatment": 1787,
@@ -7004,7 +7004,7 @@
       "n_executions": 3495,
       "n_contacts": 776,
       "n_escalations": 496,
-      "wall_seconds": 7.871578332968056,
+      "wall_seconds": 8.703662083018571,
       "lift": {
         "label": "ALL",
         "n_treatment": 1787,
@@ -7286,7 +7286,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.922051667002961,
+      "wall_seconds": 1.7316430000355467,
       "lift": {
         "label": "ALL",
         "n_treatment": 1754,
@@ -7513,7 +7513,7 @@
       "n_executions": 2953,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.692701165971812,
+      "wall_seconds": 5.83126387494849,
       "lift": {
         "label": "ALL",
         "n_treatment": 1754,
@@ -7747,7 +7747,7 @@
       "n_executions": 2727,
       "n_contacts": 976,
       "n_escalations": 125,
-      "wall_seconds": 8.47765979199903,
+      "wall_seconds": 8.906819582975004,
       "lift": {
         "label": "ALL",
         "n_treatment": 1754,
@@ -7993,7 +7993,7 @@
       "n_executions": 3586,
       "n_contacts": 975,
       "n_escalations": 535,
-      "wall_seconds": 15.703968584013637,
+      "wall_seconds": 17.73887308302801,
       "lift": {
         "label": "ALL",
         "n_treatment": 1754,
@@ -8320,7 +8320,7 @@
       "n_executions": 3632,
       "n_contacts": 743,
       "n_escalations": 527,
-      "wall_seconds": 8.792466624989174,
+      "wall_seconds": 9.010920625005383,
       "lift": {
         "label": "ALL",
         "n_treatment": 1754,
@@ -8608,7 +8608,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 2.0172045410145074,
+      "wall_seconds": 1.8445992500055581,
       "lift": {
         "label": "ALL",
         "n_treatment": 1845,
@@ -8835,7 +8835,7 @@
       "n_executions": 3014,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.82727591600269,
+      "wall_seconds": 6.120803666999564,
       "lift": {
         "label": "ALL",
         "n_treatment": 1845,
@@ -9069,7 +9069,7 @@
       "n_executions": 2860,
       "n_contacts": 1027,
       "n_escalations": 141,
-      "wall_seconds": 8.878348917001858,
+      "wall_seconds": 9.338489916990511,
       "lift": {
         "label": "ALL",
         "n_treatment": 1845,
@@ -9315,7 +9315,7 @@
       "n_executions": 3864,
       "n_contacts": 1118,
       "n_escalations": 445,
-      "wall_seconds": 17.88346341601573,
+      "wall_seconds": 20.18517295800848,
       "lift": {
         "label": "ALL",
         "n_treatment": 1845,
@@ -9642,7 +9642,7 @@
       "n_executions": 3962,
       "n_contacts": 771,
       "n_escalations": 503,
-      "wall_seconds": 10.382212749973405,
+      "wall_seconds": 11.579690042010043,
       "lift": {
         "label": "ALL",
         "n_treatment": 1845,
@@ -9930,7 +9930,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.9653021250269376,
+      "wall_seconds": 1.6827669169870205,
       "lift": {
         "label": "ALL",
         "n_treatment": 1725,
@@ -10157,7 +10157,7 @@
       "n_executions": 2915,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.532007791975047,
+      "wall_seconds": 5.888727042009123,
       "lift": {
         "label": "ALL",
         "n_treatment": 1725,
@@ -10391,7 +10391,7 @@
       "n_executions": 2645,
       "n_contacts": 935,
       "n_escalations": 138,
-      "wall_seconds": 8.518697499996051,
+      "wall_seconds": 8.989671749994159,
       "lift": {
         "label": "ALL",
         "n_treatment": 1725,
@@ -10637,7 +10637,7 @@
       "n_executions": 3408,
       "n_contacts": 700,
       "n_escalations": 526,
-      "wall_seconds": 15.264869667007588,
+      "wall_seconds": 17.314622167032212,
       "lift": {
         "label": "ALL",
         "n_treatment": 1725,
@@ -10964,7 +10964,7 @@
       "n_executions": 3681,
       "n_contacts": 733,
       "n_escalations": 515,
-      "wall_seconds": 8.923949374991935,
+      "wall_seconds": 9.374348666984588,
       "lift": {
         "label": "ALL",
         "n_treatment": 1725,
@@ -11252,7 +11252,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 2.3581118329893798,
+      "wall_seconds": 1.8550789160071872,
       "lift": {
         "label": "ALL",
         "n_treatment": 1858,
@@ -11479,7 +11479,7 @@
       "n_executions": 3056,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 9.753270582994446,
+      "wall_seconds": 9.588407333008945,
       "lift": {
         "label": "ALL",
         "n_treatment": 1858,
@@ -11713,7 +11713,7 @@
       "n_executions": 2940,
       "n_contacts": 1061,
       "n_escalations": 116,
-      "wall_seconds": 6.9722107499837875,
+      "wall_seconds": 9.537309750041459,
       "lift": {
         "label": "ALL",
         "n_treatment": 1858,
@@ -11959,7 +11959,7 @@
       "n_executions": 3417,
       "n_contacts": 924,
       "n_escalations": 510,
-      "wall_seconds": 16.46740158397006,
+      "wall_seconds": 17.621051917027216,
       "lift": {
         "label": "ALL",
         "n_treatment": 1858,
@@ -12286,7 +12286,7 @@
       "n_executions": 4024,
       "n_contacts": 717,
       "n_escalations": 513,
-      "wall_seconds": 11.517064624989871,
+      "wall_seconds": 11.380205624969676,
       "lift": {
         "label": "ALL",
         "n_treatment": 1858,
@@ -12574,7 +12574,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 3.73669762496138,
+      "wall_seconds": 3.448238125012722,
       "lift": {
         "label": "ALL",
         "n_treatment": 1699,
@@ -12801,7 +12801,7 @@
       "n_executions": 2807,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 7.03504345798865,
+      "wall_seconds": 9.278595667041373,
       "lift": {
         "label": "ALL",
         "n_treatment": 1699,
@@ -13035,7 +13035,7 @@
       "n_executions": 2599,
       "n_contacts": 901,
       "n_escalations": 125,
-      "wall_seconds": 6.588844333018642,
+      "wall_seconds": 9.107527457992546,
       "lift": {
         "label": "ALL",
         "n_treatment": 1699,
@@ -13281,7 +13281,7 @@
       "n_executions": 3390,
       "n_contacts": 919,
       "n_escalations": 522,
-      "wall_seconds": 16.055121499986853,
+      "wall_seconds": 17.093364708009176,
       "lift": {
         "label": "ALL",
         "n_treatment": 1699,
@@ -13608,7 +13608,7 @@
       "n_executions": 3539,
       "n_contacts": 672,
       "n_escalations": 510,
-      "wall_seconds": 10.780201374960598,
+      "wall_seconds": 11.121880375023466,
       "lift": {
         "label": "ALL",
         "n_treatment": 1699,
@@ -13896,7 +13896,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 3.676610417023767,
+      "wall_seconds": 3.234385041985661,
       "lift": {
         "label": "ALL",
         "n_treatment": 1737,
@@ -14123,7 +14123,7 @@
       "n_executions": 2865,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.80860833299812,
+      "wall_seconds": 8.037320374976844,
       "lift": {
         "label": "ALL",
         "n_treatment": 1737,
@@ -14357,7 +14357,7 @@
       "n_executions": 2638,
       "n_contacts": 952,
       "n_escalations": 102,
-      "wall_seconds": 6.673502167046536,
+      "wall_seconds": 8.822649666981306,
       "lift": {
         "label": "ALL",
         "n_treatment": 1737,
@@ -14603,7 +14603,7 @@
       "n_executions": 3605,
       "n_contacts": 985,
       "n_escalations": 517,
-      "wall_seconds": 17.602064292004798,
+      "wall_seconds": 17.586263499979395,
       "lift": {
         "label": "ALL",
         "n_treatment": 1737,
@@ -14930,7 +14930,7 @@
       "n_executions": 3508,
       "n_contacts": 688,
       "n_escalations": 529,
-      "wall_seconds": 9.755238541984,
+      "wall_seconds": 9.714016999991145,
       "lift": {
         "label": "ALL",
         "n_treatment": 1737,
@@ -15212,7 +15212,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 3.7766575409914367,
+      "wall_seconds": 3.444723124965094,
       "lift": {
         "label": "ALL",
         "n_treatment": 1866,
@@ -15439,7 +15439,7 @@
       "n_executions": 3100,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 9.264218124968465,
+      "wall_seconds": 9.39867979194969,
       "lift": {
         "label": "ALL",
         "n_treatment": 1866,
@@ -15673,7 +15673,7 @@
       "n_executions": 2952,
       "n_contacts": 1040,
       "n_escalations": 170,
-      "wall_seconds": 7.9831597080337815,
+      "wall_seconds": 9.837552541983314,
       "lift": {
         "label": "ALL",
         "n_treatment": 1866,
@@ -15919,7 +15919,7 @@
       "n_executions": 3629,
       "n_contacts": 1039,
       "n_escalations": 522,
-      "wall_seconds": 18.053123000019696,
+      "wall_seconds": 18.841312083008233,
       "lift": {
         "label": "ALL",
         "n_treatment": 1866,
@@ -16246,7 +16246,7 @@
       "n_executions": 3876,
       "n_contacts": 791,
       "n_escalations": 519,
-      "wall_seconds": 10.239994917006698,
+      "wall_seconds": 10.25489004101837,
       "lift": {
         "label": "ALL",
         "n_treatment": 1866,
@@ -16534,7 +16534,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.5628895420231856,
+      "wall_seconds": 3.1501857079565525,
       "lift": {
         "label": "ALL",
         "n_treatment": 1792,
@@ -16761,7 +16761,7 @@
       "n_executions": 2927,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 8.81408579100389,
+      "wall_seconds": 8.115754958009347,
       "lift": {
         "label": "ALL",
         "n_treatment": 1792,
@@ -16995,7 +16995,7 @@
       "n_executions": 2713,
       "n_contacts": 1000,
       "n_escalations": 127,
-      "wall_seconds": 7.503183750028256,
+      "wall_seconds": 9.083157250017393,
       "lift": {
         "label": "ALL",
         "n_treatment": 1792,
@@ -17241,7 +17241,7 @@
       "n_executions": 3474,
       "n_contacts": 904,
       "n_escalations": 469,
-      "wall_seconds": 17.23595054197358,
+      "wall_seconds": 17.116533166030422,
       "lift": {
         "label": "ALL",
         "n_treatment": 1792,
@@ -17568,7 +17568,7 @@
       "n_executions": 3827,
       "n_contacts": 762,
       "n_escalations": 517,
-      "wall_seconds": 10.230024874967057,
+      "wall_seconds": 10.281946708040778,
       "lift": {
         "label": "ALL",
         "n_treatment": 1792,
@@ -17856,7 +17856,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 3.3375972090288997,
+      "wall_seconds": 3.3015692500048317,
       "lift": {
         "label": "ALL",
         "n_treatment": 1738,
@@ -18083,7 +18083,7 @@
       "n_executions": 2860,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 6.9678205830277875,
+      "wall_seconds": 8.890747500001453,
       "lift": {
         "label": "ALL",
         "n_treatment": 1738,
@@ -18317,7 +18317,7 @@
       "n_executions": 2701,
       "n_contacts": 997,
       "n_escalations": 101,
-      "wall_seconds": 7.305574207974132,
+      "wall_seconds": 8.340912958025001,
       "lift": {
         "label": "ALL",
         "n_treatment": 1738,
@@ -18563,7 +18563,7 @@
       "n_executions": 2992,
       "n_contacts": 948,
       "n_escalations": 517,
-      "wall_seconds": 15.006932542019058,
+      "wall_seconds": 15.449057875026483,
       "lift": {
         "label": "ALL",
         "n_treatment": 1738,
@@ -18890,7 +18890,7 @@
       "n_executions": 3623,
       "n_contacts": 687,
       "n_escalations": 531,
-      "wall_seconds": 9.952904624980874,
+      "wall_seconds": 9.902798374998383,
       "lift": {
         "label": "ALL",
         "n_treatment": 1738,
@@ -19172,7 +19172,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 2.054639667039737,
+      "wall_seconds": 1.8989553339779377,
       "lift": {
         "label": "ALL",
         "n_treatment": 1772,
@@ -19399,7 +19399,7 @@
       "n_executions": 2998,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 7.182026874972507,
+      "wall_seconds": 9.774019666947424,
       "lift": {
         "label": "ALL",
         "n_treatment": 1772,
@@ -19633,7 +19633,7 @@
       "n_executions": 2829,
       "n_contacts": 1046,
       "n_escalations": 109,
-      "wall_seconds": 6.535112041980028,
+      "wall_seconds": 7.255591875000391,
       "lift": {
         "label": "ALL",
         "n_treatment": 1772,
@@ -19879,7 +19879,7 @@
       "n_executions": 3271,
       "n_contacts": 1010,
       "n_escalations": 502,
-      "wall_seconds": 17.838482749997638,
+      "wall_seconds": 16.208080916956533,
       "lift": {
         "label": "ALL",
         "n_treatment": 1772,
@@ -20206,7 +20206,7 @@
       "n_executions": 3562,
       "n_contacts": 770,
       "n_escalations": 507,
-      "wall_seconds": 9.735822916030884,
+      "wall_seconds": 9.668418165994808,
       "lift": {
         "label": "ALL",
         "n_treatment": 1772,
@@ -20488,7 +20488,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 2.037023707991466,
+      "wall_seconds": 2.3908416249905713,
       "lift": {
         "label": "ALL",
         "n_treatment": 1798,
@@ -20715,7 +20715,7 @@
       "n_executions": 2945,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 7.1997636660235,
+      "wall_seconds": 11.191650082997512,
       "lift": {
         "label": "ALL",
         "n_treatment": 1798,
@@ -20949,7 +20949,7 @@
       "n_executions": 2815,
       "n_contacts": 1047,
       "n_escalations": 139,
-      "wall_seconds": 6.632954333035741,
+      "wall_seconds": 8.644166041980498,
       "lift": {
         "label": "ALL",
         "n_treatment": 1798,
@@ -21195,7 +21195,7 @@
       "n_executions": 3160,
       "n_contacts": 915,
       "n_escalations": 506,
-      "wall_seconds": 16.636529374984093,
+      "wall_seconds": 17.360617291997187,
       "lift": {
         "label": "ALL",
         "n_treatment": 1798,
@@ -21522,7 +21522,7 @@
       "n_executions": 3855,
       "n_contacts": 770,
       "n_escalations": 497,
-      "wall_seconds": 10.251996834005695,
+      "wall_seconds": 11.229106665996369,
       "lift": {
         "label": "ALL",
         "n_treatment": 1798,
@@ -21804,7 +21804,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 2.638201624969952,
+      "wall_seconds": 1.6231357920332812,
       "lift": {
         "label": "ALL",
         "n_treatment": 1668,
@@ -22031,7 +22031,7 @@
       "n_executions": 2738,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 4.8246738750021905,
+      "wall_seconds": 5.207367125025485,
       "lift": {
         "label": "ALL",
         "n_treatment": 1668,
@@ -22265,7 +22265,7 @@
       "n_executions": 2491,
       "n_contacts": 879,
       "n_escalations": 112,
-      "wall_seconds": 4.222372874966823,
+      "wall_seconds": 4.710409708030056,
       "lift": {
         "label": "ALL",
         "n_treatment": 1668,
@@ -22511,7 +22511,7 @@
       "n_executions": 2959,
       "n_contacts": 739,
       "n_escalations": 521,
-      "wall_seconds": 8.189229874988087,
+      "wall_seconds": 10.85963008296676,
       "lift": {
         "label": "ALL",
         "n_treatment": 1668,
@@ -22838,7 +22838,7 @@
       "n_executions": 3382,
       "n_contacts": 664,
       "n_escalations": 499,
-      "wall_seconds": 4.591139541997109,
+      "wall_seconds": 6.291577208030503,
       "lift": {
         "label": "ALL",
         "n_treatment": 1668,
@@ -23120,7 +23120,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.5557863749563694,
+      "wall_seconds": 3.104653582966421,
       "lift": {
         "label": "ALL",
         "n_treatment": 1721,
@@ -23347,7 +23347,7 @@
       "n_executions": 2819,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 4.406909957993776,
+      "wall_seconds": 4.702351541025564,
       "lift": {
         "label": "ALL",
         "n_treatment": 1721,
@@ -23581,7 +23581,7 @@
       "n_executions": 2593,
       "n_contacts": 904,
       "n_escalations": 99,
-      "wall_seconds": 4.244293917028699,
+      "wall_seconds": 4.451948625035584,
       "lift": {
         "label": "ALL",
         "n_treatment": 1721,
@@ -23827,7 +23827,7 @@
       "n_executions": 3306,
       "n_contacts": 779,
       "n_escalations": 509,
-      "wall_seconds": 8.779077915998641,
+      "wall_seconds": 10.184792499989271,
       "lift": {
         "label": "ALL",
         "n_treatment": 1721,
@@ -24154,7 +24154,7 @@
       "n_executions": 3413,
       "n_contacts": 663,
       "n_escalations": 495,
-      "wall_seconds": 4.54544287500903,
+      "wall_seconds": 5.81352391699329,
       "lift": {
         "label": "ALL",
         "n_treatment": 1721,
@@ -24442,7 +24442,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.2382165410090238,
+      "wall_seconds": 2.0730685830349103,
       "lift": {
         "label": "ALL",
         "n_treatment": 1836,
@@ -24669,7 +24669,7 @@
       "n_executions": 3048,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 5.872017499990761,
+      "wall_seconds": 5.466608541959431,
       "lift": {
         "label": "ALL",
         "n_treatment": 1836,
@@ -24903,7 +24903,7 @@
       "n_executions": 2832,
       "n_contacts": 989,
       "n_escalations": 118,
-      "wall_seconds": 4.0348808750277385,
+      "wall_seconds": 4.810781083011534,
       "lift": {
         "label": "ALL",
         "n_treatment": 1836,
@@ -25149,7 +25149,7 @@
       "n_executions": 3707,
       "n_contacts": 720,
       "n_escalations": 523,
-      "wall_seconds": 10.614121041027829,
+      "wall_seconds": 12.964999874995556,
       "lift": {
         "label": "ALL",
         "n_treatment": 1836,
@@ -25476,7 +25476,7 @@
       "n_executions": 3778,
       "n_contacts": 751,
       "n_escalations": 521,
-      "wall_seconds": 4.858762916002888,
+      "wall_seconds": 5.15318479196867,
       "lift": {
         "label": "ALL",
         "n_treatment": 1836,
@@ -25764,7 +25764,7 @@
       "n_executions": 0,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 1.24893633404281,
+      "wall_seconds": 2.076353459036909,
       "lift": {
         "label": "ALL",
         "n_treatment": 1788,
@@ -25991,7 +25991,7 @@
       "n_executions": 2951,
       "n_contacts": 0,
       "n_escalations": 0,
-      "wall_seconds": 5.795912542031147,
+      "wall_seconds": 5.323660790978465,
       "lift": {
         "label": "ALL",
         "n_treatment": 1788,
@@ -26225,7 +26225,7 @@
       "n_executions": 2702,
       "n_contacts": 951,
       "n_escalations": 91,
-      "wall_seconds": 3.857164125016425,
+      "wall_seconds": 4.695340500038583,
       "lift": {
         "label": "ALL",
         "n_treatment": 1788,
@@ -26471,7 +26471,7 @@
       "n_executions": 3236,
       "n_contacts": 1001,
       "n_escalations": 490,
-      "wall_seconds": 9.88338291697437,
+      "wall_seconds": 11.84449383302126,
       "lift": {
         "label": "ALL",
         "n_treatment": 1788,
@@ -26798,7 +26798,7 @@
       "n_executions": 3649,
       "n_contacts": 741,
       "n_escalations": 495,
-      "wall_seconds": 4.9061197499977425,
+      "wall_seconds": 5.27648900001077,
       "lift": {
         "label": "ALL",
         "n_treatment": 1788,

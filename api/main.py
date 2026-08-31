@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from api import panels
+from api import panels, whatif
 from api.store import NO_DATA, conn, metrics
 
 DISCLAIMER = (
@@ -109,3 +109,31 @@ def trace(root_attempt_id: str) -> dict[str, Any]:
 def proof() -> dict[str, Any]:
     _require_metrics()
     return panels.proof()
+
+
+@app.get("/api/whatif/knobs")
+def whatif_knobs() -> list[dict[str, Any]]:
+    """The cost coefficients the panel may move, with their shipped values."""
+    return whatif.knobs()
+
+
+@app.get("/api/whatif")
+def whatif_redecide(request: Request) -> dict[str, Any]:
+    """Re-decide every logged decision under different cost coefficients.
+
+    Still a GET, still read-only: the overrides are applied to an in-memory
+    copy of the config and never touch `config/params.yaml`, the database,
+    or any published number.
+    """
+    _require_db()
+    overrides: dict[str, float] = {}
+    for key, raw in request.query_params.items():
+        if key not in whatif.KNOBS:
+            raise HTTPException(status_code=400, detail=f"unknown knob: {key}")
+        try:
+            overrides[key] = float(raw)
+        except ValueError:
+            raise HTTPException(
+                status_code=400, detail=f"{key} must be a number, got {raw!r}"
+            ) from None
+    return whatif.redecide(overrides)

@@ -142,6 +142,109 @@ agent just cannot reach it. The fix that points at is a congestion term in
 `c_opportunity` or a `G-PRESSURE` rule; neither is built, and both are named in
 the results rather than left out.
 
+## Explainable to the person on the other end
+
+Everything the run logs, rendered for a reviewer rather than a dashboard:
+
+```bash
+uv run python -m scripts.audit_export
+uv run python -m scripts.audit_export --customer C-00251
+```
+
+- **`audit/decisions.csv`** — one row per decision: context, what the model
+  wanted, what the gate allowed, **which rule refused it**, what was executed,
+  what happened. The rule that vetoed the *intended* action lives per-candidate
+  in the EV table, not on the decision row, so reading it off the row alone
+  explains 64 of 1,456 overrides; reading it properly explains 1,403.
+- **`audit/receipts.md`** — per customer, in plain language: *"we sent you a
+  link so you could pay when it suited you. We would have preferred to retry
+  the payment a few hours later, but we had already retried this order as many
+  times as we allow."* A recovery system that cannot explain itself to the
+  person on the other end of the debit is not finished, however good its
+  confidence intervals are.
+- **`audit/equity.md`** — the measurement behind the `G-DISTRESS` claim.
+
+### Does the guardrail actually work?
+
+`G-DISTRESS` is pitched as a customer-harm guardrail. That is a claim, and a
+claim about who bears the cost of a recovery system deserves a measurement.
+Banded on the distress score **as it stood when each decision was taken**:
+
+| distress at decision | re-debits on a short balance |
+|---|---|
+| 0.2–0.4 | 17.4% |
+| 0.4–0.6 | 7.7% |
+| 0.6–0.8 | 7.5% |
+| 0.8–1.0 | **4.8%** |
+
+A monotone decline: as a customer becomes more distressed the system debits
+them less, hands them the customer-controlled payment link more often, and
+escalates to a person more often. Measured, not inferred from the safety-tax
+number.
+
+The 0.0–0.2 band is omitted from that comparison **on purpose**, and the report
+says why: `distress = 0.28 × NSF count + 0.45 × failure rate`, so one shortfall
+alone already scores 0.28. A customer below 0.2 has no shortfall in the window
+and therefore no short balance to re-debit — that row is 0.0% by construction,
+not by policy, and comparing against it would manufacture a result.
+
+## Drag the price of harm
+
+The sixth panel in `web/` re-decides the whole run under different cost
+coefficients. Move the NSF harm cost or the contact cost and watch `STOP` take
+over the action mix in real time — at four times the shipped harm price, 765
+decisions change, `STOP` goes 7.3% → 12.1% and contacts collapse 18.6% → 5.3%.
+
+It is fast because it is closed form: every decision stored the scalars its
+expected value is a function of (`recovery_decisions.context_json`) and the
+model's probability for each action, so `agent.ev.expected_value` is simply
+re-evaluated over all ~3,900 logged decisions server-side. Nothing is
+re-simulated and nothing is written — the API stays `GET`-only and `mode=ro`.
+
+**It re-decides on logged contexts; it does not re-run the world.** The
+contexts were produced by the policy that actually ran, so a real re-run at
+these prices would reach different states. That is why the panel reports an
+action mix and a safety tax — quantities that are meaningful on a fixed context
+set — and deliberately reports **no recovery or lift figure**, which would not
+be. The caveat ships on the panel itself, not just in this README.
+
+The claim that makes it trustworthy is a test:
+`test_shipped_values_reproduce_the_run_exactly` asserts that re-deriving at
+shipped prices reproduces **every one** of the 3,896 non-exploration decisions
+exactly. If `api/whatif.py` ever drifts from `agent/decide.py`, that test fails
+rather than the panel quietly showing decisions the agent would never make.
+
+## Where it stops holding
+
+A result with no published boundary has not been stress-tested, it has been
+asserted. Two sweeps look for the edge:
+
+```bash
+uv run python -m eval.stress_grid --seeds 10       # -> RESULTS_stress_grid.md
+uv run python -m eval.sensitivity --seeds 5        # attribution window
+```
+
+The grid moves the constants a judge is entitled to argue with — the ₹8
+contact cost the README already flags as a placeholder, the ₹120 escalation
+cost, the harm pricing the STOP thesis rests on, gate caps, model priors,
+merchant mix, and how much of the result survives the normalizer getting the
+class **wrong** 10% and 25% of the time.
+
+The statistic is **`B3 − B2`, paired within seed**, not the headline lift: change
+the world and B2 moves with B3, so a lift that shifts says more about the world
+than the agent. Every cell runs B2, B3 and B4 against one shared world per seed
+and differences are taken before averaging. Cells whose CI includes zero are
+published as such — those are worlds where we cannot claim to beat the honest
+bar.
+
+Three things are explicitly named as **out of scope** rather than quietly
+omitted: normalizer error across the hard/soft boundary (a compliance question
+the safety counters would not catch, since they read the classified label),
+perturbing the world's outcome model (that requires a declared second world,
+which is what `sim/backpressure.py` is), and contribution-margin
+mis-specification (the agent and B4 read the same margin, so perturbing it
+misleads the ceiling equally and measures nothing).
+
 ## Cost: ₹0
 
 No GPU anywhere — the model is a closed-form Beta-Binomial posterior. No
@@ -169,7 +272,7 @@ agent/       normalizer · features · model · ev · policy_gate · decide · l
 sim/         generator · oracle (HIDDEN) · backpressure · clock · executor · dialects
 runtime/     db · scheduler · engine · trace · money · config
 eval/        baselines B0–B4 · metrics · ope · run_experiment · sensitivity
-             · backpressure_sweep
+             · backpressure_sweep · stress_grid
 dashboard/   Streamlit dashboard                                [reference UI]
 api/         read-only FastAPI over the frozen run              [serves web/]
 web/         Next.js frontend — the same five panels
@@ -180,7 +283,7 @@ tests/       policy gate · idempotency · oracle-leak lint · money integers ·
 
 ```bash
 uv sync                                            # reproduce the environment
-uv run pytest                                      # 140 tests, incl. the safety assertions
+uv run pytest                                      # 187 tests, incl. the safety assertions
 uv run python -m eval.run_experiment --seeds 20    # regenerate RESULTS.md
 uv run python -m eval.sensitivity --seeds 5        # attribution-window sweep
 uv run python -m scripts.eval_normalizer           # dictionary vs fallback, P/R/F1
