@@ -16,7 +16,15 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from api.main import app  # noqa: E402
 from api.store import DEMO_DB  # noqa: E402
-from api.whatif import KNOBS, build_cost_model, defaults, knobs, redecide  # noqa: E402
+from api.whatif import (  # noqa: E402
+    KNOBS,
+    KnobError,
+    build_cost_model,
+    defaults,
+    knobs,
+    parse_override,
+    redecide,
+)
 
 client = TestClient(app)
 
@@ -25,10 +33,16 @@ needs_demo_db = pytest.mark.skipif(
     reason="no data/demo.db — run: uv run python -m eval.run_experiment --seeds 1",
 )
 
+#: The "price harm dearly" demo position. Every value is the knob's own
+#: declared maximum, so this is a slider position a user can actually reach.
+#: An earlier revision used 40x the shipped defaults, which is far outside the
+#: range `/api/whatif/knobs` publishes — the effect was being asserted at
+#: coefficients the UI cannot produce, and the route now (correctly) refuses
+#: them with a 400.
 HARM_KNOBS = {
-    "harm.nsf_retry_paise": 3000 * 40,
-    "harm.contact_escalation": 0.6 * 40,
-    "action_cost_paise.SEND_REMINDER": 800 * 40,
+    "harm.nsf_retry_paise": KNOBS["harm.nsf_retry_paise"]["max"],
+    "harm.contact_escalation": KNOBS["harm.contact_escalation"]["max"],
+    "action_cost_paise.SEND_REMINDER": KNOBS["action_cost_paise.SEND_REMINDER"]["max"],
 }
 
 
@@ -132,6 +146,53 @@ def test_caveat_is_always_present():
     assert "does not re-run the world" in redecide({})["caveat"]
 
 
+def test_demo_knobs_stay_inside_the_published_range():
+    """A demo position no slider can reach is a demo of nothing."""
+    for key, value in HARM_KNOBS.items():
+        assert KNOBS[key]["min"] <= value <= KNOBS[key]["max"], key
+
+
+# --------------------------------------------------------- knob validation
+
+
+@pytest.mark.parametrize("raw", ["nan", "NaN", "inf", "-inf", "infinity", "1e400"])
+def test_non_finite_values_are_refused(raw):
+    """`float()` accepts these; the EV arithmetic downstream does not.
+
+    Before this check they reached `int(round(value))` and came back as a 500
+    with a traceback in the log, from nothing more than a hand-typed URL.
+    """
+    with pytest.raises(KnobError, match="finite"):
+        parse_override("harm.nsf_retry_paise", raw)
+
+
+@pytest.mark.parametrize(
+    ("key", "raw"),
+    [
+        ("harm.nsf_retry_paise", "-1"),
+        ("harm.nsf_retry_paise", "20001"),
+        ("harm.contact_escalation", "-0.1"),
+        ("harm.nsf_distress_multiplier", "12.5"),
+        ("opportunity_cost_bps_per_day", "121"),
+    ],
+)
+def test_out_of_range_values_are_refused_not_clamped(key, raw):
+    """The bounds `/api/whatif/knobs` publishes are enforced, not decorative.
+
+    A negative harm price turns harm into a reward and the panel answered with
+    a straight-faced nine-figure safety tax. Refusing is honest; clamping would
+    answer a question the caller did not ask.
+    """
+    with pytest.raises(KnobError, match="between"):
+        parse_override(key, raw)
+
+
+def test_endpoints_of_the_range_are_accepted():
+    for key, meta in KNOBS.items():
+        assert parse_override(key, str(meta["min"])) == float(meta["min"])
+        assert parse_override(key, str(meta["max"])) == float(meta["max"])
+
+
 # ------------------------------------------------------------- the routes
 
 
@@ -158,6 +219,24 @@ def test_route_rejects_an_unknown_knob():
 def test_route_rejects_a_non_numeric_value():
     r = client.get("/api/whatif?harm.nsf_retry_paise=lots")
     assert r.status_code == 400
+
+
+@needs_demo_db
+@pytest.mark.parametrize(
+    "qs",
+    [
+        "harm.nsf_retry_paise=nan",
+        "harm.nsf_retry_paise=inf",
+        "harm.nsf_retry_paise=1e308",
+        "harm.nsf_retry_paise=-99999999",
+        "harm.nsf_distress_multiplier=nan",
+    ],
+)
+def test_route_returns_400_not_500_on_a_hostile_value(qs):
+    """Every one of these was an unhandled 500 before the bounds check."""
+    r = client.get(f"/api/whatif?{qs}")
+    assert r.status_code == 400, r.text
+    assert r.json()["detail"]
 
 
 def test_knobs_route_needs_no_database():

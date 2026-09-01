@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 from typing import Any
 
 from agent.ev import CostModel, expected_value
@@ -104,6 +105,39 @@ KNOBS: dict[str, dict[str, Any]] = {
         "unit": "bps/day",
     },
 }
+
+
+class KnobError(ValueError):
+    """A knob value the panel must refuse rather than silently re-price on."""
+
+
+def parse_override(key: str, raw: str) -> float:
+    """Parse and bounds-check one query-string knob value.
+
+    Two failure modes this closes, both reachable from a hand-typed URL:
+
+    - `nan`, `inf` and anything that rounds past the float/int boundary are
+      accepted by `float()` but blow up in the EV arithmetic downstream, so
+      the panel answered a crafted URL with a 500 and a traceback in the log.
+    - Values outside the declared `min`/`max` were applied anyway. The knobs
+      route publishes those bounds and the UI honours them, so a value beyond
+      them is a number no slider can produce — and it came back looking like a
+      real answer (a negative harm price turns harm into a reward, and reports
+      a ₹88-crore safety tax). Refusing is the honest response; silently
+      clamping would answer a question the caller did not ask.
+    """
+    if key not in KNOBS:
+        raise KnobError(f"unknown knob: {key}")
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        raise KnobError(f"{key} must be a number, got {raw!r}") from None
+    if not math.isfinite(value):
+        raise KnobError(f"{key} must be a finite number, got {raw!r}")
+    lo, hi = float(KNOBS[key]["min"]), float(KNOBS[key]["max"])
+    if not lo <= value <= hi:
+        raise KnobError(f"{key} must be between {lo:g} and {hi:g}, got {value:g}")
+    return value
 
 
 def defaults() -> dict[str, float]:

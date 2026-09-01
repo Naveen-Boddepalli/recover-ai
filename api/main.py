@@ -128,12 +128,8 @@ def whatif_redecide(request: Request) -> dict[str, Any]:
     _require_db()
     overrides: dict[str, float] = {}
     for key, raw in request.query_params.items():
-        if key not in whatif.KNOBS:
-            raise HTTPException(status_code=400, detail=f"unknown knob: {key}")
         try:
-            overrides[key] = float(raw)
-        except ValueError:
-            raise HTTPException(
-                status_code=400, detail=f"{key} must be a number, got {raw!r}"
-            ) from None
+            overrides[key] = whatif.parse_override(key, raw)
+        except whatif.KnobError as e:
+            raise HTTPException(status_code=400, detail=str(e)) from None
     return whatif.redecide(overrides)

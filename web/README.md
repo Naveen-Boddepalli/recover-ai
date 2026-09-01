@@ -39,6 +39,15 @@ second palette, and the first load stays ~106 kB.
 
 **No CSS framework.** One stylesheet of design tokens in `app/globals.css`.
 
+**`postcss` is pinned forward with an `overrides` entry.** Next 15 depends on
+`postcss@8.4.31`, which carries four advisories (the `sourceMappingURL`
+arbitrary-`.map`-read family, plus an XSS in CSS stringify). None is reachable
+here — postcss only ever parses `app/globals.css`, which is authored in this
+repo — but `npm audit` reporting a high is not a thing to hand a reviewer, and
+npm's own fix is a breaking bump to Next 16. The override takes `8.5.23+`
+instead: `npm audit` is clean, `tsc --noEmit` passes, and the production build
+is unchanged.
+
 **Panels 1, 2 and 5 are server components** — the run is frozen, so their data
 is fetched on the server and shipped as HTML. Panels 3 and 4 are a single client
 component (`components/QueueTrace.tsx`) because filtering the queue and opening
