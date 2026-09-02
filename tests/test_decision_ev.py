@@ -327,3 +327,107 @@ def test_two_customers_same_failure_get_different_schedules():
     ta = e.schedule_for(Action.RETRY_ON_INFLOW, a)
     tb = e.schedule_for(Action.RETRY_ON_INFLOW, b)
     assert (tb - ta) // 86_400 == 8
+
+
+# --- the attribution deadline ------------------------------------------------
+#
+# `expected_value` has always had a `seconds_to_deadline` term, and every
+# baseline in `eval/baselines.py` passed it. The AGENT did not — so B3 alone
+# scored actions that could not land inside the attribution window as if they
+# could, while being measured against an oracle that knew better. These tests
+# pin the symmetry.
+
+
+def test_action_that_cannot_land_before_the_window_closes_is_worth_nothing():
+    """A recovery outside the attribution window is not a recovery here."""
+    cm = CostModel.from_config(CFG)
+    v = cm.v_net(500_000, 1.0, "upi")
+    in_time, *_ = expected_value(
+        cm,
+        Action.RETRY_ON_INFLOW,
+        0.8,
+        v,
+        FailureClass.INSUFFICIENT_FUNDS,
+        0,
+        0.0,
+        3,
+        seconds_to_deadline=7 * 86_400,
+    )
+    too_late, *_ = expected_value(
+        cm,
+        Action.RETRY_ON_INFLOW,
+        0.8,
+        v,
+        FailureClass.INSUFFICIENT_FUNDS,
+        0,
+        0.0,
+        9,
+        seconds_to_deadline=2 * 86_400,
+    )
+    assert in_time > 0
+    assert too_late < in_time
+    # p is zeroed, so nothing is left but the costs.
+    assert too_late <= 0
+
+
+def test_agent_scores_every_action_against_the_deadline():
+    """The regression guard: `score()` must pass the deadline through.
+
+    Asserted on the agent's own candidate table rather than on `expected_value`
+    directly, because the bug was never in the EV function — it was the agent
+    not calling it with the deadline.
+    """
+    engine = DecisionEngine(
+        BetaBinomialModel(),
+        PolicyGate(),
+        CostModel.from_config(CFG),
+        CFG,
+        np.random.default_rng(0),
+    )
+    # Money nine days out, against a window with one day left on it.
+    c = ctx(
+        canonical_class=FailureClass.INSUFFICIENT_FUNDS,
+        days_to_inflow=9,
+        deadline=NOON + 86_400,
+    )
+    cands = {x.action: x for x in engine.score(c)[0]}
+    inflow = cands[Action.RETRY_ON_INFLOW]
+    assert inflow.delay_s > c.seconds_to_deadline
+    assert inflow.ev_paise <= 0, "inflow retry landing after the window still books value"
+
+
+def test_ev_is_priced_on_the_delay_the_action_will_actually_have():
+    """`Candidate.delay_s` and the delay the EV was priced on must agree.
+
+    They were computed two different ways: the trace recorded the real
+    scheduled delay while the EV was priced on the config's estimate, which
+    knows nothing about the inflow ceiling or the quiet-hours shift.
+    """
+    engine = DecisionEngine(
+        BetaBinomialModel(),
+        PolicyGate(),
+        CostModel.from_config(CFG),
+        CFG,
+        np.random.default_rng(0),
+    )
+    # 22:00 local — every contact action gets pushed to 09:00 tomorrow.
+    c = ctx(now=NOON + 8 * 3600, hour_of_day=22, days_to_inflow=25)
+    for cand in engine.score(c)[0]:
+        if cand.action is Action.STOP:
+            continue
+        priced = engine.cost.opportunity_cost(
+            engine.cost.v_net(c.amount_paise, c.contribution_margin, c.rail.value),
+            cand.delay_s,
+        )
+        assert cand.opportunity_cost_paise == priced, (
+            f"{cand.action.value}: opportunity cost priced on a delay other than "
+            f"the {cand.delay_s}s it will actually wait"
+        )
+
+
+def test_inflow_delay_estimate_respects_the_scheduler_ceiling():
+    """`CostModel.delay_s` must not price a wait the scheduler would never allow."""
+    cm = CostModel.from_config(CFG)
+    cap = int(CFG["schedule"]["max_days_to_inflow"])
+    assert cm.delay_s(Action.RETRY_ON_INFLOW, cap + 20) == cap * 86_400
+    assert cm.delay_s(Action.RETRY_ON_INFLOW, 3) == 3 * 86_400

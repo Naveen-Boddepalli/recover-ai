@@ -470,12 +470,25 @@ def write_equity(bands: list[dict], path: Path) -> None:
         )
         a(f"- escalate to a person: **{lo['escalate_share']:.1%} → {hi['escalate_share']:.1%}**")
         a("")
-        if nsf_falls and (link_rises or stop_rises):
+        if nsf_falls and link_rises:
             a("**The guardrail does what it claims.** As a customer becomes more")
             a("distressed the system debits them less and hands them more control")
             a("over when to pay. That is the shape `G-DISTRESS` and the `c_harm`")
             a("term were built to produce, and it is measured here rather than")
             a("inferred from the safety-tax number.")
+        elif nsf_falls and stop_rises:
+            # Re-debiting falls and STOP takes over, but the customer-controlled
+            # channel does NOT. Saying "hands them more control over when to pay"
+            # here — as this branch used to, because it was merged with the
+            # link_rises case — directly contradicts the bullet three lines
+            # above that flags the payment link falling. A generated report that
+            # argues with itself is worse than one that reports a mixed result.
+            a("**Re-debiting falls and the system more often stops entirely**,")
+            a("which is the harm claim and it holds. But the substitution is")
+            a("into STOP, not into the customer-controlled payment link, whose")
+            a("share falls across the same bands. So the system leans off a")
+            a("distressed account rather than handing them a better way to pay,")
+            a("and only the first half of that is what `G-DISTRESS` was for.")
         elif nsf_falls:
             a("**Re-debiting falls, which is the main claim, but the substitution")
             a("is not clean** — the customer-controlled channel does not clearly")

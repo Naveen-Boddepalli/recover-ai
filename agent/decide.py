@@ -203,6 +203,12 @@ class DecisionEngine:
         for action in ALL_ACTIONS:
             bucket = context_bucket(ctx, action)
             est = self.model.estimate(ctx.canonical_class, action, band, bucket)
+            # Schedule FIRST, then price. `at` is when this action would really
+            # happen — inflow ceiling and quiet-hours shift already applied —
+            # so the opportunity cost and the deadline test are computed
+            # against the delay the action will actually have rather than
+            # against the config's estimate of it.
+            at = self.schedule_for(action, ctx)
             ev, value, c_exec, c_harm, c_opp = expected_value(
                 self.cost,
                 action,
@@ -212,8 +218,9 @@ class DecisionEngine:
                 ctx.chain_contacts,
                 ctx.distress_score,
                 ctx.days_to_inflow,
+                seconds_to_deadline=ctx.seconds_to_deadline,
+                delay_s=max(0, at - ctx.now),
             )
-            at = self.schedule_for(action, ctx)
             verdict = self.gate.evaluate(action, self.gate_context(ctx, at))
             verdicts[action] = verdict
             candidates.append(

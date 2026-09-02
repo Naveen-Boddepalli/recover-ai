@@ -84,6 +84,7 @@ class _Base:
                 ctx.distress_score,
                 ctx.days_to_inflow,
                 seconds_to_deadline=ctx.seconds_to_deadline,
+                delay_s=max(0, at - ctx.now),
             )
             if verdict.allowed:
                 allowed_set.add(action)
@@ -280,6 +281,7 @@ class B4Oracle(_Base):
                 ctx.distress_score,
                 ctx.days_to_inflow,
                 seconds_to_deadline=ctx.seconds_to_deadline,
+                delay_s=max(0, self._engine.schedule_for(action, ctx) - ctx.now),
             )
             scored.append((ev, action))
         scored.sort(key=lambda x: -x[0])

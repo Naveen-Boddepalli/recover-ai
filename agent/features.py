@@ -109,14 +109,30 @@ class DecisionContext:
 def context_bucket(ctx: DecisionContext, action: Action) -> str:
     """The model's most-specific hierarchy level.
 
-    Only two contextual signals earn a bucket, because only two of them
-    genuinely move outcomes and both are observable:
+    Only a few contextual signals earn a bucket, because only these genuinely
+    move outcomes and all of them are observable:
 
       * for balance shortfalls, how close we are to the customer's LEARNED
         inflow day — this is what makes RETRY_ON_INFLOW more than a guess;
       * for every retry, whether the PSP is currently degraded — retrying into
         a live outage is close to worthless, and the rolling failure rate says
         so before the attempt is made.
+
+    **`inflow_confidence` deliberately does NOT earn a bucket, and this was
+    measured rather than assumed.** It is genuinely predictive: balance-shortfall
+    retries on a confident inflow estimate succeed 21.2% against 10.7% on an
+    unconfident one (+10.5pp, z=2.17), and the control holds — across ALL
+    retries the same split is flat (+0.6pp, z=0.19), so the signal really is
+    specific to the class whose timing depends on the estimate.
+
+    Splitting these cells on it was tried, over 20 seeds. It improved
+    calibration (ECE 0.0521 -> 0.0499) and changed nothing that matters:
+    incremental recovery was a wash (Rs 55.38L -> Rs 55.29L, CIs almost
+    entirely overlapping) and EV forgone per decision got WORSE (Rs 137.90 ->
+    Rs 141.73). Halving the evidence per cell costs more in estimate variance
+    than the signal returns. The split was therefore reverted and the negative
+    result recorded here, because "we built it so we shipped it" is how a
+    model ends up with cells nobody can justify.
 
     Keeping the bucket set tiny is deliberate: a Beta-Binomial with too many
     cells learns nothing per cell, and the shrinkage hierarchy exists precisely

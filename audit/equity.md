@@ -16,11 +16,11 @@ customer: distress moves within a chain.
 
 | distress at decision | decisions | customers | retry | **re-debit on a short balance** | contact | payment link | STOP | escalate |
 |---|---|---|---|---|---|---|---|---|
-| 0.0–0.2 | 1,067 | 279 | 49.6% | **0.0%** | 21.0% | 14.2% | 3.2% | 7.8% |
-| 0.2–0.4 | 697 | 180 | 39.2% | **17.4%** | 19.5% | 10.5% | 8.8% | 19.8% |
-| 0.4–0.6 | 749 | 113 | 47.5% | **7.7%** | 15.9% | 9.5% | 6.8% | 11.7% |
-| 0.6–0.8 | 668 | 112 | 28.7% | **7.5%** | 17.4% | 10.9% | 12.7% | 18.3% |
-| 0.8–1.0 | 770 | 59 | 24.0% | **4.8%** | 17.9% | 12.5% | 8.7% | 20.6% |
+| 0.0–0.2 | 1,201 | 278 | 50.3% | **0.0%** | 22.0% | 9.7% | 3.7% | 6.0% |
+| 0.2–0.4 | 724 | 179 | 34.5% | **8.4%** | 26.1% | 14.9% | 8.7% | 18.0% |
+| 0.4–0.6 | 809 | 120 | 44.7% | **4.2%** | 20.8% | 10.0% | 7.8% | 12.2% |
+| 0.6–0.8 | 723 | 112 | 25.7% | **2.5%** | 25.0% | 12.9% | 13.4% | 20.6% |
+| 0.8–1.0 | 807 | 59 | 21.2% | **3.5%** | 21.7% | 10.3% | 10.5% | 18.5% |
 
 ## Reading it
 
@@ -34,16 +34,17 @@ actually possible.
 
 From 0.2–0.4 to 0.8–1.0:
 
-- re-debits on a short balance: **17.4% → 7.7% → 7.5% → 4.8%** ✅ falls, monotonically
-- payment link — the customer-controlled channel: **10.5% → 12.5%** ✅ rises
-- STOP: **8.8% → 8.7%** ⚠️ **falls**
-- escalate to a person: **19.8% → 20.6%**
+- re-debits on a short balance: **8.4% → 4.2% → 2.5% → 3.5%** ✅ falls
+- payment link — the customer-controlled channel: **14.9% → 10.3%** ⚠️ **falls**
+- STOP: **8.7% → 10.5%** ✅ rises
+- escalate to a person: **18.0% → 18.5%**
 
-**The guardrail does what it claims.** As a customer becomes more
-distressed the system debits them less and hands them more control
-over when to pay. That is the shape `G-DISTRESS` and the `c_harm`
-term were built to produce, and it is measured here rather than
-inferred from the safety-tax number.
+**Re-debiting falls and the system more often stops entirely**,
+which is the harm claim and it holds. But the substitution is
+into STOP, not into the customer-controlled payment link, whose
+share falls across the same bands. So the system leans off a
+distressed account rather than handing them a better way to pay,
+and only the first half of that is what `G-DISTRESS` was for.
 
 **What this is not.** It is a measurement of *our* behaviour, not of
 outcomes for the customer: it says how often we re-debit a short balance,

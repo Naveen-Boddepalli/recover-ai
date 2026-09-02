@@ -209,11 +209,17 @@ def redecide(overrides: dict[str, float]) -> dict[str, Any]:
 
         scored: list[tuple[int, dict]] = []
         for c in cands:
-            # NOTE: `seconds_to_deadline` is deliberately NOT passed, because
-            # `agent.decide.Policy.score` does not pass it either. This has to
-            # reproduce what the agent actually computes, not what it arguably
-            # should — a re-derivation that silently improves on the agent is
-            # not a re-derivation.
+            # `seconds_to_deadline` and the per-candidate `delay_s` are both
+            # passed, because `agent.decide.DecisionEngine.score` passes both.
+            # This has to reproduce what the agent actually computes — a
+            # re-derivation that silently improves on the agent, or lags
+            # behind it, is not a re-derivation. `test_whatif.py`'s
+            # `test_shipped_values_reproduce_the_run_exactly` is the guard.
+            #
+            # `delay_s` is the delay the action really had, logged per
+            # candidate at decision time by `schedule_for`; it already carries
+            # the inflow ceiling and the quiet-hours shift, neither of which is
+            # recoverable from `context_json` alone.
             ev, *_ = expected_value(
                 cost,
                 Action(c["action"]),
@@ -223,6 +229,8 @@ def redecide(overrides: dict[str, float]) -> dict[str, Any]:
                 int(ctx["n_prior_contacts"]),
                 float(ctx["distress_score"]),
                 int(ctx["days_to_inflow"]),
+                seconds_to_deadline=int(ctx["seconds_to_deadline"]),
+                delay_s=c.get("delay_s"),
             )
             scored.append((ev, c))
         scored.sort(key=lambda t: -t[0])

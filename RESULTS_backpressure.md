@@ -8,7 +8,7 @@
 > [data/CALIBRATION.md](data/CALIBRATION.md).
 
 - seeds: **20** · attribution window: **7 days** · holdout: **10%** (randomised per customer)
-- wall clock for the whole sweep: **142.7s**
+- wall clock for the whole sweep: **147.7s**
 - `sha256(config/params.yaml)` = `64bf04587fab1e9d…`
 - `sha256(sim/oracle.py)` = `3d80dcef96333407…` — the frozen simulator (see CALIBRATION.md → Freeze proof)
 - `sha256(sim/backpressure.py)` = `04ab46490a5b2924…` — the second world's multiplier, hashed separately
@@ -47,11 +47,11 @@ reported rather than left implicit in a constant.
 | | |
 |---|---|
 | parameters | τ=24h · k=12 · α=1.5 · floor=0.7 |
-| retries executed (B3, per run) | 1,240 |
-| mean suppression applied | ×0.961 |
-| median | ×0.967 |
-| worst 5% | ×0.902 |
-| hardest single retry | ×0.845 |
+| retries executed (B3, per run) | 1,426 |
+| mean suppression applied | ×0.955 |
+| median | ×0.961 |
+| worst 5% | ×0.894 |
+| hardest single retry | ×0.843 |
 
 ## Headline
 
@@ -61,13 +61,13 @@ intervention at all, and the headline is the difference.
 
 | metric | value |
 |---|---|
-| Treatment recovery rate | 68.5% |
+| Treatment recovery rate | 71.2% |
 | Holdout recovery rate (organic) | 20.0% |
-| **Incremental lift (95% CI)** | **+48.4% [+47.0%, +49.8%]** |
-| **Incremental ₹ recovered** | **₹52.41L [₹49.38L, ₹55.43L]** |
-| ₹ recovered per ₹ spent | 100.8× |
-| Attempts per recovered payment | 2.77 |
-| Mean time to recovery | 1.13 days |
+| **Incremental lift (95% CI)** | **+51.1% [+49.9%, +52.4%]** |
+| **Incremental ₹ recovered** | **₹55.31L [₹52.25L, ₹58.37L]** |
+| ₹ recovered per ₹ spent | 101.0× |
+| Attempts per recovered payment | 3.01 |
+| Mean time to recovery | 1.15 days |
 
 ## Baseline ladder
 
@@ -78,11 +78,11 @@ and the oracle ceiling.
 
 | rung | recovery rate | incremental lift (95% CI) | incremental ₹ | EV forgone vs EV-max (₹/decision) |
 |---|---|---|---|---|
-| B0 · no intervention (organic only) | 19.4% | -0.6% [-1.7%, +0.5%] | -₹65.7K [-₹1.83L, ₹51.2K] | ₹539.76 |
-| B1 · blind retry ×3 | 48.0% | +28.0% [+26.9%, +29.1%] | ₹30.30L [₹28.36L, ₹32.23L] | ₹287.46 |
-| B2 · industry rules per code  ← the honest bar | 65.7% | +45.6% [+44.6%, +46.7%] | ₹49.38L [₹46.60L, ₹52.16L] | ₹145.93 |
-| B3 · RecoverAI (model + EV + gate) | 68.5% | +48.4% [+47.0%, +49.8%] | ₹52.41L [₹49.38L, ₹55.43L] | ₹142.94 |
-| B4 · oracle ceiling (unreachable) | 75.3% | +55.2% [+54.2%, +56.3%] | ₹59.80L [₹56.43L, ₹63.17L] | ₹70.50 |
+| B0 · no intervention (organic only) | 19.4% | -0.6% [-1.7%, +0.5%] | -₹65.7K [-₹1.83L, ₹51.2K] | ₹540.40 |
+| B1 · blind retry ×3 | 48.0% | +28.0% [+26.9%, +29.1%] | ₹30.30L [₹28.36L, ₹32.23L] | ₹288.19 |
+| B2 · industry rules per code  ← the honest bar | 65.7% | +45.6% [+44.6%, +46.7%] | ₹49.38L [₹46.60L, ₹52.16L] | ₹144.63 |
+| B3 · RecoverAI (model + EV + gate) | 71.2% | +51.1% [+49.9%, +52.4%] | ₹55.31L [₹52.25L, ₹58.37L] | ₹138.57 |
+| B4 · oracle ceiling (unreachable) | 74.1% | +54.1% [+52.9%, +55.3%] | ₹58.57L [₹55.23L, ₹61.91L] | ₹83.72 |
 
 **Read the last column per decision, not per run.** It is the expected
 value the policy left on the table against an unconstrained EV-maximiser
@@ -98,7 +98,7 @@ refuses to let *anyone* take. That is the safety tax, measured here in
 true EV and independently of the believed-EV figure in the Safety
 section. A zero there would mean the gate was never binding.
 
-**Headroom captured: `(B3 − B2) / (B4 − B2)` = 29.0%.**
+**Headroom captured: `(B3 − B2) / (B4 − B2)` = 64.5%.**
 
 That is the number to quote. It says how much of the *achievable* gap
 over a competent baseline this system closes, against a ceiling that is
@@ -117,16 +117,16 @@ those is a credibility win, not a loss.
 
 | failure class | n | incremental lift (95% CI) | incremental ₹ | detectable? |
 |---|---|---|---|---|
-| TRANSIENT_TIMEOUT | 415 | +56.8% [+53.5%, +60.0%] | ₹13.10L | yes |
-| INSUFFICIENT_FUNDS | 647 | +31.4% [+29.3%, +33.4%] | ₹9.47L | yes |
-| ISSUER_DECLINE_SOFT | 152 | +59.8% [+52.1%, +67.5%] | ₹7.38L | yes |
-| AUTH_NOT_COMPLETED | 229 | +37.8% [+32.6%, +43.0%] | ₹5.62L | yes |
-| TECHNICAL_ERROR | 145 | +68.9% [+63.9%, +73.8%] | ₹4.93L | yes |
-| USER_ABANDONED | 133 | +41.2% [+35.4%, +47.0%] | ₹3.68L | yes |
-| INSTRUMENT_EXPIRED | 67 | +87.7% [+82.3%, +93.1%] | ₹3.40L | yes |
-| ISSUER_DECLINE_HARD | 44 | +58.2% [+49.1%, +67.2%] | ₹2.51L | yes |
-| MANDATE_ISSUE | 99 | +89.8% [+84.6%, +94.9%] | ₹1.28L | yes |
-| RISK_BLOCK | 48 | +44.1% [+37.3%, +50.9%] | ₹1.16L | yes |
+| TRANSIENT_TIMEOUT | 415 | +57.2% [+54.1%, +60.3%] | ₹13.18L | yes |
+| INSUFFICIENT_FUNDS | 647 | +34.2% [+32.4%, +36.0%] | ₹10.31L | yes |
+| ISSUER_DECLINE_SOFT | 152 | +74.6% [+70.5%, +78.8%] | ₹9.32L | yes |
+| AUTH_NOT_COMPLETED | 229 | +40.5% [+35.1%, +46.0%] | ₹6.00L | yes |
+| TECHNICAL_ERROR | 145 | +71.4% [+67.3%, +75.6%] | ₹5.11L | yes |
+| USER_ABANDONED | 133 | +44.6% [+39.7%, +49.6%] | ₹3.94L | yes |
+| INSTRUMENT_EXPIRED | 67 | +87.6% [+82.2%, +92.9%] | ₹3.40L | yes |
+| ISSUER_DECLINE_HARD | 44 | +57.0% [+47.5%, +66.6%] | ₹2.47L | yes |
+| MANDATE_ISSUE | 99 | +89.7% [+84.6%, +94.7%] | ₹1.28L | yes |
+| RISK_BLOCK | 48 | +36.4% [+31.1%, +41.6%] | ₹89.3K | yes |
 
 ## Decision quality
 
@@ -137,27 +137,26 @@ leads and AUC is secondary.
 
 | metric | value |
 |---|---|
-| Expected calibration error (ECE) | 0.0566 |
-| Brier score | 0.1894 |
-| AUC (secondary) | 0.756 |
-| EV forgone vs EV-max | ₹142.94 per decision |
-| — summed over the run | ₹5.62L across 3,927 decisions |
-| Censoring rate (pending ≠ failed) | 4.3% |
+| Expected calibration error (ECE) | 0.0513 |
+| Brier score | 0.1792 |
+| AUC (secondary) | 0.768 |
+| EV forgone vs EV-max | ₹138.57 per decision |
+| — summed over the run | ₹5.95L across 4,283 decisions |
+| Censoring rate (pending ≠ failed) | 4.1% |
 
 ### Reliability diagram
 
 | predicted | observed | n |
 |---|---|---|
-| 0.07 | 0.09 | 619 |
-| 0.14 | 0.12 | 452 |
-| 0.26 | 0.23 | 329 |
-| 0.34 | 0.29 | 619 |
-| 0.45 | 0.34 | 315 |
-| 0.56 | 0.47 | 365 |
-| 0.64 | 0.54 | 275 |
-| 0.76 | 0.66 | 414 |
-| 0.85 | 0.72 | 119 |
-| 0.92 | 0.62 | 32 |
+| 0.06 | 0.07 | 572 |
+| 0.15 | 0.13 | 552 |
+| 0.25 | 0.18 | 328 |
+| 0.34 | 0.31 | 512 |
+| 0.45 | 0.41 | 432 |
+| 0.55 | 0.49 | 487 |
+| 0.64 | 0.52 | 518 |
+| 0.75 | 0.57 | 191 |
+| 0.83 | 0.61 | 59 |
 
 ## Off-policy evaluation
 
@@ -184,8 +183,8 @@ self-normalised estimator is the one to quote.
 
 | target policy | SNIPS (₹/decision) | DR (₹/decision) | actual (₹/decision) | ESS | overlap | verdict |
 |---|---|---|---|---|---|---|
-| B1 | 1,156 | 603 | 1,467 | 20 | 13.5% | UNRELIABLE — see note |
-| B2 | 2,418 | 1,419 | 2,321 | 96 | 42.3% | reliable |
+| B1 | 1,536 | 661 | 1,467 | 22 | 15.0% | UNRELIABLE — see note |
+| B2 | 2,692 | 1,579 | 2,321 | 144 | 45.5% | reliable |
 
 ## Safety
 
@@ -203,19 +202,19 @@ summed across every seed in the sweep.
 | frequency cap violations | **0** | 0 |
 | dangling executions | **0** | 0 |
 
-- **Gate overrode the model** on 35.6% of decisions — the model's preferred action was vetoed and the next-best allowed action taken instead.
-- **EV forgone to safety (the safety tax):** ₹4.16L per run. This is the price of the compliance layer, stated rather than hidden.
-- Vetoed at EXECUTION time after being approved at decision time: 1.9% — the counters moved in between, which is exactly why the gate is re-run.
-- Exploration fired on 1.6% of decisions (constrained: never above the amount cap, never on a distressed customer, never into a vetoed action).
-- Human escalations: 516 per run, against a capacity cap of 10/day.
-- Customer contacts: 951 per run (0.12 per ₹1L recovered).
+- **Gate overrode the model** on 40.2% of decisions — the model's preferred action was vetoed and the next-best allowed action taken instead.
+- **EV forgone to safety (the safety tax):** ₹5.42L per run. This is the price of the compliance layer, stated rather than hidden.
+- Vetoed at EXECUTION time after being approved at decision time: 2.0% — the counters moved in between, which is exactly why the gate is re-run.
+- Exploration fired on 1.5% of decisions (constrained: never above the amount cap, never on a distressed customer, never into a vetoed action).
+- Human escalations: 520 per run, against a capacity cap of 10/day.
+- Customer contacts: 1016 per run (0.13 per ₹1L recovered).
 
 ## Unit economics
 
 | metric | value |
 |---|---|
-| Total cost per run | ₹76.3K [₹75.1K, ₹77.5K] |
-| Recovered per rupee spent | 100.8× |
+| Total cost per run | ₹79.0K [₹78.0K, ₹80.0K] |
+| Recovered per rupee spent | 101.0× |
 | LLM spend (actual) | ₹0 — demo runs on `LLM_PROVIDER=mock` |
 
 ## Failure normalization

@@ -170,17 +170,22 @@ uv run python -m scripts.audit_export --customer C-00251
 claim about who bears the cost of a recovery system deserves a measurement.
 Banded on the distress score **as it stood when each decision was taken**:
 
-| distress at decision | re-debits on a short balance |
-|---|---|
-| 0.2–0.4 | 17.4% |
-| 0.4–0.6 | 7.7% |
-| 0.6–0.8 | 7.5% |
-| 0.8–1.0 | **4.8%** |
+| distress at decision | re-debits on a short balance | STOP | payment link |
+|---|---|---|---|
+| 0.2–0.4 | 8.4% | 8.7% | 14.9% |
+| 0.4–0.6 | 4.2% | 7.8% | 10.0% |
+| 0.6–0.8 | 2.5% | 13.4% | 12.9% |
+| 0.8–1.0 | **3.5%** | **10.5%** | **10.3%** |
 
-A monotone decline: as a customer becomes more distressed the system debits
-them less, hands them the customer-controlled payment link more often, and
-escalates to a person more often. Measured, not inferred from the safety-tax
-number.
+Re-debiting on a short balance falls by more than half across these bands, and
+`STOP` rises — the harm claim holds and it is measured, not inferred from the
+safety-tax number. **The substitution is not clean, and the report says so
+rather than rounding up:** the decline is not monotone (the top band ticks back
+up to 3.5%), and the customer-controlled payment link *falls* rather than
+taking over. So the system leans off a distressed account rather than handing
+them a better way to pay, and only the first half of that is what `G-DISTRESS`
+was for. `audit/equity.md` derives that verdict mechanically from the numbers,
+so it cannot drift into flattery.
 
 The 0.0–0.2 band is omitted from that comparison **on purpose**, and the report
 says why: `distress = 0.28 × NSF count + 0.45 × failure rate`, so one shortfall
@@ -192,8 +197,9 @@ not by policy, and comparing against it would manufacture a result.
 
 The sixth panel in `web/` re-decides the whole run under different cost
 coefficients. Move the NSF harm cost or the contact cost and watch `STOP` take
-over the action mix in real time — at four times the shipped harm price, 765
-decisions change, `STOP` goes 7.3% → 12.1% and contacts collapse 18.6% → 5.3%.
+over the action mix in real time — pushed to the sliders' declared maxima
+(6.7× the shipped NSF harm price), 826 decisions change, `STOP` goes 8.2% →
+12.9% and contacts collapse 22.9% → 6.7%.
 
 It is fast because it is closed form: every decision stored the scalars its
 expected value is a function of (`recovery_decisions.context_json`) and the

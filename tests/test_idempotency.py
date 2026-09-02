@@ -152,3 +152,31 @@ def test_concurrent_double_execute_charges_once(tmp_path):
         == 0
     ), "a reserved key must be resolved, not left dangling"
     c.close()
+
+
+def test_a_repeatedly_failing_job_is_killed_not_redelivered_forever():
+    """Poison pill. `Job.is_poisoned` stated this rule; nothing enforced it.
+
+    A handler that raises every time leaves the lease to expire, the job goes
+    back to 'pending', and it is claimed again — forever. MAX_ATTEMPTS has to
+    be checked at claim time or the durable queue becomes a hot loop.
+    """
+    from runtime.scheduler import LEASE_SECONDS, MAX_ATTEMPTS, Scheduler
+
+    conn = init_db(":memory:")
+    s = Scheduler(conn)
+    job_id = s.enqueue("retry", "A-1", run_at=0)
+
+    now = 0
+    for _ in range(MAX_ATTEMPTS):
+        claimed = s.claim_due(now)
+        assert [j.job_id for j in claimed] == [job_id]
+        now += LEASE_SECONDS + 1
+        assert s.release_expired_leases(now) == 1
+
+    # The next claim must retire it rather than hand it out again.
+    assert s.claim_due(now) == []
+    state = conn.execute("SELECT state FROM scheduler_jobs WHERE job_id=?", (job_id,)).fetchone()[
+        "state"
+    ]
+    assert state == "dead"

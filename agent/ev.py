@@ -43,6 +43,9 @@ class CostModel:
     gateway_fee_bps: dict[str, int]
     opportunity_bps_per_day: float
     expected_settle_s: dict[str, int]
+    #: Ceiling the scheduler applies to an inflow wait. `delay_s` has to honour
+    #: it too, or the EV prices a wait the action will never actually have.
+    max_days_to_inflow: int = 12
 
     @classmethod
     def from_config(cls, cfg: dict) -> CostModel:
@@ -55,6 +58,7 @@ class CostModel:
             gateway_fee_bps=dict(cfg["gateway_fee_bps"]),
             opportunity_bps_per_day=float(cfg["opportunity_cost_bps_per_day"]),
             expected_settle_s=dict(cfg["schedule"]["expected_settle_s"]),
+            max_days_to_inflow=int(cfg["schedule"]["max_days_to_inflow"]),
         )
 
     def v_net(self, amount_paise: int, contribution_margin: float, rail: str) -> int:
@@ -93,8 +97,22 @@ class CostModel:
         return int(round(base))
 
     def delay_s(self, action: Action, days_to_inflow: int) -> int:
+        """Fallback delay when the caller has not scheduled the action yet.
+
+        The inflow wait is clamped to the same ceiling the scheduler applies
+        (`schedule.max_days_to_inflow`). Without the clamp this priced a
+        21-day wait for an action the scheduler would have placed on day 12,
+        so the opportunity cost — and, once the deadline term is live, the
+        judgement of whether it lands inside the window at all — was computed
+        against a delay that could never occur.
+
+        Prefer passing the real `delay_s` to `expected_value`: a caller that
+        has already run `schedule_for` knows the actual time, quiet-hours
+        shift included, and this estimate does not.
+        """
         if action is Action.RETRY_ON_INFLOW:
-            return int(max(0, days_to_inflow) * DAY_S)
+            days = min(int(self.max_days_to_inflow), max(0, days_to_inflow))
+            return int(days * DAY_S)
         return int(self.expected_settle_s.get(action.value, 0))
 
     def opportunity_cost(self, v_net_paise: int, delay_seconds: int) -> int:
@@ -129,9 +147,17 @@ class Candidate:
     def to_dict(self) -> dict:
         return {
             "action": self.action.value,
-            "p": round(self.p, 4),
-            "p_lo": round(self.p_lo, 4),
-            "p_hi": round(self.p_hi, 4),
+            # Full precision, deliberately. These were rounded to 4 dp, which
+            # made the trace LOSSY: re-deriving an EV from a 4-dp probability
+            # carries ~1e-4 relative error, which on a large ticket is several
+            # paise — enough to flip the ranking whenever the top two
+            # candidates sit within a few paise of each other. The what-if
+            # panel re-derives from exactly these numbers, so a rounded log
+            # meant the replay could not be exact even in principle. The extra
+            # bytes buy a decision trace that reproduces bit-for-bit.
+            "p": self.p,
+            "p_lo": self.p_lo,
+            "p_hi": self.p_hi,
             "value_paise": self.value_paise,
             "exec_cost_paise": self.exec_cost_paise,
             "harm_cost_paise": self.harm_cost_paise,
@@ -155,6 +181,7 @@ def expected_value(
     distress_score: float,
     days_to_inflow: int,
     seconds_to_deadline: int | None = None,
+    delay_s: int | None = None,
 ) -> tuple[int, int, int, int, int]:
     """Returns (ev, value_component, exec_cost, harm_cost, opportunity_cost).
 
@@ -164,10 +191,17 @@ def expected_value(
     recovery as far as this experiment is concerned. Without this the agent
     happily schedules a retry for the customer's payday nine days out against a
     seven-day window and books expected value it can never be paid.
+
+    `delay_s` is the delay the action will ACTUALLY have, from the caller's own
+    `schedule_for`. Pass it whenever it is known. `CostModel.delay_s` is only
+    an estimate from the config table: it does not know about the quiet-hours
+    shift that moves a 22:00 reminder to 09:00 the next morning, so pricing on
+    it understates the opportunity cost of every contact action and can put an
+    action on the wrong side of the deadline test.
     """
     if action is Action.STOP:
         return 0, 0, 0, 0, 0
-    delay = cost_model.delay_s(action, days_to_inflow)
+    delay = cost_model.delay_s(action, days_to_inflow) if delay_s is None else max(0, int(delay_s))
     if seconds_to_deadline is not None and delay > seconds_to_deadline:
         p = 0.0
     value = apply_rate(v_net_paise, p)

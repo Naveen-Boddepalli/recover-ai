@@ -65,6 +65,15 @@ class Scheduler:
         ).fetchall()
         claimed: list[Job] = []
         for r in rows:
+            # Poison pill. A job that has already burned MAX_ATTEMPTS leases is
+            # failing repeatably, and re-leasing it forever is how a durable
+            # queue turns into a hot loop that never drains. `Job.is_poisoned`
+            # described this rule; nothing enforced it until here, so a job
+            # whose handler raised every time would have been redelivered for
+            # as long as the run lasted.
+            if r["attempts"] >= MAX_ATTEMPTS:
+                self.kill(r["job_id"])
+                continue
             cur = self.conn.execute(
                 "UPDATE scheduler_jobs SET state='leased', lease_until=?, attempts=attempts+1 "
                 "WHERE job_id=? AND state='pending'",

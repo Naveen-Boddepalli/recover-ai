@@ -520,6 +520,12 @@ class RecoveryEngine:
         cost = self.policy.cost_model if hasattr(self.policy, "cost_model") else None
         if cost is None:
             return
+        # The oracle has to face the same scheduling reality the policies do,
+        # or it is scored on a delay nobody could have had. `schedule_for`
+        # lives on the DecisionEngine every policy wraps, not on the policy
+        # itself — reaching for it on the policy silently yields None and
+        # falls back to the config estimate.
+        engine = getattr(self.policy, "_engine", None)
         v_net = cost.v_net(ctx.amount_paise, ctx.contribution_margin, ctx.rail.value)
         best_action, best_ev, best_p = Action.STOP, 0, 0.0
         chosen_ev, chosen_p = 0, 0.0
@@ -535,6 +541,9 @@ class RecoveryEngine:
                 ctx.distress_score,
                 ctx.days_to_inflow,
                 seconds_to_deadline=ctx.seconds_to_deadline,
+                delay_s=max(0, engine.schedule_for(action, ctx) - ctx.now)
+                if engine is not None
+                else None,
             )
             if action == d.chosen_action:
                 chosen_ev, chosen_p = ev, p_true
