@@ -17,3 +17,6 @@ htmlcov/
 # deliverables in audit/ ARE committed.
 audit/decisions.csv
 remaining.md
+
+# Claude Code local config
+.claude/
